@@ -218,12 +218,17 @@ button{font:inherit;color:inherit}
 .turn .xom{width:24px;height:24px}
 .cell .mark .xom{width:62%;height:62%}
 .big .art span .xom,.tile .mini span .xom{width:72%;height:72%}
-/* X-O: the chosen square and the question about its animal */
+/* X-O: the chosen square, and the question about its animal in a box over the board */
 .cell.sel{box-shadow:0 0 0 5px var(--plate);transform:scale(1.03);z-index:1}
-.xoq{margin-top:10px;padding:10px;border-radius:10px;background:#fffaf0;box-shadow:inset 0 0 0 2px var(--parchLine);text-align:center}
-.xoq>b{display:block;margin-bottom:8px;font-size:18px}
+.board{position:relative}
+#xoq:not(:empty){position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:12px;background:rgba(42,29,20,.45);border-radius:8px}
+.xoq{width:min(560px,100%);max-height:100%;overflow:auto;padding:14px;border-radius:12px;background:var(--parch);box-shadow:inset 0 0 0 3px var(--parchLine),0 6px 24px #0008;text-align:center}
+.xoq>b{display:block;margin:8px 0;font-size:clamp(17px,2.2vw,22px)}
+.xoimg{width:min(220px,60%);aspect-ratio:1.45;object-fit:cover;border-radius:8px;box-shadow:0 0 0 3px var(--plate)}
+.xonum{font:400 48px/1 Lalezar,Cairo;color:var(--plate)}
 .xoopts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .xosnd{display:inline-flex;gap:4px}
 .btn.xopic{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;min-width:110px}
 .btn.xopic img{width:110px;aspect-ratio:1.45;object-fit:cover;border-radius:6px}
+.btn.xoback{margin-top:12px;min-height:38px;font-size:15px;font-weight:600}
 .btn.wrong{animation:shake .35s}

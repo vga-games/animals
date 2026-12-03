@@ -289,23 +289,25 @@ function xo(kind){
     return `<button class="cell ${show?'':'cover'} ${i===sel?'sel':''}" data-i="${i}" aria-label="${show?esc(a[lang]):String(i+1)}" ${phase==='study'||m||over?'disabled':''}>${show?`<img src="${img(a.id)}" alt="">`:`<span class="num">${i+1}</span>`}${m?`<span class="mark ${m}">${I[m]}</span>`:''}</button>`;};
   const scoreH=()=>`${sym('x')} ${esc(names.x)} <b style="color:var(--ink)">${xoScore.x} : ${xoScore.o}</b> ${esc(names.o)} ${sym('o')}`;
   // the question about the chosen square: three names, three sounds, or three pictures (memory)
-  const qH=()=>{if(sel<0||over)return '';
-    if(kind==='names')return `<div class="xoq"><b>${t.xoWhatName}</b><div class="xoopts">${opts.map((a,k)=>`<button class="btn xoa" data-k="${k}">${esc(a[lang])}</button>`).join('')}</div></div>`;
-    if(kind==='sounds')return `<div class="xoq"><b>${t.xoWhichSound}</b><div class="xoopts">${opts.map((a,k)=>`<span class="xosnd"><button class="btn xop" data-k="${k}" aria-label="${k+1}">${I.ear} ${k+1}</button><button class="btn primary xoa" data-k="${k}">${t.xoThisOne}</button></span>`).join('')}</div></div>`;
-    return `<div class="xoq"><b>${t.xoWhoWasHere}</b><div class="xoopts">${opts.map((a,k)=>`<button class="btn xoa xopic" data-k="${k}"><img src="${img(a.id)}" alt=""><span>${esc(a[lang])}</span></button>`).join('')}</div></div>`;};
+  const qH=()=>{if(sel<0||over)return '';const a=pics[sel];
+    // names and sounds show which animal is asked about; memory shows only the square number, since the picture is the answer
+    const top=kind==='memory'?`<div class="xonum">${sel+1}</div>`:`<img class="xoimg" src="${img(a.id)}" alt="">`;
+    const back=`<button class="btn xoback">${t.xoOther}</button>`;
+    if(kind==='names')return `<div class="xoq">${top}<b>${t.xoWhatName}</b><div class="xoopts">${opts.map((a,k)=>`<button class="btn xoa" data-k="${k}">${esc(a[lang])}</button>`).join('')}</div>${back}</div>`;
+    if(kind==='sounds')return `<div class="xoq">${top}<b>${t.xoWhichSound}</b><div class="xoopts">${opts.map((a,k)=>`<span class="xosnd"><button class="btn xop" data-k="${k}" aria-label="${k+1}">${I.ear} ${k+1}</button><button class="btn primary xoa" data-k="${k}">${t.xoThisOne}</button></span>`).join('')}</div>${back}</div>`;
+    return `<div class="xoq">${top}<b>${t.xoWhoWasHere}</b><div class="xoopts">${opts.map((a,k)=>`<button class="btn xoa xopic" data-k="${k}"><img src="${img(a.id)}" alt=""><span>${esc(a[lang])}</span></button>`).join('')}</div>${back}</div>`;};
   const draw=()=>{frame({plates:[t.gamesT,t[title]],body:`<div style="display:flex;justify-content:center;gap:8px;align-items:center;font-weight:700;margin-bottom:8px">${scoreH()}</div><div class="grid g3" id="grid">${pics.map(cellH).join('')}</div><div id="xoq">${qH()}</div>`,
       tools:(phase==='study'?tb('tReady','light',t.readyBtn):'')+tb('tRepeat','ear',t.repeat,phase==='study'||over||sel<0)+tb('tHelp','help',t.help)+'<span class="grow"></span>'+tb('tNew','renew',t.newGame)+tb('tGames','grid',t.gamesMenu)+homeTools(),status:''});
     $$('#grid .cell').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
     $$('#xoq .xop').forEach(b=>b.onclick=()=>playAnimal(opts[+b.dataset.k]));
-    $$('#xoq .xoa').forEach(b=>b.onclick=()=>answer(+b.dataset.k,b));
+    $('#xoq .xoa').forEach(b=>b.onclick=()=>answer(+b.dataset.k,b));
+    on('#xoq .xoback',()=>{if(busy)return;sel=-1;opts=[];draw();status(head()+t.xoPickCell);});
     on('#tReady',()=>{phase='play';draw();prompt();});on('#tRepeat',()=>ask());on('#tHelp',()=>say({text:t.helpXO}));
     on('#tNew',()=>xo(kind));on('#tGames',()=>{stopTalk();gamesMenu();});on('#tHome',()=>{stopTalk();xoScore={x:0,o:0};mainMenu();});};
   const head=()=>`${sym(turn)} ${t.xoTurn(esc(names[turn]))} — `;
   function prompt(){sel=-1;opts=[];draw();status(head()+t.xoPickCell);say(line(turn==='x'?'xoTurnX':'xoTurnO'),line('xoPickCell'));}
   function choose(i){if(phase!=='play'||over||busy||cells[i])return;fx.click();sel=i;
-    const a=pics[i];opts=shuffle([a,...shuffle(pool.filter(x=>x.id!==a.id),2)]);draw();status(head()+t.xoAnswer);
-    // on a small screen the question sits under the board, so bring it into view
-    setTimeout(()=>$('#xoq .xoq')?.scrollIntoView({block:'end',behavior:'smooth'}),50);ask();}
+    const a=pics[i];opts=shuffle([a,...shuffle(pool.filter(x=>x.id!==a.id),2)]);draw();status(head()+t.xoAnswer);ask();}
   function ask(){if(sel<0||over)return;
     if(kind==='names')say(line('xoWhatName'));
     else if(kind==='sounds')say(line('xoWhichSound'));
