@@ -156,7 +156,8 @@
    "clip": [
     6.3,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "cow": {
@@ -196,7 +197,8 @@
    "clip": [
     5.6,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "sheep": {
@@ -236,7 +238,8 @@
    "clip": [
     9.7,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "goat": {
@@ -276,7 +279,8 @@
    "clip": [
     4.9,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "donkey": {
@@ -476,7 +480,8 @@
    "clip": [
     0.1,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "turkey": {
@@ -516,7 +521,8 @@
    "clip": [
     0.3,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "dog": {
@@ -556,7 +562,8 @@
    "clip": [
     10.5,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "cat": {
@@ -597,7 +604,8 @@
    "clip": [
     0.4,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "owl": {
@@ -637,7 +645,8 @@
    "clip": [
     14.8,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "raven": {
@@ -797,7 +806,8 @@
    "clip": [
     5.6,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "pigeon": {
@@ -837,7 +847,8 @@
    "clip": [
     0.8,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "canary": {
@@ -997,7 +1008,8 @@
    "clip": [
     12.7,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "eagle": {
@@ -1037,7 +1049,8 @@
    "clip": [
     0,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "frog": {
@@ -1197,7 +1210,8 @@
    "clip": [
     5.2,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "cicada": {
@@ -1441,7 +1455,8 @@
    "clip": [
     12.6,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "gibbon": {
@@ -1525,7 +1540,8 @@
    "clip": [
     0.8,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "tiger": {
@@ -1565,7 +1581,8 @@
    "clip": [
     8.3,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "hippo": {
@@ -1605,7 +1622,8 @@
    "clip": [
     34.1,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "rattlesnake": {
@@ -1645,7 +1663,8 @@
    "clip": [
     15.8,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "swan": {
@@ -1685,7 +1704,8 @@
    "clip": [
     0,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "crane": {
@@ -1725,7 +1745,8 @@
    "clip": [
     4.6,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "penguin": {
@@ -1751,7 +1772,8 @@
    "clip": [
     6.8,
     4
-   ]
+   ],
+   "mute": true
   },
   "snd": {
    "file": "Pinguin Colony at Gourdin Island  in the Antarctica Peninsula",
@@ -1805,7 +1827,8 @@
    "clip": [
     20.8,
     2
-   ]
+   ],
+   "mute": true
   }
  },
  "elk": {
@@ -1845,7 +1868,8 @@
    "clip": [
     0,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "stork": {
@@ -1925,7 +1949,8 @@
    "clip": [
     3.9,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "cheetah": {
@@ -2005,7 +2030,8 @@
    "clip": [
     4.5,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "zebra": {
@@ -2045,7 +2071,8 @@
    "clip": [
     0.1,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "rhino": {
@@ -2085,7 +2112,8 @@
    "clip": [
     4.3,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "camel": {
@@ -2125,7 +2153,8 @@
    "clip": [
     8,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "fennec": {
@@ -2165,7 +2194,8 @@
    "clip": [
     1.4,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "ostrich": {
@@ -2205,7 +2235,8 @@
    "clip": [
     7.7,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "kangaroo": {
@@ -2272,7 +2303,8 @@
    "clip": [
     1.4,
     4
-   ]
+   ],
+   "mute": true
   },
   "snd": {
    "file": "صوت الكوالا.mp3",
@@ -2326,7 +2358,8 @@
    "clip": [
     0.4,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "gorilla": {
@@ -2407,7 +2440,8 @@
    "clip": [
     0,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "polarbear": {
@@ -2447,7 +2481,8 @@
    "clip": [
     1.9,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "walrus": {
@@ -2487,7 +2522,8 @@
    "clip": [
     0.5,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "turtle": {
@@ -2568,7 +2604,8 @@
    "clip": [
     0,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "hedgehog": {
@@ -2648,7 +2685,8 @@
    "clip": [
     0.8,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "llama": {
@@ -2688,7 +2726,8 @@
    "clip": [
     0,
     2.8
-   ]
+   ],
+   "mute": true
   }
  },
  "seal": {
@@ -2728,7 +2767,8 @@
    "clip": [
     4.3,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "buffalo": {
@@ -2754,7 +2794,8 @@
    "clip": [
     3.3,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "bat": {
@@ -2794,7 +2835,8 @@
    "clip": [
     1.7,
     4
-   ]
+   ],
+   "mute": true
   }
  }
 }

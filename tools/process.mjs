@@ -55,10 +55,10 @@ for(const [id,r] of Object.entries(src)){
       ff(['-ss',String(L.start),'-t',String(L.len),'-i',raw,'-vf','scale=480:360:force_original_aspect_ratio=increase,crop=480:360'+(r.vid.cropx!=null?':(iw-ow)*'+r.vid.cropx+':0':'')+',fps=25','-c:v','libx264','-profile:v','main','-pix_fmt','yuv420p','-crf','28','-preset','slow',
         '-af',`loudnorm=I=-16:TP=-1.5,afade=t=in:d=0.05,afade=t=out:st=${fo.toFixed(2)}:d=0.3`,'-c:a','aac','-b:a','96k','-ac','1','-movflags','+faststart',out]);
       if(fs.statSync(out).size>700<<10){ff(['-i',out,'-c:v','libx264','-profile:v','main','-pix_fmt','yuv420p','-crf','33','-preset','slow','-c:a','copy','-movflags','+faststart',out+'.tmp.mp4']);fs.renameSync(out+'.tmp.mp4',out);}
-      // animals with no separate recording take their sound from the clip
-      // mute: the clip's own sound is not this animal, so the game shows it silent and the animal has no sound
+      // animals with no separate recording take their sound from the clip, before any muting
+      const so=path.join(root,'media/snd',id+'.mp3');if(!r.snd)ff(['-i',out,'-vn','-ac','1','-ar','44100','-b:a','96k',so]);
+      // mute: the reviewer chose to show this clip without its own sound
       if(r.vid.mute){ff(['-i',out,'-c:v','copy','-an','-movflags','+faststart',out+'.tmp.mp4']);fs.renameSync(out+'.tmp.mp4',out);}
-      const so=path.join(root,'media/snd',id+'.mp3');if(!r.snd&&!r.vid.mute)ff(['-i',out,'-vn','-ac','1','-ar','44100','-b:a','96k',so]);
       r.vid.clip=[+L.start.toFixed(1),+L.len.toFixed(1)];line.push(`vid ${(fs.statSync(out).size>>10)}k @${L.start.toFixed(1)}s`);}}
   console.log(line.join(' | '));report.push(line);fs.writeFileSync(path.join(here,'sources.json'),JSON.stringify(src,null,1));
 }
