@@ -305,7 +305,7 @@ function xo(kind){
   function choose(i){if(phase!=='play'||over||busy||cells[i])return;fx.click();sel=i;
     const a=pics[i];opts=shuffle([a,...shuffle(pool.filter(x=>x.id!==a.id),2)]);draw();status(head()+t.xoAnswer);
     // on a small screen the question sits under the board, so bring it into view
-    $('#xoq .xoq')?.scrollIntoView({block:'nearest',behavior:'smooth'});ask();}
+    setTimeout(()=>$('#xoq .xoq')?.scrollIntoView({block:'end',behavior:'smooth'}),50);ask();}
   function ask(){if(sel<0||over)return;
     if(kind==='names')say(line('xoWhatName'));
     else if(kind==='sounds')say(line('xoWhichSound'));
