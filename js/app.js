@@ -300,7 +300,7 @@ function xo(kind){
       tools:(phase==='study'?tb('tReady','light',t.readyBtn):'')+tb('tRepeat','ear',t.repeat,phase==='study'||over||sel<0)+tb('tHelp','help',t.help)+'<span class="grow"></span>'+tb('tNew','renew',t.newGame)+tb('tGames','grid',t.gamesMenu)+homeTools(),status:''});
     $$('#grid .cell').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
     $$('#xoq .xop').forEach(b=>b.onclick=()=>playAnimal(opts[+b.dataset.k]));
-    $('#xoq .xoa').forEach(b=>b.onclick=()=>answer(+b.dataset.k,b));
+    $$('#xoq .xoa').forEach(b=>b.onclick=()=>answer(+b.dataset.k,b));
     on('#xoq .xoback',()=>{if(busy)return;sel=-1;opts=[];draw();status(head()+t.xoPickCell);});
     on('#tReady',()=>{phase='play';draw();prompt();});on('#tRepeat',()=>ask());on('#tHelp',()=>say({text:t.helpXO}));
     on('#tNew',()=>xo(kind));on('#tGames',()=>{stopTalk();gamesMenu();});on('#tHome',()=>{stopTalk();xoScore={x:0,o:0};mainMenu();});};
