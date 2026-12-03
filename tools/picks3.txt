@@ -1,0 +1,4 @@
+PICKS wadi
+snd kangaroo = DELETE
+snd turtle = DELETE
+snd gorilla = DELETE

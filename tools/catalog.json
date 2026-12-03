@@ -1,0 +1,739 @@
+{
+ "habitats": {
+  "farm": {
+   "ar": "المزرعة",
+   "en": "Farm"
+  },
+  "home": {
+   "ar": "البيت",
+   "en": "Home"
+  },
+  "forest": {
+   "ar": "الغابة",
+   "en": "Forest"
+  },
+  "jungle": {
+   "ar": "الغابة المطيرة",
+   "en": "Rainforest"
+  },
+  "savanna": {
+   "ar": "السافانا",
+   "en": "Savanna"
+  },
+  "desert": {
+   "ar": "الصحراء",
+   "en": "Desert"
+  },
+  "polar": {
+   "ar": "المناطق القطبية",
+   "en": "Polar lands"
+  },
+  "ocean": {
+   "ar": "المحيط",
+   "en": "Ocean"
+  },
+  "water": {
+   "ar": "الأنهار والبحيرات",
+   "en": "Rivers & lakes"
+  },
+  "garden": {
+   "ar": "الحقول والحدائق",
+   "en": "Fields & gardens"
+  }
+ },
+ "animals": [
+  {
+   "id": "lion",
+   "sci": "Panthera leo",
+   "snd": "Lion raring-sound1TamilNadu178.ogg",
+   "vid": "Lions (Panthera leo) pride ....webm",
+   "hab": "savanna",
+   "ar": "الأسد",
+   "en": "Lion",
+   "far": "الأسد بيعيش في مجموعات اسمها الزُّمَر، وزئيره ممكن يتسمع من على بُعد 8 كيلومتر.",
+   "fen": "Lions live in groups called prides, and a lion's roar can be heard up to 8 km away."
+  },
+  {
+   "id": "elephant",
+   "sci": "Elephas maximus",
+   "snd": "Elephant voice - trumpeting.ogg",
+   "vid": "Elephant Koshik vocalizing - 126327009.ogv",
+   "hab": "jungle",
+   "ar": "الفيل",
+   "en": "Elephant",
+   "far": "الفيل بيستخدم خرطومه في الشرب والأكل والسلام على أصحابه، وبيطلع صوت عالي اسمه النَّفير.",
+   "fen": "An elephant uses its trunk to drink, eat and greet friends, and it trumpets loudly when excited."
+  },
+  {
+   "id": "wolf",
+   "sci": "Canis lupus",
+   "snd": "Wolf howls.ogg",
+   "hab": "forest",
+   "ar": "الذئب",
+   "en": "Wolf",
+   "far": "الذئاب بتعوي عشان تنادي على بعض وتعرّف الذئاب التانية إن المكان ده بتاعها.",
+   "fen": "Wolves howl to call their pack together and to tell other wolves to keep away."
+  },
+  {
+   "id": "horse",
+   "sci": "Equus ferus caballus",
+   "snd": "Wiehern.ogg",
+   "hab": "farm",
+   "ar": "الحصان",
+   "en": "Horse",
+   "far": "عينين الحصان على جنب راسه، فبيشوف حواليه تقريبًا من كل ناحية، وبيقدر ينام وهو واقف.",
+   "fen": "A horse's eyes are on the sides of its head, so it sees almost all around. It can even sleep standing up."
+  },
+  {
+   "id": "cow",
+   "sci": "Bos taurus",
+   "snd": "Single Cow Moo.ogg",
+   "hab": "farm",
+   "ar": "البقرة",
+   "en": "Cow",
+   "far": "البقرة بتبلع الأكل وبعدين ترجّعه وتمضغه تاني، وده اسمه الاجترار. ومنها بناخد اللبن.",
+   "fen": "A cow swallows its food, then brings it back up to chew again. This is called chewing the cud."
+  },
+  {
+   "id": "sheep",
+   "sci": "Ovis aries",
+   "snd": "Sheep bleating.ogg",
+   "hab": "farm",
+   "ar": "الخروف",
+   "en": "Sheep",
+   "far": "صوف الخروف بيدفّيه في البرد، والناس بتجزّه كل سنة عشان تعمل منه هدوم.",
+   "fen": "A sheep's wool keeps it warm, and people shear it every year to make clothes."
+  },
+  {
+   "id": "goat",
+   "sci": "Capra hircus",
+   "snd": "Herd of goats bleating.ogg",
+   "hab": "farm",
+   "ar": "الماعز",
+   "en": "Goat",
+   "far": "الماعز شاطرة جدًا في التسلّق، وممكن تطلع على صخور وجبال عالية.",
+   "fen": "Goats are excellent climbers and can walk up steep rocks and mountains."
+  },
+  {
+   "id": "donkey",
+   "sci": "Equus asinus",
+   "snd": "157763 felix-blume a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav",
+   "hab": "farm",
+   "ar": "الحمار",
+   "en": "Donkey",
+   "far": "الحمار صبور وقوي ويقدر يشيل حمول تقيلة، ونهيقه ممكن يتسمع من بعيد قوي.",
+   "fen": "Donkeys are strong and patient, and their loud bray can be heard from far away."
+  },
+  {
+   "id": "pig",
+   "sci": "Sus scrofa domesticus",
+   "snd": "Mudchute pig 1.ogg",
+   "vid": "Pigsinapen-usdavideo.ogv",
+   "hab": "farm",
+   "ar": "الخنزير",
+   "en": "Pig",
+   "far": "الخنزير بيتمرّغ في الطين عشان يبرّد جسمه ويحمي جلده من الشمس.",
+   "fen": "Pigs roll in mud to cool down and protect their skin from the sun."
+  },
+  {
+   "id": "rooster",
+   "sci": "Gallus gallus domesticus",
+   "snd": "Rooster crowing.ogg",
+   "vid": "Chickens scratching.webm",
+   "hab": "farm",
+   "ar": "الديك",
+   "en": "Rooster",
+   "far": "الديك بيصيح الصبح بدري، وبيصيح كمان في أوقات تانية من اليوم.",
+   "fen": "A rooster crows early in the morning, and at other times of the day too."
+  },
+  {
+   "id": "duck",
+   "sci": "Anas platyrhynchos",
+   "snd": "Pekin duck & mallard.ogg",
+   "vid": "Anas platyrhynchos.ogv",
+   "hab": "water",
+   "ar": "البطة",
+   "en": "Duck",
+   "far": "ريش البط عليه زيت بيمنع المية توصل لجسمه، فبيفضل ناشف وهو بيعوم.",
+   "fen": "A duck's feathers are coated with oil that keeps water out, so it stays dry while swimming."
+  },
+  {
+   "id": "goose",
+   "sci": "Anser anser",
+   "snd": "Anser anser - Greylag Goose XC436358.mp3",
+   "vid": "Wild Geese, Dingle Peninsula, Co. Kerry, Ireland-1290247.webm",
+   "hab": "water",
+   "ar": "الإوزة",
+   "en": "Goose",
+   "far": "الإوز بيطير في أسراب على شكل حرف V عشان يوفّر مجهوده في الرحلات الطويلة.",
+   "fen": "Geese fly in a V shape to save energy on long journeys."
+  },
+  {
+   "id": "turkey",
+   "sci": "Meleagris gallopavo",
+   "snd": "Meleagris gallopavo - Wild Turkey XC134155.ogg",
+   "hab": "forest",
+   "ar": "الديك الرومي",
+   "en": "Turkey",
+   "far": "الديك الرومي بينفش ريش ديله زي المروحة وبيطلع صوت «جوبل جوبل».",
+   "fen": "A male turkey fans out its tail feathers and makes a loud 'gobble gobble' call."
+  },
+  {
+   "id": "dog",
+   "sci": "Canis lupus familiaris",
+   "snd": "Barking of a dog.ogg",
+   "vid": "Dog barking.webm",
+   "hab": "home",
+   "ar": "الكلب",
+   "en": "Dog",
+   "far": "مناخير الكلب أقوى من مناخير الإنسان آلاف المرات، وبيستخدمها عشان يتعرّف على كل حاجة.",
+   "fen": "A dog's nose is thousands of times stronger than ours, and it uses it to explore everything."
+  },
+  {
+   "id": "cat",
+   "sci": "Felis catus",
+   "snd": "Meow.ogg",
+   "hab": "home",
+   "ar": "القطة",
+   "en": "Cat",
+   "far": "شنبات القطة بتساعدها تحس بالحاجات اللي حواليها حتى في الضلمة.",
+   "fen": "A cat's whiskers help it feel things around it, even in the dark."
+  },
+  {
+   "id": "owl",
+   "sci": "Strix aluco",
+   "snd": "Tawny Owl (Strix aluco) (W1CDR0001427 BD9).ogg",
+   "hab": "forest",
+   "ar": "البومة",
+   "en": "Owl",
+   "far": "البومة بتصطاد بالليل، وتقدر تلفّ راسها لورا تقريبًا من غير ما تحرّك جسمها.",
+   "fen": "Owls hunt at night and can turn their heads almost all the way round."
+  },
+  {
+   "id": "raven",
+   "sci": "Corvus corax",
+   "snd": "Common Raven (Corvus corax) (W1CDR0001449 BD6).ogg",
+   "vid": "Common raven calling (44456).webm",
+   "hab": "forest",
+   "ar": "الغراب",
+   "en": "Raven",
+   "far": "الغراب من أذكى الطيور، وبيقدر يحلّ ألغاز ويفتكر وشوش الناس.",
+   "fen": "Ravens are among the cleverest birds. They can solve puzzles and remember faces."
+  },
+  {
+   "id": "cuckoo",
+   "sci": "Cuculus canorus",
+   "snd": "Cuculus canorus.ogg",
+   "vid": "Common cuckoo (Cuculus canorus) in Slovakia.webm",
+   "hab": "forest",
+   "ar": "الوقواق",
+   "en": "Cuckoo",
+   "far": "صوت الوقواق «كوكو» هو اللي اتعملت على شكله ساعات الوقواق المشهورة.",
+   "fen": "The cuckoo's 'cuck-oo' call is the sound that cuckoo clocks copy."
+  },
+  {
+   "id": "peacock",
+   "sci": "Pavo cristatus",
+   "snd": "MalePeacockCall.ogg",
+   "vid": "Peacock Mating Call.ogv",
+   "hab": "jungle",
+   "ar": "الطاووس",
+   "en": "Peacock",
+   "far": "ذكر الطاووس بيفرد ريش ديله الملوّن زي المروحة، وصوته عالي وغريب.",
+   "fen": "A male peacock spreads its colourful tail like a fan, and its call is loud and strange."
+  },
+  {
+   "id": "parrot",
+   "sci": "Psittacus erithacus",
+   "snd": "African grey parrot sound.wav",
+   "hab": "jungle",
+   "ar": "الببغاء",
+   "en": "Parrot",
+   "far": "الببغاء الرمادي يقدر يقلّد الأصوات وكلام الناس، ويعيش عمر طويل ممكن يوصل 60 سنة.",
+   "fen": "The grey parrot can copy sounds and human words, and it can live for 60 years."
+  },
+  {
+   "id": "pigeon",
+   "sci": "Columba livia",
+   "snd": "Columba livia - Rock Dove XC539061.mp3",
+   "hab": "garden",
+   "ar": "الحمامة",
+   "en": "Pigeon",
+   "far": "الحمام يقدر يرجع لبيته من أماكن بعيدة جدًا، وزمان كانوا بيستخدموه في توصيل الرسايل.",
+   "fen": "Pigeons can find their way home from very far away, so people once used them to carry letters."
+  },
+  {
+   "id": "canary",
+   "sci": "Serinus canaria",
+   "snd": "Serinus canaria forma domestica - audio 01 ies.ogg",
+   "hab": "home",
+   "ar": "الكناري",
+   "en": "Canary",
+   "far": "الكناري طائر صغير صوته حلو، والذكر هو اللي بيغنّي أكتر.",
+   "fen": "The canary is a small bird with a sweet song. The males sing the most."
+  },
+  {
+   "id": "nightingale",
+   "sci": "Luscinia megarhynchos",
+   "snd": "Common Nightingale (Luscinia megarhynchos) (W1CDR0001376 BD18).ogg",
+   "hab": "forest",
+   "ar": "العندليب",
+   "en": "Nightingale",
+   "far": "العندليب مشهور بغناه الجميل، وبيغني بالليل كمان مش بالنهار بس.",
+   "fen": "The nightingale is famous for its beautiful song, which it sings at night as well as by day."
+  },
+  {
+   "id": "loon",
+   "sci": "Gavia immer",
+   "snd": "Common loon tremolo.ogg",
+   "hab": "water",
+   "ar": "الغوّاص",
+   "en": "Loon",
+   "far": "الغوّاص طائر بيغطس في المية عشان يصطاد السمك، وصوته بيشبه الضحكة.",
+   "fen": "The loon dives underwater to catch fish, and its call sounds like laughter."
+  },
+  {
+   "id": "kookaburra",
+   "sci": "Dacelo novaeguineae",
+   "snd": "Dacelo novaeguineae ANWC X00516.opus",
+   "hab": "forest",
+   "ar": "الكوكابورا",
+   "en": "Kookaburra",
+   "far": "الكوكابورا طائر من أستراليا صوته شبه الضحك العالي، عشان كده اسمه «الطائر الضاحك».",
+   "fen": "The kookaburra from Australia has a call like loud laughter, so it is called the laughing bird."
+  },
+  {
+   "id": "eagle",
+   "sci": "Haliaeetus leucocephalus",
+   "snd": "Bald Eagle Yellowstone National Park.ogg",
+   "hab": "water",
+   "ar": "العُقاب",
+   "en": "Eagle",
+   "far": "نظر العُقاب قوي جدًا، يقدر يشوف سمكة في المية وهو طاير عالي في السما.",
+   "fen": "An eagle's eyesight is so sharp it can spot a fish in the water from high in the sky."
+  },
+  {
+   "id": "frog",
+   "sci": "Pelophylax ridibundus",
+   "snd": "Pelophylax ridibundus at Mali lag, Botevgrad, Bulgaria.ogg",
+   "hab": "water",
+   "ar": "الضفدع",
+   "en": "Frog",
+   "far": "الضفدع بينفخ كيس تحت بقه عشان يعلّي صوت نقيقه.",
+   "fen": "A frog puffs up a pouch under its mouth to make its croak louder."
+  },
+  {
+   "id": "cricket",
+   "sci": "Gryllus campestris",
+   "snd": "BioAcoustica 991 3 Gryllus campestris 142r3.flac",
+   "vid": "Gryllus campestris -- Feldgrille.webm",
+   "hab": "garden",
+   "ar": "صرّار الليل",
+   "en": "Cricket",
+   "far": "صرّار الليل بيطلع صوته بإنه يحكّ جناحاته في بعض، مش من بقه.",
+   "fen": "A cricket chirps by rubbing its wings together, not with its mouth."
+  },
+  {
+   "id": "bee",
+   "sci": "Apis mellifera",
+   "snd": "Bee buzzing sound (animal noises).opus",
+   "hab": "garden",
+   "ar": "النحلة",
+   "en": "Bee",
+   "far": "النحلة بتنقل حبوب اللقاح من زهرة لزهرة، وبتعمل العسل في الخلية.",
+   "fen": "Bees carry pollen from flower to flower and make honey in their hive."
+  },
+  {
+   "id": "mosquito",
+   "sci": "Culex pipiens",
+   "snd": "Mosquito attack.ogg",
+   "hab": "water",
+   "ar": "الناموسة",
+   "en": "Mosquito",
+   "far": "الطنين اللي بنسمعه من الناموسة هو صوت جناحاتها اللي بتضرب مئات المرات في الثانية.",
+   "fen": "The whine of a mosquito is the sound of its wings beating hundreds of times a second."
+  },
+  {
+   "id": "cicada",
+   "sci": "Cicada orni",
+   "snd": "Cicada orni (Singing).ogg",
+   "vid": "Cicada orni calling.ogv",
+   "hab": "garden",
+   "ar": "الزيز",
+   "en": "Cicada",
+   "far": "الزيز من أعلى الحشرات صوتًا، وبيغني في الأيام الحر في الصيف.",
+   "fen": "The cicada is one of the loudest insects, and it sings on hot summer days."
+  },
+  {
+   "id": "dolphin",
+   "sci": "Tursiops truncatus",
+   "snd": "161691 felixblume dolphin-screaming-underwater-in-caribbean-sea-mexico.wav",
+   "hab": "ocean",
+   "ar": "الدولفين",
+   "en": "Dolphin",
+   "far": "الدولفين بيتنفس هوا زينا، فلازم يطلع على سطح المية عشان ياخد نفَس.",
+   "fen": "Dolphins breathe air like us, so they swim up to the surface to take a breath."
+  },
+  {
+   "id": "whale",
+   "sci": "Megaptera novaeangliae",
+   "snd": "Humpback-Whale-Song-on-the-Southern-Ocean-Feeding-Grounds-Implications-for-Cultural-Transmission-pone.0079422.s003.oga",
+   "hab": "ocean",
+   "ar": "الحوت الأحدب",
+   "en": "Humpback whale",
+   "far": "ذكور الحوت الأحدب بتغني أغاني طويلة تحت المية ممكن تفضل ساعات.",
+   "fen": "Male humpback whales sing long songs underwater that can go on for hours."
+  },
+  {
+   "id": "elephantseal",
+   "sci": "Mirounga angustirostris",
+   "vid": "Mirounga angustirostris calling closeup.webm",
+   "hab": "ocean",
+   "ar": "فيل البحر",
+   "en": "Elephant seal",
+   "far": "ذكر فيل البحر عنده مناخير كبيرة زي الخرطوم بيستخدمها عشان يعلّي صوته.",
+   "fen": "A male elephant seal has a big trunk-like nose that makes its call much louder."
+  },
+  {
+   "id": "chimp",
+   "sci": "Pan troglodytes",
+   "snd": "Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s005.oga",
+   "hab": "jungle",
+   "ar": "الشمبانزي",
+   "en": "Chimpanzee",
+   "far": "الشمبانزي ذكي جدًا وبيستخدم العيدان كأدوات عشان يطلّع النمل من بيوته.",
+   "fen": "Chimpanzees are very clever and use sticks as tools to fish ants out of nests."
+  },
+  {
+   "id": "howler",
+   "sci": "Alouatta pigra",
+   "snd": "BioAcoustica 2- howler cuevas short.flac",
+   "hab": "jungle",
+   "ar": "القرد العوّاء",
+   "en": "Howler monkey",
+   "far": "القرد العوّاء من أعلى الحيوانات صوتًا على الأرض، وصوته بيتسمع من كيلومترات.",
+   "fen": "Howler monkeys are among the loudest land animals; their calls carry for kilometres."
+  },
+  {
+   "id": "gibbon",
+   "sci": "Hylobates lar",
+   "snd": "Lar Gibbon hoots.ogg",
+   "hab": "jungle",
+   "ar": "الجيبون",
+   "en": "Gibbon",
+   "far": "الجيبون بيتنطّط بين الشجر بدراعاته الطويلة، والعيلة بتغني مع بعض كل صبح.",
+   "fen": "Gibbons swing through trees on long arms, and families sing together every morning."
+  },
+  {
+   "id": "hyena",
+   "sci": "Crocuta crocuta",
+   "snd": "Spotted Hyaena (Crocuta crocuta) (W1CDR0000381 BD12).ogg",
+   "hab": "savanna",
+   "ar": "الضبع",
+   "en": "Hyena",
+   "far": "الضبع المرقّط بيطلع صوت شبه الضحك لما يكون متوتر أو متحمس.",
+   "fen": "The spotted hyena makes a giggling sound when it is nervous or excited."
+  },
+  {
+   "id": "tiger",
+   "sci": "Panthera tigris",
+   "snd": "Tiger sound effect.wav",
+   "hab": "jungle",
+   "ar": "النمر",
+   "en": "Tiger",
+   "far": "كل نمر خطوطه مختلفة عن أي نمر تاني، زي بصمة الإيد عندنا.",
+   "fen": "Every tiger has its own stripe pattern, just like our fingerprints."
+  },
+  {
+   "id": "hippo",
+   "sci": "Hippopotamus amphibius",
+   "snd": "Hippopotamus sound effect.wav",
+   "hab": "water",
+   "ar": "فرس النهر",
+   "en": "Hippopotamus",
+   "far": "فرس النهر بيقضي معظم النهار في المية عشان جلده ما يتحرقش من الشمس.",
+   "fen": "A hippo spends most of the day in water to keep its skin safe from the sun."
+  },
+  {
+   "id": "rattlesnake",
+   "sci": "Crotalus atrox",
+   "snd": "Rattlesnake.ogg",
+   "hab": "desert",
+   "ar": "الأفعى الجرسية",
+   "en": "Rattlesnake",
+   "far": "الأفعى الجرسية بتهزّ جرس في آخر ديلها عشان تحذّر اللي يقرّب منها.",
+   "fen": "A rattlesnake shakes the rattle at the end of its tail to warn others away."
+  },
+  {
+   "id": "swan",
+   "sci": "Cygnus olor",
+   "snd": "Cygnus olor - Mute Swan XC434964.mp3",
+   "vid": "Cygnus olor RMOV0058.ogv",
+   "hab": "water",
+   "ar": "البجعة",
+   "en": "Swan",
+   "far": "البجعة بتختار شريك واحد وبيفضلوا مع بعض سنين طويلة.",
+   "fen": "Swans choose one partner and often stay together for many years."
+  },
+  {
+   "id": "crane",
+   "sci": "Grus grus",
+   "snd": "Grus grus - Common Crane XC594758.mp3",
+   "hab": "water",
+   "ar": "الكُركي",
+   "en": "Crane",
+   "far": "طيور الكُركي بترقص وتنط في الهوا، وندائها عالي وبيتسمع من بعيد.",
+   "fen": "Cranes dance and leap in the air, and their trumpeting calls carry a long way."
+  },
+  {
+   "id": "penguin",
+   "sci": "Aptenodytes patagonicus",
+   "snd": "King Penguin Rookery Audio.oga",
+   "hab": "polar",
+   "ar": "البطريق",
+   "en": "Penguin",
+   "far": "البطريق ما بيطيرش، لكنه سبّاح ماهر جدًا، وكل فرخ بيعرف صوت أبوه وأمه وسط الزحمة.",
+   "fen": "Penguins cannot fly but are superb swimmers, and each chick knows its parents' voices in a crowd."
+  },
+  {
+   "id": "gull",
+   "sci": "Larus argentatus",
+   "snd": "Herring Gull (Larus argentatus) (W1CDR0001420 BD12).ogg",
+   "hab": "ocean",
+   "ar": "النورس",
+   "en": "Seagull",
+   "far": "النورس بيعيش جنب البحر وبياكل تقريبًا أي حاجة، وصوته عالي ومميز.",
+   "fen": "Seagulls live by the sea, eat almost anything and have loud, noisy calls."
+  },
+  {
+   "id": "elk",
+   "sci": "Cervus canadensis",
+   "snd": "Elkbellow.ogg",
+   "hab": "forest",
+   "ar": "الإلكة",
+   "en": "Elk",
+   "far": "ذكر الإلكة عنده قرون كبيرة بتتجدد كل سنة، وبيطلع صوت عالي زي الصفارة.",
+   "fen": "A male elk grows huge antlers every year and makes a loud whistling call called a bugle."
+  },
+  {
+   "id": "stork",
+   "sci": "Ciconia ciconia",
+   "snd": "Klapperstorch.ogg",
+   "hab": "garden",
+   "ar": "اللقلق",
+   "en": "Stork",
+   "far": "اللقلق تقريبًا ما بيطلعش صوت من حنجرته، وبدل كده بيطقطق بمنقاره.",
+   "fen": "The stork is almost silent; instead it makes a clattering sound with its beak."
+  },
+  {
+   "id": "fox",
+   "sci": "Vulpes vulpes",
+   "snd": "Red Fox (Vulpes vulpes) (W1CDR0001529 BD12).ogg",
+   "hab": "forest",
+   "ar": "الثعلب",
+   "en": "Fox",
+   "far": "ودان الثعلب حساسة جدًا لدرجة إنه بيسمع الفار وهو ماشي تحت التلج.",
+   "fen": "A fox's hearing is so good it can hear a mouse moving under the snow."
+  },
+  {
+   "id": "cheetah",
+   "sci": "Acinonyx jubatus",
+   "snd": "Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga",
+   "hab": "savanna",
+   "ar": "الفهد",
+   "en": "Cheetah",
+   "far": "الفهد أسرع حيوان على الأرض، وبدل ما يزأر بيطلع صوت شبه زقزقة العصافير.",
+   "fen": "The cheetah is the fastest land animal, and instead of roaring it chirps like a bird."
+  },
+  {
+   "id": "giraffe",
+   "sci": "Giraffa camelopardalis",
+   "snd": "Giraffe Hum.oga",
+   "hab": "savanna",
+   "ar": "الزرافة",
+   "en": "Giraffe",
+   "far": "الزرافة أطول حيوان في الدنيا، ورقبتها بتساعدها توصل لورق الشجر العالي.",
+   "fen": "The giraffe is the tallest animal in the world; its neck helps it reach high leaves."
+  },
+  {
+   "id": "zebra",
+   "sci": "Equus quagga",
+   "hab": "savanna",
+   "ar": "الحمار الوحشي",
+   "en": "Zebra",
+   "far": "كل حمار وحشي ليه خطوط مختلفة، والخطوط بتلخبط الحيوانات المفترسة.",
+   "fen": "Every zebra has its own stripes, and the stripes confuse animals that hunt them."
+  },
+  {
+   "id": "rhino",
+   "sci": "Ceratotherium simum",
+   "hab": "savanna",
+   "ar": "وحيد القرن",
+   "en": "Rhinoceros",
+   "far": "قرن وحيد القرن معمول من نفس المادة اللي معمولة منها ضوافرنا.",
+   "fen": "A rhino's horn is made of the same material as our fingernails."
+  },
+  {
+   "id": "camel",
+   "sci": "Camelus dromedarius",
+   "hab": "desert",
+   "ar": "الجمل",
+   "en": "Camel",
+   "far": "الجمل بيخزّن الدهون في سنامه، ويقدر يستحمل أيام طويلة من غير مية.",
+   "fen": "A camel stores fat in its hump and can go many days without water."
+  },
+  {
+   "id": "fennec",
+   "sci": "Vulpes zerda",
+   "hab": "desert",
+   "ar": "ثعلب الفنك",
+   "en": "Fennec fox",
+   "far": "ودان الفنك الكبيرة بتساعده يسمع الفرايس وكمان بتطلّع الحرارة من جسمه.",
+   "fen": "The fennec's huge ears help it hear prey and also let heat escape from its body."
+  },
+  {
+   "id": "ostrich",
+   "sci": "Struthio camelus",
+   "hab": "savanna",
+   "ar": "النعامة",
+   "en": "Ostrich",
+   "far": "النعامة أكبر طائر في الدنيا، وما بتطيرش لكنها بتجري أسرع من الحصان.",
+   "fen": "The ostrich is the biggest bird. It cannot fly, but it runs faster than a horse."
+  },
+  {
+   "id": "kangaroo",
+   "sci": "Osphranter rufus",
+   "hab": "savanna",
+   "ar": "الكنغر",
+   "en": "Kangaroo",
+   "far": "صغير الكنغر بيعيش في جراب على بطن أمه لحد ما يكبر.",
+   "fen": "A baby kangaroo lives in a pouch on its mother's belly until it grows bigger."
+  },
+  {
+   "id": "koala",
+   "sci": "Phascolarctos cinereus",
+   "hab": "forest",
+   "ar": "الكوالا",
+   "en": "Koala",
+   "far": "الكوالا بياكل ورق شجر الكافور تقريبًا بس، وبينام أغلب اليوم.",
+   "fen": "Koalas eat almost only eucalyptus leaves and sleep most of the day."
+  },
+  {
+   "id": "panda",
+   "sci": "Ailuropoda melanoleuca",
+   "hab": "forest",
+   "ar": "الباندا",
+   "en": "Giant panda",
+   "far": "الباندا بتقضي معظم يومها في أكل البامبو، ممكن تاكل منه أكتر من 12 كيلو في اليوم.",
+   "fen": "Pandas spend most of the day eating bamboo, more than 12 kg of it a day."
+  },
+  {
+   "id": "gorilla",
+   "sci": "Gorilla gorilla",
+   "hab": "jungle",
+   "ar": "الغوريلا",
+   "en": "Gorilla",
+   "far": "الغوريلا أكبر القرود، وبتخبط على صدرها عشان تبيّن قوتها.",
+   "fen": "Gorillas are the largest apes, and they beat their chests to show how strong they are."
+  },
+  {
+   "id": "bear",
+   "sci": "Ursus arctos",
+   "hab": "forest",
+   "ar": "الدب البني",
+   "en": "Brown bear",
+   "far": "الدب البني بياكل كتير في الخريف، وبعدين بينام طول الشتا في جحره.",
+   "fen": "Brown bears eat a lot in autumn, then sleep through the winter in a den."
+  },
+  {
+   "id": "polarbear",
+   "sci": "Ursus maritimus",
+   "hab": "polar",
+   "ar": "الدب القطبي",
+   "en": "Polar bear",
+   "far": "جلد الدب القطبي أسود تحت الفرو الأبيض، وده بيساعده يمتص دفا الشمس.",
+   "fen": "Under its white fur, a polar bear's skin is black, which helps it soak up the sun's warmth."
+  },
+  {
+   "id": "walrus",
+   "sci": "Odobenus rosmarus",
+   "hab": "polar",
+   "ar": "الفظ",
+   "en": "Walrus",
+   "far": "الفظ بيستخدم نابه الطويل عشان يشدّ نفسه ويطلع على الجليد.",
+   "fen": "A walrus uses its long tusks to pull itself up onto the ice."
+  },
+  {
+   "id": "turtle",
+   "sci": "Chelonia mydas",
+   "hab": "ocean",
+   "ar": "السلحفاة البحرية",
+   "en": "Sea turtle",
+   "far": "أنثى السلحفاة البحرية بترجع لنفس الشط اللي اتولدت فيه عشان تحط بيضها في الرمل.",
+   "fen": "A female sea turtle returns to the beach where she hatched to lay her eggs in the sand."
+  },
+  {
+   "id": "crocodile",
+   "sci": "Crocodylus niloticus",
+   "hab": "water",
+   "ar": "التمساح",
+   "en": "Crocodile",
+   "far": "تمساح النيل بيقدر يفضل تحت المية أكتر من ساعة من غير ما يتنفس.",
+   "fen": "A Nile crocodile can stay underwater for more than an hour without breathing."
+  },
+  {
+   "id": "hedgehog",
+   "sci": "Erinaceus europaeus",
+   "hab": "garden",
+   "ar": "القنفذ",
+   "en": "Hedgehog",
+   "far": "القنفذ بيكوّر نفسه زي الكورة لما يخاف، فالأشواك بتحميه.",
+   "fen": "A hedgehog rolls into a ball when scared, so its spines protect it."
+  },
+  {
+   "id": "squirrel",
+   "sci": "Sciurus vulgaris",
+   "hab": "forest",
+   "ar": "السنجاب",
+   "en": "Squirrel",
+   "far": "السنجاب بيدفن البندق والبذور عشان ياكلها في الشتا.",
+   "fen": "Squirrels bury nuts and seeds to eat later in the winter."
+  },
+  {
+   "id": "llama",
+   "sci": "Lama glama",
+   "hab": "farm",
+   "ar": "اللاما",
+   "en": "Llama",
+   "far": "اللاما أصلها من جبال أمريكا الجنوبية، وبتطلع صوت همهمة ناعمة، ولما تتضايق ممكن تِتِف!",
+   "fen": "Llamas come from the mountains of South America. They hum softly, and when annoyed they may spit!"
+  },
+  {
+   "id": "seal",
+   "sci": "Phoca vitulina",
+   "hab": "ocean",
+   "ar": "كلب البحر",
+   "en": "Seal",
+   "far": "كلب البحر بيعوم بسرعة تحت المية ويقدر يكتم نَفَسه حوالي نص ساعة، وبيستريح على الصخور جنب الشط.",
+   "fen": "Seals are fast swimmers that can hold their breath for about half an hour, and they rest on rocks by the shore."
+  },
+  {
+   "id": "buffalo",
+   "sci": "Bubalus bubalis",
+   "hab": "farm",
+   "ar": "الجاموس",
+   "en": "Water buffalo",
+   "far": "الجاموس بيحب ينزل في المية والطين عشان يبرّد جسمه، ومن لبنه بيتعمل جبن وزبدة كتير.",
+   "fen": "Water buffalo love wallowing in water and mud to keep cool, and their milk makes lots of cheese and butter."
+  },
+  {
+   "id": "bat",
+   "sci": "Pteropus",
+   "hab": "forest",
+   "ar": "الخفاش",
+   "en": "Bat",
+   "far": "الخفاش هو الحيوان الثديي الوحيد اللي بيطير بجد، وبيلاقي طريقه في الضلمة بالصدى: بيطلع أصوات ويسمع رجوعها.",
+   "fen": "Bats are the only mammals that can truly fly, and many find their way in the dark by echolocation."
+  }
+ ]
+}

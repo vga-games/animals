@@ -1,0 +1,14 @@
+_test.html
+node_modules/
+review.html
+picker.html
+tools/candidates.json
+tools/cand.log
+tools/.keys.json
+tools/fscands.json
+tools/cand2.log
+extras/
+final.html
+resnd.html
+picker-new.html
+tools/*.log

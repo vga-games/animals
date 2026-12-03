@@ -1,0 +1,12 @@
+PICKS wadi
+img llama = Lama glama Laguna Colorada 2.jpg
+snd llama = freesound:623809 Alpaca noises
+vid llama = Lamas (Tierpark Zittau) (3).webm
+img seal = Common seal (Phoca vitulina).jpg
+snd seal = freesound:450751 Sound of a Seal
+vid seal = Harbor seal 2024 10 19 03.webm
+img buffalo = BUFFALO159.JPG
+vid buffalo = Wasserbüffel (Büffelreservat Kapolnapuszta, Ungarn) (33).webm
+img bat = Polynesian flying fox (Pteropus tonganus) in flight Taveuni.jpg
+snd bat = freesound:170023 bats.wav
+vid bat = Bat Research (51945017230).webm

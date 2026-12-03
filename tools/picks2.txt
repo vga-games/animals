@@ -1,0 +1,7 @@
+PICKS wadi
+snd walrus = Walrus sound effect.wav
+snd crocodile = Alligatorbellow1.ogg
+snd penguin = freesound:150873 Pinguin Colony at Gourdin Island  in the Antarctica Peninsula
+snd chimp = freesound:400086 monkeys3.wav
+snd parrot = Amazona mercenarius - Scaly-naped Amazon XC250470.mp3
+snd ostrich = freesound:80378 strus i gesi.mp3

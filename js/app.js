@@ -1,0 +1,365 @@
+/* وادي الحيوانات / Animal Valley — game logic */
+(()=>{
+'use strict';
+const D=window.WADI,S=window.STR,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('#app');
+const ALL=D.animals,BY=Object.fromEntries(ALL.map(a=>[a.id,a])),SOUNDED=ALL.filter(a=>a.snd);
+const shuffle=(l,n=l.length)=>{const o=[...l];for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]];}return o.slice(0,n);};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=id=>`media/img/${id}.jpg?v=${D.mv[id]||1}`;
+
+/* ---------------- storage: players live on this device for good ---------------- */
+const KEY='wadi.v1';
+const store={load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}},save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}};
+const db=Object.assign({players:[],current:null,device:{lang:'ar',voice:'girl'}},store.load());
+const defSettings=()=>({lang:db.device.lang||'ar',voice:db.device.voice||'girl',vol:{voice:.9,animal:.9,fx:.6,music:.25},autoVid:true});
+let guest=null;
+const me=()=>guest||db.players.find(p=>p.id===db.current)||null;
+const set=()=>(me()?.settings)||defSettings();
+const L=()=>S[set().lang];
+function persist(){store.save();if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});}
+function newPlayer(name,avatar){const p={id:'p'+Date.now().toString(36),name,avatar,created:Date.now(),settings:defSettings(),seen:[],games:{}};db.players.push(p);db.current=p.id;persist();return p;}
+function record(game,stars,extra){const p=me();if(!p)return;const g=p.games[game]??={played:0,best:0,stars:0};g.played++;g.best=Math.max(g.best,stars);g.stars+=stars;Object.assign(g,extra||{});if(!guest)persist();}
+
+/* ---------------- sound: effects + music (WebAudio), animals + narration (files) ---------------- */
+let AC=null,musicGain=null,musicOn=false,musicTimer=0;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function blip(f,d=.08,type='square',v=1,at=0,slide=0){const a=ac();if(!a)return;const vol=set().vol.fx*v*.18;if(!vol)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02);}
+const fx={click:()=>blip(1400,.03,'square',.6),
+  good:()=>{[784,988,1319].forEach((f,i)=>blip(f,.12,'triangle',1,i*.07));},
+  bad:()=>blip(180,.22,'sawtooth',.9,0,110),
+  win:()=>{[523,659,784,1047,784,1047].forEach((f,i)=>blip(f,.16,'square',.8,i*.11));},
+  open:()=>{blip(660,.05,'triangle');blip(990,.07,'triangle',1,.05);}};
+/* a gentle General-MIDI-ish loop, the kind CD-ROM menus hummed in 1996 */
+const SONG=[[67,72,76,72],[69,72,77,72],[67,71,74,71],[67,72,76,79],[76,74,72,74],[77,76,74,72],[71,74,79,74],[72,76,72,0]];
+const midiF=m=>440*Math.pow(2,(m-69)/12);
+function startMusic(){const a=ac();if(!a||musicOn)return;musicOn=true;musicGain=a.createGain();musicGain.gain.value=set().vol.music*.35;musicGain.connect(a.destination);
+  let step=0,next=a.currentTime+.1;const beat=.32;
+  const tick=()=>{if(!musicOn)return;while(next<a.currentTime+.6){const bar=SONG[(step>>2)%SONG.length],n=bar[step&3];
+      if(n){const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=midiF(n);g.gain.setValueAtTime(.0001,next);g.gain.exponentialRampToValueAtTime(.5,next+.01);g.gain.exponentialRampToValueAtTime(.0001,next+beat*.95);o.connect(g).connect(musicGain);o.start(next);o.stop(next+beat);}
+      if((step&3)===0){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=midiF(bar[0]-24);g.gain.setValueAtTime(.35,next);g.gain.exponentialRampToValueAtTime(.0001,next+beat*3.6);o.connect(g).connect(musicGain);o.start(next);o.stop(next+beat*3.8);}
+      step++;next+=beat;}musicTimer=setTimeout(tick,120);};tick();}
+function stopMusic(){musicOn=false;clearTimeout(musicTimer);if(musicGain){musicGain.disconnect();musicGain=null;}}
+function syncMusic(){if(set().vol.music>0&&!document.hidden)startMusic();else stopMusic();if(musicGain)musicGain.gain.value=set().vol.music*.35;}
+
+let animalAudio=null,videoEl=null;
+function stopAnimal(){if(animalAudio){animalAudio.pause();animalAudio=null;}}
+function playAnimal(a){stopAnimal();stopTalk();if(!a.snd)return Promise.resolve();const au=new Audio(`media/snd/${a.id}.mp3?v=${D.mv[a.id]||1}`);au.volume=set().vol.animal;animalAudio=au;
+  duckMusic(true);return new Promise(r=>{au.onended=au.onerror=()=>{duckMusic(false);r();};au.play().catch(()=>{duckMusic(false);r();});});}
+function duckMusic(on){if(musicGain&&AC)musicGain.gain.setTargetAtTime(on?set().vol.music*.08:set().vol.music*.35,AC.currentTime,.1);}
+
+/* narration: recorded file if we have it, device voice otherwise */
+let talkId=0,talkAudio=null;
+function stopTalk(){talkId++;if(talkAudio){talkAudio.pause();talkAudio=null;}try{speechSynthesis.cancel();}catch(e){}}
+const hasRec=(voice,lang,key)=>!!D.voices?.[voice]?.[lang]?.includes(key);
+function ttsVoice(lang,kind){const vs=(window.speechSynthesis?.getVoices()||[]).filter(v=>v.lang.toLowerCase().startsWith(lang));if(!vs.length)return null;
+  const fem=/female|woman|zira|hoda|salma|zariyah|samantha|karen|victoria|susan|hazel|amira|laila|mariam|aria|jenny|sara|fiona|moira|tessa|amina|noura/i,male=/\bmale|david|mark|naayf|hamed|shakir|daniel|alex|fred|george|james|tarik|maged|guy|ryan|bassel|omar/i;
+  const want=kind==='man'||kind==='boy'?male:fem;const eg=vs.filter(v=>/eg/i.test(v.lang));return (eg.find(v=>want.test(v.name))||vs.find(v=>want.test(v.name))||eg[0]||vs[0]);}
+function sayPiece(p,my){const s=set(),lang=s.lang,vol=s.vol.voice;if(!vol)return Promise.resolve();
+  if(p.key&&hasRec(s.voice,lang,p.key))return new Promise(r=>{const au=new Audio(`voices/${s.voice}/${lang}/${p.key}.mp3?v=${D.vv||1}`);au.volume=vol;talkAudio=au;au.onended=au.onerror=r;au.play().catch(r);});
+  if(!window.speechSynthesis||!p.text)return Promise.resolve();
+  return new Promise(r=>{const u=new SpeechSynthesisUtterance(p.text.replace(/<[^>]+>/g,''));u.lang=lang==='ar'?'ar-EG':'en-US';const v=ttsVoice(lang,s.voice);if(v)u.voice=v;
+    u.pitch={boy:1.45,girl:1.7,man:.85,woman:1.1}[s.voice];u.rate=s.voice==='boy'||s.voice==='girl'?1.05:.98;u.volume=vol;u.onend=u.onerror=r;setTimeout(r,9000);if(my===talkId)speechSynthesis.speak(u);});}
+async function say(...parts){stopTalk();const my=talkId;duckMusic(true);for(const p of parts){if(my!==talkId)return;await sayPiece(p,my);}if(my===talkId)duckMusic(false);}
+const line=k=>({key:k,text:L().say[k]});
+const nameLine=a=>({key:'animal.'+a.id,text:a[set().lang]});
+const factLine=a=>({key:'fact.'+a.id,text:a['f'+set().lang]});
+const cheer=()=>{const i=Math.random()*4|0;return {txt:L().right[i],say:line('right'+(i+1))};};
+
+/* ---------------- icons ---------------- */
+const P={stroke:'#3a2a1a','stroke-width':2.4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'};
+const svg=(body,extra='')=>`<svg viewBox="0 0 32 32" aria-hidden="true" ${extra}><g stroke="${P.stroke}" stroke-width="${P['stroke-width']}" fill="none" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
+const I={
+  home:svg('<path d="M5 15 16 6l11 9"/><path d="M8 13v13h16V13"/><path d="M13 26v-7h6v7" fill="#f2c14e"/>'),
+  back:svg('<path d="M20 7l-9 9 9 9"/>'),
+  fwd:svg('<path d="M12 7l9 9-9 9"/>'),
+  ear:svg('<path d="M10 13a7 7 0 1 1 13 4c-2 3-4 3-4 6a3 3 0 0 1-6 0"/><path d="M14 13a3 3 0 0 1 5 1"/>'),
+  speak:svg('<path d="M5 12h5l7-6v20l-7-6H5z" fill="#f2c14e"/><path d="M21 11c2 3 2 7 0 10M24 8c4 5 4 11 0 16"/>'),
+  play:svg('<path d="M11 7v18l15-9z" fill="#f2c14e"/>'),
+  film:svg('<rect x="4" y="8" width="24" height="16" rx="2"/><path d="M14 12v8l6-4z" fill="#f2c14e"/>'),
+  renew:svg('<path d="M25 11a10 10 0 1 0 1 8"/><path d="M26 5v7h-7"/>'),
+  help:svg('<circle cx="16" cy="16" r="11"/><path d="M12.5 12.5a3.5 3.5 0 1 1 5 3c-1.2.7-1.5 1.4-1.5 2.5"/><circle cx="16" cy="22.5" r=".8" fill="#3a2a1a"/>'),
+  bulb:svg('<path d="M11 19a7 7 0 1 1 10 0c-1 1-1.5 2-1.5 3h-7c0-1-.5-2-1.5-3z" fill="#f2c14e"/><path d="M13 26h6"/>'),
+  grid:svg('<rect x="5" y="5" width="9" height="9"/><rect x="18" y="5" width="9" height="9"/><rect x="5" y="18" width="9" height="9"/><rect x="18" y="18" width="9" height="9" fill="#f2c14e"/>'),
+  book:svg('<path d="M5 7c4-1 8 0 11 2 3-2 7-3 11-2v18c-4-1-8 0-11 2-3-2-7-3-11-2z"/><path d="M16 9v18"/>'),
+  gear:svg('<circle cx="16" cy="16" r="4" fill="#f2c14e"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M7.5 24.5l2.8-2.8M21.7 10.3l2.8-2.8"/>'),
+  user:svg('<circle cx="16" cy="11" r="5"/><path d="M6 27c1-6 5-9 10-9s9 3 10 9"/>'),
+  star:svg('<path d="M16 4l3.6 7.6 8.4 1-6.2 5.8 1.6 8.3L16 22.6 8.6 26.7l1.6-8.3L4 12.6l8.4-1z" fill="#f2c14e"/>'),
+  starOff:svg('<path d="M16 4l3.6 7.6 8.4 1-6.2 5.8 1.6 8.3L16 22.6 8.6 26.7l1.6-8.3L4 12.6l8.4-1z" fill="#e6dcc2"/>'),
+  light:svg('<rect x="11" y="3" width="10" height="26" rx="4"/><circle cx="16" cy="9" r="2.5" fill="#d8342c"/><circle cx="16" cy="16" r="2.5" fill="#f2c14e"/><circle cx="16" cy="23" r="2.5" fill="#2f8a3e"/>'),
+  trophy:svg('<path d="M10 5h12v6a6 6 0 0 1-12 0z" fill="#f2c14e"/><path d="M10 7H6c0 4 2 6 4 6M22 7h4c0 4-2 6-4 6M16 17v5M11 27h10M13 22h6v5h-6z"/>'),
+  globe:svg('<circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c4 4 4 18 0 22M16 5c-4 4-4 18 0 22"/>'),
+  boy:svg('<circle cx="16" cy="17" r="9" fill="#f6d2a8"/><path d="M8 14c1-6 15-7 16 0-4-2-12-2-16 0z" fill="#5a3a1a"/><circle cx="13" cy="17" r="1" fill="#3a2a1a"/><circle cx="19" cy="17" r="1" fill="#3a2a1a"/><path d="M13 21c2 1.5 4 1.5 6 0"/>'),
+  girl:svg('<path d="M6 26c-1-9 1-19 10-19s11 10 10 19" fill="#7a3a1a"/><circle cx="16" cy="17" r="8" fill="#f6d2a8"/><path d="M8 15c2-5 14-6 16 0-5-3-11-3-16 0z" fill="#7a3a1a"/><circle cx="13" cy="17" r="1" fill="#3a2a1a"/><circle cx="19" cy="17" r="1" fill="#3a2a1a"/><path d="M13 21c2 1.5 4 1.5 6 0"/>'),
+  man:svg('<circle cx="16" cy="15" r="9" fill="#e8bb8a"/><path d="M7 12c2-6 16-6 18 0-5-2-13-2-18 0z" fill="#2a1a10"/><path d="M9 19c2 7 12 7 14 0-2 2-12 2-14 0z" fill="#2a1a10"/><circle cx="13" cy="15" r="1" fill="#3a2a1a"/><circle cx="19" cy="15" r="1" fill="#3a2a1a"/>'),
+  woman:svg('<path d="M6 27c0-10 2-20 10-20s10 10 10 20" fill="#1f5560"/><circle cx="16" cy="16" r="8" fill="#e8bb8a"/><circle cx="13" cy="16" r="1" fill="#3a2a1a"/><circle cx="19" cy="16" r="1" fill="#3a2a1a"/><path d="M13 20c2 1.5 4 1.5 6 0"/>'),
+  x:'<svg class="xom" viewBox="0 0 32 32" aria-label="X"><path d="M8 8l16 16M24 8L8 24" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/></svg>',o:'<svg class="xom" viewBox="0 0 32 32" aria-label="O"><circle cx="16" cy="16" r="9" fill="none" stroke="#1f6fb2" stroke-width="5"/></svg>'};
+
+/* ---------------- frame + small helpers ---------------- */
+let view=null;const cleanup=[];
+function frame({plates,body,tools,status,result}){
+  cleanup.splice(0).forEach(f=>f());stopAnimal();view=null;
+  const t=L();document.documentElement.lang=set().lang;document.documentElement.dir=t.dir;document.title=t.name;
+  app.innerHTML=`<div class="win"><div class="inner">
+    ${plates?`<div class="plates">${plates.map((p,i)=>`<div class="plate ${i?'sub':''}">${p}</div>`).join('')}</div>`:''}
+    <div class="body" ${tools?'':'style="grid-template-columns:1fr"'}><div class="board" id="board">${body}${result||''}</div>${tools?`<div class="tools" id="tools">${tools}</div>`:''}</div>
+    ${status!==undefined?`<div class="status" id="status" role="status" aria-live="polite">${status}</div>`:''}
+  </div></div>`;
+}
+const tb=(id,icon,tip,dis)=>`<button class="tb" id="${id}" data-tip="${esc(tip)}" aria-label="${esc(tip)}" ${dis?'disabled':''}>${I[icon]}</button>`;
+const on=(sel,fn)=>{const e=$(sel);if(e)e.addEventListener('click',ev=>{fx.click();fn(ev);});};
+const status=h=>{const e=$('#status');if(e)e.innerHTML=h;};
+function homeTools(){return tb('tHome','home',L().home);}
+
+/* ---------------- splash ---------------- */
+function splash(){
+  const t=L();const pick=shuffle(ALL,6);
+  app.innerHTML=`<div class="win"><div class="inner"><div class="board splash" id="board" style="min-height:min(80svh,600px)">
+    <div class="logo">${t.name}<small>${t.tag}</small></div>
+    <div class="parade">${pick.map(a=>`<img src="${img(a.id)}" alt="">`).join('')}</div>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div><div id="msg" style="font-weight:700">${t.loading}</div>
+    <button class="btn" id="lang">${I.globe} ${t.lang}</button></div></div></div>`;
+  document.documentElement.dir=t.dir;document.documentElement.lang=set().lang;document.title=t.name;
+  $('#lang').onclick=e=>{e.stopPropagation();db.device.lang=set().lang==='ar'?'en':'ar';if(me())me().settings.lang=db.device.lang;persist();splash();};
+  warmCache(p=>{$('#bar')&&($('#bar').style.width=Math.round(p*100)+'%');}).then(()=>{const m=$('#msg');if(!m)return;m.textContent=t.start;$('#bar').style.width='100%';
+    $('#board').style.cursor='pointer';$('#board').onclick=()=>{ac();fx.open();syncMusic();me()&&!guest?mainMenu(true):signIn();};});
+}
+/* download every picture/sound/clip once so the game works offline */
+async function warmCache(progress){
+  const urls=[...ALL.map(a=>img(a.id)),...SOUNDED.map(a=>`media/snd/${a.id}.mp3?v=${D.mv[a.id]||1}`),...ALL.filter(a=>a.vid).map(a=>`media/vid/${a.id}.mp4?v=${D.mv[a.id]||1}`)];
+  if(!('caches' in window)){progress(1);return;}
+  let c;try{c=await caches.open('wadi-media');}catch(e){progress(1);return;}
+  const have=new Set((await c.keys()).map(r=>new URL(r.url).pathname+new URL(r.url).search));
+  const need=urls.filter(u=>!have.has(new URL(u,location.href).pathname+new URL(u,location.href).search));
+  let done=urls.length-need.length;progress(done/urls.length);
+  const quick=need.length===0;let i=0;
+  const worker=async()=>{while(i<need.length){const u=need[i++];try{const r=await fetch(u);if(r.ok)await c.put(u,r);}catch(e){}done++;progress(done/urls.length);}};
+  const all=Promise.all([worker(),worker(),worker(),worker()]);
+  // the first visit needs pictures on screen soon; let sounds and clips finish in the background after 4 s
+  await Promise.race([all,new Promise(r=>setTimeout(r,quick?0:4000))]);
+  all.then(()=>{const keep=new Set(urls.map(u=>new URL(u,location.href).href));c.keys().then(ks=>ks.forEach(k=>{if(!keep.has(k.url))c.delete(k);}));});
+}
+
+/* ---------------- sign-in (a classic dialog) ---------------- */
+function signIn(){
+  const t=L();let sel=db.current&&db.players.some(p=>p.id===db.current)?db.current:db.players[0]?.id;
+  const render=()=>{
+    frame({plates:[t.name,t.who],body:`<div class="dlg"><h3><span>${t.who}</span>${I.user.replace('<svg','<svg style="width:22px;height:22px;filter:invert(1)"')}</h3><div class="pad">
+      <div style="font-weight:700">${t.players}</div>
+      <div class="list" id="plist">${db.players.length?db.players.map(p=>`<button data-id="${p.id}" class="${p.id===sel?'sel':''}"><img src="${img(p.avatar)}" alt=""><span>${esc(p.name)}<small>${starsOf(p)} ★</small></span></button>`).join(''):`<p class="note" style="padding:8px">${t.noPlayers}</p>`}</div>
+      <div class="row"><button class="btn primary" id="go" ${sel?'':'disabled'}>${t.enter}</button><button class="btn" id="new">${t.newp}</button><button class="btn" id="guest">${t.guest}</button><button class="btn" id="del" ${sel?'':'disabled'}>${t.del}</button></div>
+      <div class="row"><button class="btn" id="lang">${I.globe} ${t.lang}</button></div></div></div>`});
+    $$('#plist button').forEach(b=>{b.onclick=()=>{fx.click();sel=b.dataset.id;render();};b.ondblclick=()=>enter(b.dataset.id);});
+    on('#go',()=>enter(sel));on('#new',newForm);on('#guest',()=>{guest={id:'guest',name:t.guestName,avatar:'lion',settings:defSettings(),seen:[],games:{}};mainMenu(true);});
+    on('#del',()=>{const p=db.players.find(x=>x.id===sel);if(p&&confirm(t.delAsk(p.name))){db.players=db.players.filter(x=>x!==p);if(db.current===p.id)db.current=null;persist();sel=db.players[0]?.id;render();}});
+    on('#lang',()=>{db.device.lang=set().lang==='ar'?'en':'ar';persist();signIn();});
+  };
+  render();
+}
+const enter=id=>{if(!id)return;guest=null;db.current=id;persist();syncMusic();mainMenu(true);};
+const starsOf=p=>Object.values(p.games||{}).reduce((s,g)=>s+(g.stars||0),0);
+function newForm(){
+  const t=L();let av=shuffle(ALL,1)[0].id;const choices=shuffle(ALL,16);if(!choices.some(a=>a.id===av))choices[0]=BY[av];
+  frame({plates:[t.name,t.newp],body:`<div class="dlg"><h3>${t.newp}</h3><div class="pad">
+    <label class="field">${t.pname}<input id="nm" maxlength="20" autocomplete="off" enterkeyhint="done"></label>
+    <div style="font-weight:700">${t.pick}</div><div class="avatars">${choices.map(a=>`<button data-a="${a.id}" class="${a.id===av?'sel':''}" aria-label="${esc(a[set().lang])}"><img src="${img(a.id)}" alt=""></button>`).join('')}</div>
+    <div class="row"><button class="btn primary" id="ok">${t.save}</button><button class="btn" id="cancel">${t.cancel}</button></div></div></div>`});
+  say(line('newPlayer'));
+  $$('.avatars button').forEach(b=>b.onclick=()=>{fx.click();av=b.dataset.a;$$('.avatars button').forEach(x=>x.classList.toggle('sel',x===b));});
+  const ok=()=>{const n=$('#nm').value.trim();if(!n){$('#nm').focus();fx.bad();return;}newPlayer(n,av);guest=null;mainMenu(true);};
+  on('#ok',ok);$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')ok();});on('#cancel',signIn);setTimeout(()=>$('#nm')?.focus(),50);
+}
+
+/* ---------------- main menu ---------------- */
+function mainMenu(greet){
+  const t=L(),p=me();const f=shuffle(ALL,4),g=shuffle(ALL,3);
+  frame({plates:[t.name],body:`<div class="menu">
+      <button class="big" id="mFacts"><span class="art">${f.map(a=>`<img src="${img(a.id)}" alt="">`).join('')}</span>${t.facts}</button>
+      <button class="big" id="mGames"><span class="art xo"><span>${I.x}</span><span><img src="${img(g[0].id)}" alt=""></span><span>${I.o}</span><span><img src="${img(g[1].id)}" alt=""></span><span>${I.x}</span><span>${I.o}</span><span>${I.o}</span><span><img src="${img(g[2].id)}" alt=""></span><span>${I.x}</span></span>${t.games}</button>
+    </div>`,
+    tools:tb('tStats','trophy',t.stats)+tb('tSet','gear',t.settings)+tb('tLang','globe',t.lang)+'<span class="grow"></span>'+tb('tUser','user',t.switchp),
+    status:`<span class="who"><img src="${img(p.avatar)}" alt="">${esc(p.name)}</span>`});
+  on('#mFacts',()=>catalog());on('#mGames',()=>gamesMenu());on('#tSet',settings);on('#tStats',stats);on('#tUser',()=>{stopTalk();signIn();});
+  on('#tLang',()=>{const s=set();s.lang=s.lang==='ar'?'en':'ar';db.device.lang=s.lang;persist();mainMenu();});
+  if(greet)say(line('welcome'),line('choose'));
+}
+
+/* ---------------- facts: catalog + detail ---------------- */
+let catQ='',catH='';
+function catalog(){
+  const t=L(),lang=set().lang,habs=Object.entries(D.habitats);
+  frame({plates:[t.factsT],body:`<div class="cat-tools"><input id="q" type="search" placeholder="${t.search}" aria-label="${t.search}" value="${esc(catQ)}">
+      <select id="h" aria-label="${t.habitat}"><option value="">${t.allHab}</option>${habs.map(([k,h])=>`<option value="${k}" ${k===catH?'selected':''}>${h[lang]}</option>`).join('')}</select></div>
+      <div class="catalog" id="cat"></div>`,
+    tools:homeTools()+tb('tGames','grid',t.gamesMenu),status:''});
+  const seen=new Set(me().seen);
+  const draw=()=>{catQ=$('#q').value;catH=$('#h').value;const q=catQ.trim().toLowerCase();
+    const list=ALL.filter(a=>(!catH||a.hab===catH)&&(!q||a.ar.includes(q)||a.en.toLowerCase().includes(q)));
+    $('#cat').innerHTML=list.map(a=>`<button data-id="${a.id}" class="${seen.has(a.id)?'seen':''}"><img src="${img(a.id)}" alt="" loading="lazy">${esc(a[lang])}${a.snd?`<span class="snd">♪</span>`:''}</button>`).join('');
+    $$('#cat button').forEach(b=>b.onclick=()=>{fx.click();detail(b.dataset.id,list.map(a=>a.id));});status(t.count(list.length));};
+  $('#q').oninput=draw;$('#h').onchange=()=>{fx.click();draw();};draw();
+  on('#tHome',()=>mainMenu());on('#tGames',()=>gamesMenu());
+  say(line('factsIntro'));
+}
+function detail(id,list){
+  const t=L(),lang=set().lang,a=BY[id],i=list.indexOf(id),h=D.habitats[a.hab][lang];
+  const p=me();if(!p.seen.includes(id)){p.seen.push(id);if(!guest)persist();}
+  frame({plates:[t.factsT,esc(a[lang])],
+    body:`<div class="detail"><div class="media" id="media">${a.vid?`<video id="vid" playsinline preload="metadata" poster="${img(id)}" src="media/vid/${id}.mp4?v=${D.mv[id]||1}"></video><button class="play" id="vplay" aria-label="${t.video}">${I.play.replace(/#3a2a1a/g,'#fff')}</button>`:`<img src="${img(id)}" alt="${esc(a[lang])}">`}
+        <div class="cr">${esc(a.cr.img)}</div></div>
+      <div class="txt"><h4>${esc(a[lang])}</h4><span class="hab">${t.habitat}: ${h}</span><p style="margin:.3em 0">${esc(a['f'+lang])}</p>${a.snd||a.vid?'':`<p class="note">${t.noSound}</p>`}</div></div>`,
+    tools:tb('tPrev',set().lang==='ar'?'fwd':'back',t.prev,i<=0)+tb('tNext',set().lang==='ar'?'back':'fwd',t.next,i>=list.length-1)+tb('tListen','ear',t.listen,!a.snd&&!a.vid)+tb('tRead','speak',t.readFact)+(a.vid?tb('tVid','film',t.video):'')+'<span class="grow"></span>'+tb('tCat','book',t.backCat)+homeTools(),
+    status:t.habitat+': <b>'+h+'</b>'});
+  const v=$('#vid');
+  const playVid=()=>{if(!v)return;stopTalk();stopAnimal();v.currentTime=0;v.volume=set().vol.animal;v.muted=false;$('#vplay').hidden=true;duckMusic(true);v.play().catch(()=>{$('#vplay').hidden=false;});};
+  if(v){v.onended=()=>{$('#vplay').hidden=false;duckMusic(false);};on('#vplay',playVid);on('#tVid',playVid);cleanup.push(()=>{v.pause();duckMusic(false);});}
+  on('#tPrev',()=>detail(list[i-1],list));on('#tNext',()=>detail(list[i+1],list));
+  on('#tListen',()=>a.snd?playAnimal(a):playVid());on('#tRead',()=>say(nameLine(a),factLine(a)));
+  on('#tCat',()=>{stopTalk();catalog();});on('#tHome',()=>{stopTalk();mainMenu();});
+  (async()=>{await say(nameLine(a));if(view!==id)return;if(v&&set().autoVid)playVid();else if(a.snd)playAnimal(a);})();view=id;
+}
+
+/* ---------------- games menu ---------------- */
+const GAMES=[{id:'memory',t:'gMemory'},{id:'sounds',t:'gSounds'},{id:'names',t:'gNames'},{id:'xmemory',t:'xMemory'},{id:'xsounds',t:'xSounds'},{id:'xnames',t:'xNames'}];
+function gamesMenu(){
+  const t=L(),p=me(),size=p.size||9;
+  const mini=(g)=>{const xo=g.id[0]==='x',kind=xo?g.id.slice(1):g.id,pics=shuffle(ALL,9);
+    const cells=pics.map((a,i)=>{if(xo&&[0,4,8].includes(i))return `<span>${I.x}</span>`;if(xo&&[2,6].includes(i))return `<span>${I.o}</span>`;
+      if(kind==='memory'&&![0,4,7].includes(i))return '<span></span>';return `<span class="${[1,5].includes(i)?'f':''}"><img src="${img(a.id)}" alt=""></span>`;}).join('');
+    const badge={memory:I.light,sounds:I.ear,names:I.book}[kind];
+    const best=p.games[g.id]?.best||0;
+    return `<button class="tile" data-g="${g.id}"><span class="mini">${cells}<span class="badge">${badge}</span></span>${t[g.t]}<small>${best?'★'.repeat(best):'&nbsp;'}</small></button>`;};
+  frame({plates:[t.gamesT],body:`<div class="tiles">${GAMES.map(mini).join('')}</div>`,
+    tools:homeTools()+tb('tFacts','book',t.facts),
+    status:`${t.size}: <span class="seg" role="group"><button aria-pressed="${size===9}" data-s="9">${t.easy}</button><button aria-pressed="${size===16}" data-s="16">${t.hard}</button></span>`});
+  $$('.tile').forEach(b=>b.onclick=()=>{fx.open();play(b.dataset.g);});
+  $$('.seg button').forEach(b=>b.onclick=()=>{fx.click();p.size=+b.dataset.s;if(!guest)persist();gamesMenu();});
+  on('#tHome',()=>mainMenu());on('#tFacts',()=>catalog());
+  say(line('gamesIntro'));
+}
+function play(id){if(id[0]==='x')xo(id.slice(1));else solo(id);}
+
+/* ---------------- solo games: names, sounds, memory ---------------- */
+function solo(kind){
+  const t=L(),lang=set().lang,n=me().size||9,cols=n===16?4:3;
+  const pool=kind==='sounds'?SOUNDED:ALL,pics=shuffle(pool,n),order=shuffle(pics);
+  let k=0,tries=0,hints=0,found=new Set(),phase=kind==='memory'?'study':'play',busy=false,promptH='';
+  const title={names:'gNames',sounds:'gSounds',memory:'gMemory'}[kind];
+  const cell=(a,i)=>{const show=phase==='study'||kind!=='memory'||found.has(a.id);
+    return `<button class="cell ${found.has(a.id)?'found':''} ${show?'':'cover'}" data-i="${i}" aria-label="${show?esc(a[lang]):String(i+1)}" ${phase==='study'||found.has(a.id)?'disabled':''}>${show?`<img src="${img(a.id)}" alt="">`:`<span class="num">${i+1}</span>`}</button>`;};
+  const draw=()=>{frame({plates:[t.gamesT,t[title]],body:`<div class="grid g${cols}" id="grid">${pics.map(cell).join('')}</div>`,
+      tools:(phase==='study'?tb('tReady','light',t.readyBtn):'')+tb('tRepeat','ear',t.repeat,phase==='study')+tb('tHint','bulb',t.hint,phase==='study')+tb('tHelp','help',t.help)+'<span class="grow"></span>'+tb('tNew','renew',t.newGame)+tb('tGames','grid',t.gamesMenu)+homeTools(),status:''});
+    $$('#grid .cell').forEach(b=>b.onclick=()=>pick(+b.dataset.i,b));
+    on('#tReady',()=>{phase='play';draw();ask();});on('#tRepeat',()=>ask(true));on('#tHint',hint);on('#tHelp',()=>say({text:t[kind==='names'?'helpNames':kind==='sounds'?'helpSounds':'helpMemory']}));
+    on('#tNew',()=>solo(kind));on('#tGames',()=>{stopTalk();gamesMenu();});on('#tHome',()=>{stopTalk();mainMenu();});};
+  const target=()=>order[k];
+  function ask(again){const a=target();if(!a)return;
+    if(kind==='sounds'){status(promptH=t.clickSound);if(again)playAnimal(a);else say(line('soundsPrompt')).then(()=>playAnimal(a));}
+    else if(kind==='names'){status(promptH=t.clickName(esc(a[lang])));say(line('namesPrompt'),nameLine(a));}
+    else{status(promptH=t.memWhere(esc(a[lang])));say(line('memPrompt'),nameLine(a));}}
+  function hint(){const a=target();if(!a)return;hints++;const i=pics.indexOf(a),b=$(`#grid [data-i="${i}"]`);b.classList.remove('hint');void b.offsetWidth;b.classList.add('hint');
+    if(kind==='memory'){b.innerHTML=`<img src="${img(a.id)}" alt="">`;setTimeout(()=>{if(!found.has(a.id))b.innerHTML=`<span class="num">${i+1}</span>`;},1200);}}
+  function pick(i,b){if(phase!=='play'||busy)return;const a=pics[i];tries++;
+    if(a!==target()){fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');status(`<span style="color:var(--found)">${t.wrong}</span> — ${promptH}`);say(line('wrong'));return;}
+    found.add(a.id);fx.good();b.classList.add('found');b.disabled=true;if(kind==='memory')b.innerHTML=`<img src="${img(a.id)}" alt="">`;b.classList.remove('cover');
+    k++;const c=cheer();status(c.txt);busy=true;
+    if(k===n){finish();return;}
+    say(c.say).then(()=>{busy=false;ask();});}
+  function finish(){const extra=tries-n+hints*2,stars=extra<=0?3:extra<=Math.ceil(n/3)?2:1;record(kind,stars);fx.win();
+    const r=document.createElement('div');r.className='result';r.innerHTML=`<div class="card"><h4>${t.done}</h4><div class="stars">${[1,2,3].map(s=>s<=stars?I.star:I.starOff).join('')}</div><p style="font-weight:700;margin:0">${t.tries(tries,n)}</p>
+      <div class="row"><button class="btn primary" id="rAgain">${I.renew} ${t.again}</button><button class="btn" id="rGames">${I.grid} ${t.gamesMenu}</button></div></div>`;
+    $('#board').append(r);on('#rAgain',()=>solo(kind));on('#rGames',()=>gamesMenu());status(t.done);say(line('done'));}
+  draw();
+  if(kind==='memory'){status(t.memStudy);say(line('memStudy'));}else ask();
+}
+
+/* ---------------- X-O: two players, one device ---------------- */
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let xoScore={x:0,o:0};
+function xo(kind){
+  const t=L(),lang=set().lang,p=me();const names={x:p.name,o:t.friend};
+  const pool=kind==='sounds'?SOUNDED:ALL,pics=shuffle(pool,9),cells=Array(9).fill('');
+  let turn='x',target=-1,phase=kind==='memory'?'study':'play',over=false;
+  const title={names:'xNames',sounds:'xSounds',memory:'xMemory'}[kind];
+  const sym=s=>`<span class="turn ${s}">${I[s]}</span>`;
+  const cellH=(a,i)=>{const m=cells[i];const show=phase==='study'||kind!=='memory'||m;
+    return `<button class="cell ${show?'':'cover'}" data-i="${i}" aria-label="${show?esc(a[lang]):String(i+1)}" ${phase==='study'||m||over?'disabled':''}>${show?`<img src="${img(a.id)}" alt="">`:`<span class="num">${i+1}</span>`}${m?`<span class="mark ${m}">${I[m]}</span>`:''}</button>`;};
+  const scoreH=()=>`${sym('x')} ${esc(names.x)} <b style="color:var(--ink)">${xoScore.x} : ${xoScore.o}</b> ${esc(names.o)} ${sym('o')}`;
+  const draw=()=>{frame({plates:[t.gamesT,t[title]],body:`<div style="display:flex;justify-content:center;gap:8px;align-items:center;font-weight:700;margin-bottom:8px">${scoreH()}</div><div class="grid g3" id="grid">${pics.map(cellH).join('')}</div>`,
+      tools:(phase==='study'?tb('tReady','light',t.readyBtn):'')+tb('tRepeat','ear',t.repeat,phase==='study'||over)+tb('tHelp','help',t.help)+'<span class="grow"></span>'+tb('tNew','renew',t.newGame)+tb('tGames','grid',t.gamesMenu)+homeTools(),status:''});
+    $$('#grid .cell').forEach(b=>b.onclick=()=>pick(+b.dataset.i,b));
+    on('#tReady',()=>{phase='play';draw();next();});on('#tRepeat',()=>ask(true));on('#tHelp',()=>say({text:t.helpXO}));
+    on('#tNew',()=>xo(kind));on('#tGames',()=>{stopTalk();gamesMenu();});on('#tHome',()=>{stopTalk();xoScore={x:0,o:0};mainMenu();});};
+  function next(){const empty=cells.map((c,i)=>c?-1:i).filter(i=>i>=0);target=shuffle(empty,1)[0];ask();}
+  function ask(again){if(target<0||over)return;const a=pics[target];
+    const head=`${sym(turn)} ${t.xoTurn(esc(names[turn]))} — `;
+    if(kind==='sounds'){status(head+t.clickSound);if(again)playAnimal(a);else say(line(turn==='x'?'xoTurnX':'xoTurnO')).then(()=>playAnimal(a));}
+    else{status(head+(kind==='memory'?t.memWhere(esc(a[lang])):t.clickName(esc(a[lang]))));
+      if(again)say(nameLine(a));else say(line(turn==='x'?'xoTurnX':'xoTurnO'),line(kind==='memory'?'memPrompt':'namesPrompt'),nameLine(a));}}
+  function pick(i,b){if(phase!=='play'||over||cells[i])return;
+    if(i!==target){fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');turn=turn==='x'?'o':'x';
+      status(`${sym(turn)} ${t.xoLost(esc(names[turn]))}`);say(line('xoLost')).then(()=>{if(!over)next();});return;}
+    cells[i]=turn;fx.good();
+    const win=LINES.find(l=>l.every(j=>cells[j]===turn));
+    if(win||cells.every(Boolean)){over=true;if(win)xoScore[turn]++;draw();if(win)win.forEach(j=>$(`#grid [data-i="${j}"]`).classList.add('win'));fx.win();
+      if(win&&turn==='x')record('x'+kind,3);else record('x'+kind,win?1:2);
+      status((win?`${sym(turn)} ${t.xoWin(esc(names[turn]))}`:t.xoDraw)+` <button class="btn primary" id="rAgain" style="min-height:40px">${I.renew} ${t.again}</button>`);say(line(win?(turn==='x'?'xoWinX':'xoWinO'):'xoDraw'));on('#rAgain',()=>xo(kind));return;}
+    turn=turn==='x'?'o':'x';draw();next();}
+  draw();
+  if(kind==='memory'){status(t.memStudy);say(line('memStudy'));}else next();
+}
+
+/* ---------------- settings, results, credits ---------------- */
+function settings(){
+  const t=L(),s=set();
+  const sl=(k,lab)=>`<label class="line">${lab}<input type="range" min="0" max="1" step="0.05" value="${s.vol[k]}" data-v="${k}"></label>`;
+  frame({plates:[t.setT],body:`<div class="form">
+      <div class="line">${s.lang==='ar'?'اللغة':'Language'}<span class="seg"><button data-l="ar" aria-pressed="${s.lang==='ar'}">العربية</button><button data-l="en" aria-pressed="${s.lang==='en'}">English</button></span></div>
+      <div><div style="font-weight:700;margin-bottom:6px">${t.voice}</div><div class="voices">${['boy','girl','man','woman'].map(v=>`<button data-voice="${v}" aria-pressed="${s.voice===v}">${I[v]}${t['v'+v[0].toUpperCase()+v.slice(1)]}</button>`).join('')}</div>
+        <p class="note">${t.ttsNote}</p></div>
+      ${sl('voice',t.vVoice)}${sl('animal',t.vAnimal)}${sl('fx',t.vFx)}${sl('music',t.vMusic)}
+      <label class="line" style="grid-template-columns:auto 1fr"><input type="checkbox" id="av" ${s.autoVid?'checked':''} style="width:24px;height:24px;accent-color:var(--plate)"> ${t.autoVid}</label>
+      <div class="row"><button class="btn" id="cr">${t.credits}</button><button class="btn" id="upd">${I.renew} ${t.checkUpd}</button></div>
+      <p class="note" style="text-align:center">${t.version} ${D.version}</p></div>`,
+    tools:homeTools()});
+  const save=()=>{if(!guest)persist();};
+  $$('[data-l]').forEach(b=>b.onclick=()=>{fx.click();s.lang=b.dataset.l;db.device.lang=s.lang;save();settings();});
+  $$('[data-voice]').forEach(b=>b.onclick=()=>{s.voice=b.dataset.voice;db.device.voice=s.voice;save();$$('[data-voice]').forEach(x=>x.setAttribute('aria-pressed',x===b));say(line('voiceTest'));});
+  $$('[data-v]').forEach(r=>{r.oninput=()=>{s.vol[r.dataset.v]=+r.value;save();if(r.dataset.v==='music')syncMusic();};
+    r.onchange=()=>{const k=r.dataset.v;if(k==='fx')fx.good();else if(k==='animal')playAnimal(BY.lion);else if(k==='voice')say(line('voiceTest'));};});
+  $('#av').onchange=e=>{s.autoVid=e.target.checked;save();};
+  on('#cr',credits);on('#upd',()=>checkUpdate(true));on('#tHome',()=>mainMenu());
+}
+function stats(){
+  const t=L(),p=me();const rows=GAMES.map(g=>{const r=p.games[g.id]||{};return `<tr><td>${t[g.t]}</td><td>${r.played||0}</td><td>${r.best?'★'.repeat(r.best):'—'}</td></tr>`;}).join('');
+  frame({plates:[t.statsT,esc(p.name)],body:`<div class="form"><div class="who" style="font-size:20px"><img src="${img(p.avatar)}" alt="" style="width:56px;height:56px">${esc(p.name)}</div>
+    <table class="stats"><tr><th>${t.game}</th><th>${t.played}</th><th>${t.best}</th></tr>${rows}</table>
+    <p style="font-weight:700;text-align:center">${t.discovered}: ${p.seen.length} / ${ALL.length} · ${t.totalStars}: ${starsOf(p)} ★</p></div>`,tools:homeTools()});
+  on('#tHome',()=>mainMenu());
+}
+function credits(){
+  const t=L();frame({plates:[t.credits],body:`<div class="credits">${ALL.map(a=>`<p><b>${esc(a.en)}</b> — ${['img','snd','vid'].filter(k=>a.src[k]).map(k=>`${k==='img'?'Photo':k==='snd'?'Sound':'Video'}: <a href="${a.src[k].page}" target="_blank" rel="noopener">${esc(a.src[k].by)}</a>, ${esc(a.src[k].lic)}`).join(' · ')}</p>`).join('')}
+    <p>Media from Wikimedia Commons, Freesound and YouTube (Creative Commons and public-domain works). Pictures, sounds and clips were resized and trimmed for the game.</p></div>`,tools:homeTools()+tb('tSet','gear',t.settings)});
+  on('#tHome',()=>mainMenu());on('#tSet',settings);
+}
+
+/* ---------------- updates arrive by themselves ---------------- */
+let swReg=null;
+function toast(html,btn,fn){$('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.innerHTML=`<span>${html}</span>${btn?`<button class="btn" style="min-height:38px">${btn}</button>`:''}`;
+  document.body.append(d);if(btn)d.querySelector('button').onclick=fn;else setTimeout(()=>d.remove(),3500);}
+function offerUpdate(w){toast(L().update,L().updateBtn,()=>{w.postMessage('skip');});}
+async function checkUpdate(manual){if(!swReg)return;try{await swReg.update();}catch(e){}if(manual&&!swReg.waiting&&!swReg.installing)toast(L().upToDate);}
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{swReg=reg;
+    if(reg.waiting&&navigator.serviceWorker.controller)offerUpdate(reg.waiting);
+    reg.addEventListener('updatefound',()=>{const w=reg.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offerUpdate(w);});});
+    setInterval(()=>checkUpdate(),30*60*1000);}).catch(()=>{});
+  let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloading){reloading=true;location.reload();}});
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMusic();stopTalk();stopAnimal();}else{syncMusic();checkUpdate();}});
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
+
+window.__wadi={db,me,solo,xo,detail,catalog,mainMenu,gamesMenu,signIn,settings};
+splash();
+})();
