@@ -303,7 +303,9 @@ function xo(kind){
   const head=()=>`${sym(turn)} ${t.xoTurn(esc(names[turn]))} — `;
   function prompt(){sel=-1;opts=[];draw();status(head()+t.xoPickCell);say(line(turn==='x'?'xoTurnX':'xoTurnO'),line('xoPickCell'));}
   function choose(i){if(phase!=='play'||over||busy||cells[i])return;fx.click();sel=i;
-    const a=pics[i];opts=shuffle([a,...shuffle(pool.filter(x=>x.id!==a.id),2)]);draw();status(head()+t.xoAnswer);ask();}
+    const a=pics[i];opts=shuffle([a,...shuffle(pool.filter(x=>x.id!==a.id),2)]);draw();status(head()+t.xoAnswer);
+    // on a small screen the question sits under the board, so bring it into view
+    $('#xoq .xoq')?.scrollIntoView({block:'nearest',behavior:'smooth'});ask();}
   function ask(){if(sel<0||over)return;
     if(kind==='names')say(line('xoWhatName'));
     else if(kind==='sounds')say(line('xoWhichSound'));
