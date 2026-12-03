@@ -1,4 +1,4 @@
-/* وادي الحيوانات / Animal Valley — game logic */
+/* حيوانات فرحة / Happy Animals — game logic */
 (()=>{
 'use strict';
 const D=window.WADI,S=window.STR,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -30,7 +30,10 @@ const fx={click:()=>blip(1400,.03,'square',.6),
   good:()=>{[784,988,1319].forEach((f,i)=>blip(f,.12,'triangle',1,i*.07));},
   bad:()=>blip(180,.22,'sawtooth',.9,0,110),
   win:()=>{[523,659,784,1047,784,1047].forEach((f,i)=>blip(f,.16,'square',.8,i*.11));},
-  open:()=>{blip(660,.05,'triangle');blip(990,.07,'triangle',1,.05);}};
+  open:()=>{blip(660,.05,'triangle');blip(990,.07,'triangle',1,.05);},
+  // a short victory fanfare: ta-ta-ta-taaa, then a rising run
+  fanfare:()=>{[[523,0,.12],[523,.13,.12],[523,.26,.12],[659,.39,.45],[587,.9,.14],[659,1.05,.14],[784,1.2,.6]].forEach(([f,at,d])=>blip(f,d,'square',.9,at));
+    [262,330,392].forEach((f,i)=>blip(f,.5,'triangle',.7,.39+i*.02));[392,494,587].forEach(f=>blip(f,.7,'triangle',.7,1.2));}};
 /* a gentle General-MIDI-ish loop, the kind CD-ROM menus hummed in 1996 */
 const SONG=[[67,72,76,72],[69,72,77,72],[67,71,74,71],[67,72,76,79],[76,74,72,74],[77,76,74,72],[71,74,79,74],[72,76,72,0]];
 const midiF=m=>440*Math.pow(2,(m-69)/12);
@@ -65,7 +68,9 @@ async function say(...parts){stopTalk();const my=talkId;duckMusic(true);for(cons
 const line=k=>({key:k,text:L().say[k]});
 const nameLine=a=>({key:'animal.'+a.id,text:a[set().lang]});
 const factLine=a=>({key:'fact.'+a.id,text:a['f'+set().lang]});
-const cheer=()=>{const i=Math.random()*4|0;return {txt:L().right[i],say:line('right'+(i+1))};};
+// one of several spoken variants of a line: wrong, wrong2, wrong3...
+const anyLine=k=>{const ks=Object.keys(L().say).filter(x=>x===k||(x.startsWith(k)&&/^\d+$/.test(x.slice(k.length))));return line(ks[Math.random()*ks.length|0]);};
+const cheer=()=>{const i=Math.random()*L().right.length|0;return {txt:L().right[i],say:line('right'+(i+1))};};
 
 /* ---------------- icons ---------------- */
 const P={stroke:'#3a2a1a','stroke-width':2.4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'};
@@ -112,12 +117,30 @@ const on=(sel,fn)=>{const e=$(sel);if(e)e.addEventListener('click',ev=>{fx.click
 const status=h=>{const e=$('#status');if(e)e.innerHTML=h;};
 function homeTools(){return tb('tHome','home',L().home);}
 
+/* ---------------- celebration when a player wins ---------------- */
+function celebrate(title,sub){
+  document.querySelector('.party')?.remove();
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const o=document.createElement('div');o.className='party';o.setAttribute('role','status');
+  o.innerHTML=`<canvas aria-hidden="true"></canvas><div class="cup"><div class="trophy" aria-hidden="true">🏆</div><h3>${title}</h3>${sub?`<p>${sub}</p>`:''}</div>`;
+  document.body.append(o);fx.fanfare();
+  const cv=o.querySelector('canvas'),g=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight;
+  const COL=['#e9c46a','#e76f51','#2a9d8f','#f4a261','#8ab17d','#e63946','#457b9d','#ffffff'];
+  // confetti: paper bits falling and turning
+  const P=Array.from({length:still?0:170},()=>({x:Math.random()*W,y:-20-Math.random()*H*.7,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:4+Math.random()*5,a:Math.random()*6,va:(Math.random()-.5)*.3,c:COL[Math.random()*COL.length|0]}));
+  let raf=0;const step=()=>{g.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx+Math.sin(p.a)*.6;p.y+=p.vy;p.a+=p.va;
+      g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.r,-p.r/2,p.r*2,p.r*Math.abs(Math.cos(p.a))+1);g.restore();}raf=requestAnimationFrame(step);};
+  if(P.length)step();
+  const close=()=>{cancelAnimationFrame(raf);o.remove();};o.onclick=close;setTimeout(close,5000);
+}
 /* ---------------- splash ---------------- */
 function splash(){
-  const t=L();const pick=shuffle(ALL,6);
+  const t=L();
+  // round smiling faces cut for the start screen (media/face); an animal without one shows its normal picture
+  const faced=ALL.filter(a=>a.face),pick=shuffle(faced.length>=6?faced:ALL,6);
   app.innerHTML=`<div class="win"><div class="inner"><div class="board splash" id="board" style="min-height:min(80svh,600px)">
     <div class="logo">${t.name}<small>${t.tag}</small></div>
-    <div class="parade">${pick.map(a=>`<img src="${img(a.id)}" alt="">`).join('')}</div>
+    <div class="parade">${pick.map(a=>`<img src="${a.face?`media/face/${a.id}.jpg?v=${D.mv[a.id]||1}`:img(a.id)}" alt="">`).join('')}</div>
     <div class="bar" aria-hidden="true"><i id="bar"></i></div><div id="msg" style="font-weight:700">${t.loading}</div>
     <button class="btn" id="lang">${I.globe} ${t.lang}</button></div></div></div>`;
   document.documentElement.dir=t.dir;document.documentElement.lang=set().lang;document.title=t.name;
@@ -261,15 +284,15 @@ function solo(kind){
   function hint(){const a=target();if(!a)return;hints++;const i=pics.indexOf(a),b=$(`#grid [data-i="${i}"]`);b.classList.remove('hint');void b.offsetWidth;b.classList.add('hint');
     if(kind==='memory'){b.innerHTML=`<img src="${img(a.id)}" alt="">`;setTimeout(()=>{if(!found.has(a.id))b.innerHTML=`<span class="num">${i+1}</span>`;},1200);}}
   function pick(i,b){if(phase!=='play'||busy)return;const a=pics[i];tries++;
-    if(a!==target()){fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');status(`<span style="color:var(--found)">${t.wrong}</span> — ${promptH}`);say(line('wrong'));return;}
+    if(a!==target()){fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');status(`<span style="color:var(--found)">${t.wrong}</span> — ${promptH}`);say(anyLine('wrong'));return;}
     found.add(a.id);fx.good();b.classList.add('found');b.disabled=true;if(kind==='memory')b.innerHTML=`<img src="${img(a.id)}" alt="">`;b.classList.remove('cover');
     k++;const c=cheer();status(c.txt);busy=true;
     if(k===n){finish();return;}
     say(c.say).then(()=>{busy=false;ask();});}
-  function finish(){const extra=tries-n+hints*2,stars=extra<=0?3:extra<=Math.ceil(n/3)?2:1;record(kind,stars);fx.win();
+  function finish(){const extra=tries-n+hints*2,stars=extra<=0?3:extra<=Math.ceil(n/3)?2:1;record(kind,stars);celebrate(t.congrats,`${esc(me()?.name||'')} ${'⭐'.repeat(stars)}`);
     const r=document.createElement('div');r.className='result';r.innerHTML=`<div class="card"><h4>${t.done}</h4><div class="stars">${[1,2,3].map(s=>s<=stars?I.star:I.starOff).join('')}</div><p style="font-weight:700;margin:0">${t.tries(tries,n)}</p>
       <div class="row"><button class="btn primary" id="rAgain">${I.renew} ${t.again}</button><button class="btn" id="rGames">${I.grid} ${t.gamesMenu}</button></div></div>`;
-    $('#board').append(r);on('#rAgain',()=>solo(kind));on('#rGames',()=>gamesMenu());status(t.done);say(line('done'));}
+    $('#board').append(r);on('#rAgain',()=>solo(kind));on('#rGames',()=>gamesMenu());status(t.done);say(anyLine('done'));}
   draw();
   if(kind==='memory'){status(t.memStudy);say(line('memStudy'));}else ask();
 }
@@ -315,10 +338,11 @@ function xo(kind){
   function answer(k,b){if(busy||sel<0||over)return;const a=pics[sel];
     if(opts[k].id!==a.id){busy=true;fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');
       turn=turn==='x'?'o':'x';status(`${sym(turn)} ${t.xoLost(esc(names[turn]))}`);
-      say(line('xoLost')).then(()=>{busy=false;if(!over)prompt();});return;}
+      say(anyLine('xoLost')).then(()=>{busy=false;if(!over)prompt();});return;}
     cells[sel]=turn;fx.good();sel=-1;opts=[];
     const win=LINES.find(l=>l.every(j=>cells[j]===turn));
-    if(win||cells.every(Boolean)){over=true;if(win)xoScore[turn]++;draw();if(win)win.forEach(j=>$(`#grid [data-i="${j}"]`).classList.add('win'));fx.win();
+    if(win||cells.every(Boolean)){over=true;if(win)xoScore[turn]++;draw();if(win)win.forEach(j=>$(`#grid [data-i="${j}"]`).classList.add('win'));
+      if(win)celebrate(t.congrats,`${sym(turn)} ${t.xoWin(esc(names[turn]))}`);else fx.win();
       if(win&&turn==='x')record('x'+kind,3);else record('x'+kind,win?1:2);
       status((win?`${sym(turn)} ${t.xoWin(esc(names[turn]))}`:t.xoDraw)+` <button class="btn primary" id="rAgain" style="min-height:40px">${I.renew} ${t.again}</button>`);say(line(win?(turn==='x'?'xoWinX':'xoWinO'):'xoDraw'));on('#rAgain',()=>xo(kind));return;}
     // say the animal's name, then hand the turn over
@@ -356,7 +380,7 @@ function stats(){
   on('#tHome',()=>mainMenu());
 }
 function credits(){
-  const t=L();frame({plates:[t.credits],body:`<div class="credits">${ALL.map(a=>`<p><b>${esc(a.en)}</b> — ${['img','snd','vid'].filter(k=>a.src[k]).map(k=>`${k==='img'?'Photo':k==='snd'?'Sound':'Video'}: <a href="${a.src[k].page}" target="_blank" rel="noopener">${esc(a.src[k].by)}</a>, ${esc(a.src[k].lic)}`).join(' · ')}</p>`).join('')}
+  const t=L();frame({plates:[t.credits],body:`<div class="credits">${ALL.map(a=>`<p><b>${esc(a.en)}</b> — ${['img','face','snd','vid'].filter(k=>a.src[k]).map(k=>`${({img:'Photo',face:'Face photo',snd:'Sound',vid:'Video'})[k]}: <a href="${a.src[k].page}" target="_blank" rel="noopener">${esc(a.src[k].by)}</a>, ${esc(a.src[k].lic)}`).join(' · ')}</p>`).join('')}
     <p>Media from Wikimedia Commons, Freesound and YouTube (Creative Commons and public-domain works). Pictures, sounds and clips were resized and trimmed for the game.</p></div>`,tools:homeTools()+tb('tSet','gear',t.settings)});
   on('#tHome',()=>mainMenu());on('#tSet',settings);
 }
