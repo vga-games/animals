@@ -1,7 +1,7 @@
 /* UI text and narration lines. Every line with a `say` key can be recorded:
    voices/<boy|girl|man|woman>/<ar|en>/<key>.mp3  (see VOICE-SCRIPT.md) */
 window.STR={
-ar:{dir:'rtl',name:'وادي الحيوانات',tag:'حقائق وألعاب عن 66 حيوان بصورهم وأصواتهم',
+ar:{dir:'rtl',name:'وادي الحيوانات',tag:'حقائق وألعاب عن 70 حيوان بصورهم وأصواتهم',
   start:'اضغط في أي مكان للبدء',loading:'بنجهّز الحيوانات…',ready:'جاهزين!',
   who:'مين بيلعب؟',players:'اللاعبين المسجّلين',enter:'دخول',newp:'لاعب جديد',guest:'دخول كزائر',del:'حذف',cancel:'إلغاء',save:'حفظ',
   pname:'اسم اللاعب',pick:'اختار صورتك',noPlayers:'لسه مفيش لاعبين. اعمل لاعب جديد أو ادخل كزائر.',guestName:'زائر',
@@ -34,7 +34,7 @@ ar:{dir:'rtl',name:'وادي الحيوانات',tag:'حقائق وألعاب ع
     right1:'برافو!',right2:'أحسنت!',right3:'ممتاز!',right4:'شاطر!',wrong:'حاول تاني',done:'شاطر! خلّصت اللعبة',
     xoTurnX:'الدور على إكس',xoTurnO:'الدور على أو',xoWinX:'إكس كسب!',xoWinO:'أو كسب!',xoDraw:'تعادل!',xoLost:'غلط! الدور راح لصاحبك',
     newPlayer:'اكتب اسمك واختار صورتك',voiceTest:'أنا هكون معاك في الرحلة'}},
-en:{dir:'ltr',name:'Animal Valley',tag:'Facts and games about 66 animals, with real photos and sounds',
+en:{dir:'ltr',name:'Animal Valley',tag:'Facts and games about 70 animals, with real photos and sounds',
   start:'Tap anywhere to start',loading:'Getting the animals ready…',ready:'Ready!',
   who:'Who is playing?',players:'Saved players',enter:'Enter',newp:'New player',guest:'Play as guest',del:'Delete',cancel:'Cancel',save:'Save',
   pname:'Player name',pick:'Pick your picture',noPlayers:'No players yet. Make a new player or play as a guest.',guestName:'Guest',
