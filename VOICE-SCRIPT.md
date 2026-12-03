@@ -34,6 +34,10 @@
 | `xoWinO` | أو كسب! | O wins! |
 | `xoDraw` | تعادل! | It's a draw! |
 | `xoLost` | غلط! الدور راح لصاحبك | Wrong! Now it is your friend’s turn |
+| `xoPickCell` | اختار الخانة اللي عايز تحط فيها علامتك | Pick the square where you want your mark |
+| `xoWhatName` | إيه اسم الحيوان ده؟ | What is this animal called? |
+| `xoWhichSound` | أنهي صوت هو صوت الحيوان ده؟ | Which sound does this animal make? |
+| `xoWhoWasHere` | مين الحيوان اللي كان في الخانة دي؟ | Which animal was in this square? |
 | `newPlayer` | اكتب اسمك واختار صورتك | Type your name and pick your picture |
 | `voiceTest` | أنا هكون معاك في الرحلة | I will be with you on this trip |
 

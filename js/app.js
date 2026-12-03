@@ -278,36 +278,49 @@ function solo(kind){
 const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 let xoScore={x:0,o:0};
 function xo(kind){
+  // Tic-tac-toe with animals: the player picks the square (their strategy), then answers a question about the animal in it.
+  // Right answer: the mark goes there. Wrong answer: the square stays empty and the turn passes.
   const t=L(),lang=set().lang,p=me();const names={x:p.name,o:t.friend};
   const pool=kind==='sounds'?SOUNDED:ALL,pics=shuffle(pool,9),cells=Array(9).fill('');
-  let turn='x',target=-1,phase=kind==='memory'?'study':'play',over=false;
+  let turn='x',sel=-1,opts=[],phase=kind==='memory'?'study':'play',over=false,busy=false;
   const title={names:'xNames',sounds:'xSounds',memory:'xMemory'}[kind];
   const sym=s=>`<span class="turn ${s}">${I[s]}</span>`;
   const cellH=(a,i)=>{const m=cells[i];const show=phase==='study'||kind!=='memory'||m;
-    return `<button class="cell ${show?'':'cover'}" data-i="${i}" aria-label="${show?esc(a[lang]):String(i+1)}" ${phase==='study'||m||over?'disabled':''}>${show?`<img src="${img(a.id)}" alt="">`:`<span class="num">${i+1}</span>`}${m?`<span class="mark ${m}">${I[m]}</span>`:''}</button>`;};
+    return `<button class="cell ${show?'':'cover'} ${i===sel?'sel':''}" data-i="${i}" aria-label="${show?esc(a[lang]):String(i+1)}" ${phase==='study'||m||over?'disabled':''}>${show?`<img src="${img(a.id)}" alt="">`:`<span class="num">${i+1}</span>`}${m?`<span class="mark ${m}">${I[m]}</span>`:''}</button>`;};
   const scoreH=()=>`${sym('x')} ${esc(names.x)} <b style="color:var(--ink)">${xoScore.x} : ${xoScore.o}</b> ${esc(names.o)} ${sym('o')}`;
-  const draw=()=>{frame({plates:[t.gamesT,t[title]],body:`<div style="display:flex;justify-content:center;gap:8px;align-items:center;font-weight:700;margin-bottom:8px">${scoreH()}</div><div class="grid g3" id="grid">${pics.map(cellH).join('')}</div>`,
-      tools:(phase==='study'?tb('tReady','light',t.readyBtn):'')+tb('tRepeat','ear',t.repeat,phase==='study'||over)+tb('tHelp','help',t.help)+'<span class="grow"></span>'+tb('tNew','renew',t.newGame)+tb('tGames','grid',t.gamesMenu)+homeTools(),status:''});
-    $$('#grid .cell').forEach(b=>b.onclick=()=>pick(+b.dataset.i,b));
-    on('#tReady',()=>{phase='play';draw();next();});on('#tRepeat',()=>ask(true));on('#tHelp',()=>say({text:t.helpXO}));
+  // the question about the chosen square: three names, three sounds, or three pictures (memory)
+  const qH=()=>{if(sel<0||over)return '';
+    if(kind==='names')return `<div class="xoq"><b>${t.xoWhatName}</b><div class="xoopts">${opts.map((a,k)=>`<button class="btn xoa" data-k="${k}">${esc(a[lang])}</button>`).join('')}</div></div>`;
+    if(kind==='sounds')return `<div class="xoq"><b>${t.xoWhichSound}</b><div class="xoopts">${opts.map((a,k)=>`<span class="xosnd"><button class="btn xop" data-k="${k}" aria-label="${k+1}">${I.ear} ${k+1}</button><button class="btn primary xoa" data-k="${k}">${t.xoThisOne}</button></span>`).join('')}</div></div>`;
+    return `<div class="xoq"><b>${t.xoWhoWasHere}</b><div class="xoopts">${opts.map((a,k)=>`<button class="btn xoa xopic" data-k="${k}"><img src="${img(a.id)}" alt=""><span>${esc(a[lang])}</span></button>`).join('')}</div></div>`;};
+  const draw=()=>{frame({plates:[t.gamesT,t[title]],body:`<div style="display:flex;justify-content:center;gap:8px;align-items:center;font-weight:700;margin-bottom:8px">${scoreH()}</div><div class="grid g3" id="grid">${pics.map(cellH).join('')}</div><div id="xoq">${qH()}</div>`,
+      tools:(phase==='study'?tb('tReady','light',t.readyBtn):'')+tb('tRepeat','ear',t.repeat,phase==='study'||over||sel<0)+tb('tHelp','help',t.help)+'<span class="grow"></span>'+tb('tNew','renew',t.newGame)+tb('tGames','grid',t.gamesMenu)+homeTools(),status:''});
+    $$('#grid .cell').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+    $$('#xoq .xop').forEach(b=>b.onclick=()=>playAnimal(opts[+b.dataset.k]));
+    $$('#xoq .xoa').forEach(b=>b.onclick=()=>answer(+b.dataset.k,b));
+    on('#tReady',()=>{phase='play';draw();prompt();});on('#tRepeat',()=>ask());on('#tHelp',()=>say({text:t.helpXO}));
     on('#tNew',()=>xo(kind));on('#tGames',()=>{stopTalk();gamesMenu();});on('#tHome',()=>{stopTalk();xoScore={x:0,o:0};mainMenu();});};
-  function next(){const empty=cells.map((c,i)=>c?-1:i).filter(i=>i>=0);target=shuffle(empty,1)[0];ask();}
-  function ask(again){if(target<0||over)return;const a=pics[target];
-    const head=`${sym(turn)} ${t.xoTurn(esc(names[turn]))} — `;
-    if(kind==='sounds'){status(head+t.clickSound);if(again)playAnimal(a);else say(line(turn==='x'?'xoTurnX':'xoTurnO')).then(()=>playAnimal(a));}
-    else{status(head+(kind==='memory'?t.memWhere(esc(a[lang])):t.clickName(esc(a[lang]))));
-      if(again)say(nameLine(a));else say(line(turn==='x'?'xoTurnX':'xoTurnO'),line(kind==='memory'?'memPrompt':'namesPrompt'),nameLine(a));}}
-  function pick(i,b){if(phase!=='play'||over||cells[i])return;
-    if(i!==target){fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');turn=turn==='x'?'o':'x';
-      status(`${sym(turn)} ${t.xoLost(esc(names[turn]))}`);say(line('xoLost')).then(()=>{if(!over)next();});return;}
-    cells[i]=turn;fx.good();
+  const head=()=>`${sym(turn)} ${t.xoTurn(esc(names[turn]))} — `;
+  function prompt(){sel=-1;opts=[];draw();status(head()+t.xoPickCell);say(line(turn==='x'?'xoTurnX':'xoTurnO'),line('xoPickCell'));}
+  function choose(i){if(phase!=='play'||over||busy||cells[i])return;fx.click();sel=i;
+    const a=pics[i];opts=shuffle([a,...shuffle(pool.filter(x=>x.id!==a.id),2)]);draw();status(head()+t.xoAnswer);ask();}
+  function ask(){if(sel<0||over)return;
+    if(kind==='names')say(line('xoWhatName'));
+    else if(kind==='sounds')say(line('xoWhichSound'));
+    else say(line('xoWhoWasHere'));}
+  function answer(k,b){if(busy||sel<0||over)return;const a=pics[sel];
+    if(opts[k].id!==a.id){busy=true;fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');
+      turn=turn==='x'?'o':'x';status(`${sym(turn)} ${t.xoLost(esc(names[turn]))}`);
+      say(line('xoLost')).then(()=>{busy=false;if(!over)prompt();});return;}
+    cells[sel]=turn;fx.good();sel=-1;opts=[];
     const win=LINES.find(l=>l.every(j=>cells[j]===turn));
     if(win||cells.every(Boolean)){over=true;if(win)xoScore[turn]++;draw();if(win)win.forEach(j=>$(`#grid [data-i="${j}"]`).classList.add('win'));fx.win();
       if(win&&turn==='x')record('x'+kind,3);else record('x'+kind,win?1:2);
       status((win?`${sym(turn)} ${t.xoWin(esc(names[turn]))}`:t.xoDraw)+` <button class="btn primary" id="rAgain" style="min-height:40px">${I.renew} ${t.again}</button>`);say(line(win?(turn==='x'?'xoWinX':'xoWinO'):'xoDraw'));on('#rAgain',()=>xo(kind));return;}
-    turn=turn==='x'?'o':'x';draw();next();}
+    // say the animal's name, then hand the turn over
+    busy=true;draw();say(nameLine(a)).then(()=>{busy=false;turn=turn==='x'?'o':'x';prompt();});}
   draw();
-  if(kind==='memory'){status(t.memStudy);say(line('memStudy'));}else next();
+  if(kind==='memory'){status(t.memStudy);say(line('memStudy'));}else prompt();
 }
 
 /* ---------------- settings, results, credits ---------------- */
