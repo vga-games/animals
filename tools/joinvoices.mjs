@@ -2,10 +2,10 @@
 // so the whole set can go through a voice changer in one go and be cut back apart with splitvoices.mjs.
 // When a number has several files (e.g. 42.mp3 and a re-recorded 42.mp4) the newest one is used.
 // Writes <out>.wav (for the voice changer), <out>.mp3 (for listening) and <out>.json (the numbers and timings).
-// usage: node tools/joinvoices.mjs <folder> <from> <to> <out path without extension> [gap seconds=2]
+// usage: node tools/joinvoices.mjs <folder> <from> <to> <out path without extension> [gap seconds=2]   (env RATE=24000 keeps a long file smaller)
 import fs from 'node:fs';import path from 'node:path';import {spawnSync} from 'node:child_process';import os from 'node:os';
 const [dir,from,to,out,gap='2']=process.argv.slice(2);if(!out)throw Error('usage: joinvoices.mjs <folder> <from> <to> <out> [gap]');
-const R=48000,tmp=fs.mkdtempSync(path.join(os.tmpdir(),'join-'));
+const R=+(process.env.RATE||48000),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'join-'));
 const ff=a=>{const r=spawnSync('ffmpeg',['-v','error','-y',...a]);if(r.status)throw Error(String(r.stderr));};
 const dur=f=>+spawnSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',f]).stdout.toString();
 const files=fs.readdirSync(dir),list=[],missing=[];

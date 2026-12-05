@@ -56,12 +56,15 @@ function duckMusic(on){if(musicGain&&AC)musicGain.gain.setTargetAtTime(on?set().
 let talkId=0,talkAudio=null;
 function stopTalk(){talkId++;if(talkAudio){talkAudio.pause();talkAudio=null;}try{speechSynthesis.cancel();}catch(e){}}
 const hasRec=(voice,lang,key)=>!!D.voices?.[voice]?.[lang]?.includes(key);
+// the chosen narrator if it has this line recorded, else any recorded narrator (the girl first), so a recording always beats device speech
+const recVoice=(voice,lang,key)=>[voice,'girl',...Object.keys(D.voices||{})].find(v=>hasRec(v,lang,key));
 function ttsVoice(lang,kind){const vs=(window.speechSynthesis?.getVoices()||[]).filter(v=>v.lang.toLowerCase().startsWith(lang));if(!vs.length)return null;
   const fem=/female|woman|zira|hoda|salma|zariyah|samantha|karen|victoria|susan|hazel|amira|laila|mariam|aria|jenny|sara|fiona|moira|tessa|amina|noura/i,male=/\bmale|david|mark|naayf|hamed|shakir|daniel|alex|fred|george|james|tarik|maged|guy|ryan|bassel|omar/i;
   const want=kind==='man'||kind==='boy'?male:fem;const eg=vs.filter(v=>/eg/i.test(v.lang)),nat=v=>/natural|online|neural/i.test(v.name)&&want.test(v.name);
   return (eg.find(nat)||vs.find(nat)||eg.find(v=>want.test(v.name))||vs.find(v=>want.test(v.name))||eg[0]||vs[0]);}
 function sayPiece(p,my){const s=set(),lang=s.lang,vol=s.vol.voice;if(!vol)return Promise.resolve();
-  if(p.key&&hasRec(s.voice,lang,p.key))return new Promise(r=>{const au=new Audio(`voices/${s.voice}/${lang}/${p.key}.mp3?v=${D.vv||1}`);au.volume=vol;talkAudio=au;au.onended=au.onerror=r;au.play().catch(r);});
+  const rv=p.key&&recVoice(s.voice,lang,p.key);
+  if(rv)return new Promise(r=>{const au=new Audio(`voices/${rv}/${lang}/${p.key}.mp3?v=${D.vv||1}`);au.volume=vol;talkAudio=au;au.onended=au.onerror=r;au.play().catch(r);});
   if(!window.speechSynthesis||!p.text)return Promise.resolve();
   return new Promise(r=>{const u=new SpeechSynthesisUtterance(p.text.replace(/<[^>]+>/g,''));u.lang=lang==='ar'?'ar-EG':'en-US';const v=ttsVoice(lang,s.voice);if(v)u.voice=v;
     u.pitch={boy:1.45,girl:1.7,man:.85,woman:1.1}[s.voice];u.rate=s.voice==='boy'||s.voice==='girl'?1.05:.98;u.volume=vol;u.onend=u.onerror=r;setTimeout(r,9000);if(my===talkId)speechSynthesis.speak(u);});}
