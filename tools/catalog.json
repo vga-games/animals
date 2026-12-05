@@ -50,7 +50,7 @@
    "hab": "savanna",
    "ar": "الأسد",
    "en": "Lion",
-   "far": "الأسد بيعيش في مجموعات اسمها الزُّمَر، وزئيره ممكن يتسمع من على بُعد 8 كيلومتر.",
+   "far": "يَعِيشُ الْأَسَدُ فِي جَمَاعَاتٍ تُسَمَّى الزُّمَرَ، وَيُمْكِنُ أَنْ يُسْمَعَ زَئِيرُهُ مِنْ بُعْدِ 8 كِيلُومِتْرَاتٍ.",
    "fen": "Lions live in groups called prides, and a lion's roar can be heard up to 8 km away."
   },
   {
@@ -61,7 +61,7 @@
    "hab": "jungle",
    "ar": "الفيل",
    "en": "Elephant",
-   "far": "الفيل بيستخدم خرطومه في الشرب والأكل والسلام على أصحابه، وبيطلع صوت عالي اسمه النَّفير.",
+   "far": "يَسْتَخْدِمُ الْفِيلُ خُرْطُومَهُ فِي الشُّرْبِ وَالْأَكْلِ وَتَحِيَّةِ أَصْحَابِهِ، وَيُصْدِرُ صَوْتًا عَالِيًا يُسَمَّى النَّفِيرَ.",
    "fen": "An elephant uses its trunk to drink, eat and greet friends, and it trumpets loudly when excited."
   },
   {
@@ -71,7 +71,7 @@
    "hab": "forest",
    "ar": "الذئب",
    "en": "Wolf",
-   "far": "الذئاب بتعوي عشان تنادي على بعض وتعرّف الذئاب التانية إن المكان ده بتاعها.",
+   "far": "تَعْوِي الذِّئَابُ لِيُنَادِيَ بَعْضُهَا بَعْضًا، وَلِتُخْبِرَ الذِّئَابَ الْأُخْرَى أَنَّ هَذَا الْمَكَانَ لَهَا.",
    "fen": "Wolves howl to call their pack together and to tell other wolves to keep away."
   },
   {
@@ -81,7 +81,7 @@
    "hab": "farm",
    "ar": "الحصان",
    "en": "Horse",
-   "far": "عينين الحصان على جنب راسه، فبيشوف حواليه تقريبًا من كل ناحية، وبيقدر ينام وهو واقف.",
+   "far": "تَقَعُ عَيْنَا الْحِصَانِ عَلَى جَانِبَيْ رَأْسِهِ، فَيَرَى مَا حَوْلَهُ مِنْ كُلِّ نَاحِيَةٍ تَقْرِيبًا، وَيَسْتَطِيعُ أَنْ يَنَامَ وَهُوَ وَاقِفٌ.",
    "fen": "A horse's eyes are on the sides of its head, so it sees almost all around. It can even sleep standing up."
   },
   {
@@ -91,7 +91,7 @@
    "hab": "farm",
    "ar": "البقرة",
    "en": "Cow",
-   "far": "البقرة بتبلع الأكل وبعدين ترجّعه وتمضغه تاني، وده اسمه الاجترار. ومنها بناخد اللبن.",
+   "far": "تَبْلَعُ الْبَقَرَةُ طَعَامَهَا ثُمَّ تُعِيدُهُ إِلَى فَمِهَا وَتَمْضُغُهُ مَرَّةً أُخْرَى، وَهَذَا يُسَمَّى الِاجْتِرَارَ.",
    "fen": "A cow swallows its food, then brings it back up to chew again. This is called chewing the cud."
   },
   {
@@ -101,7 +101,7 @@
    "hab": "farm",
    "ar": "الخروف",
    "en": "Sheep",
-   "far": "صوف الخروف بيدفّيه في البرد، والناس بتجزّه كل سنة عشان تعمل منه هدوم.",
+   "far": "يُدْفِئُ الصُّوفُ الْخَرُوفَ فِي الْبَرْدِ، وَيَجُزُّهُ النَّاسُ كُلَّ سَنَةٍ لِيَصْنَعُوا مِنْهُ الْمَلَابِسَ.",
    "fen": "A sheep's wool keeps it warm, and people shear it every year to make clothes."
   },
   {
@@ -111,7 +111,7 @@
    "hab": "farm",
    "ar": "الماعز",
    "en": "Goat",
-   "far": "الماعز شاطرة جدًا في التسلّق، وممكن تطلع على صخور وجبال عالية.",
+   "far": "الْمَاعِزُ مَاهِرَةٌ جِدًّا فِي التَّسَلُّقِ، وَتَسْتَطِيعُ أَنْ تَصْعَدَ الصُّخُورَ وَالْجِبَالَ الْعَالِيَةَ وَحَتَّى الْأَشْجَارَ.",
    "fen": "Goats are excellent climbers and can walk up steep rocks and mountains."
   },
   {
@@ -121,7 +121,7 @@
    "hab": "farm",
    "ar": "الحمار",
    "en": "Donkey",
-   "far": "الحمار صبور وقوي ويقدر يشيل حمول تقيلة، ونهيقه ممكن يتسمع من بعيد قوي.",
+   "far": "الْحِمَارُ صَبُورٌ وَقَوِيٌّ، وَيَسْتَطِيعُ أَنْ يَحْمِلَ أَحْمَالًا ثَقِيلَةً، وَيُسْمَعُ نَهِيقُهُ مِنْ مَكَانٍ بَعِيدٍ.",
    "fen": "Donkeys are strong and patient, and their loud bray can be heard from far away."
   },
   {
@@ -132,7 +132,7 @@
    "hab": "farm",
    "ar": "الخنزير",
    "en": "Pig",
-   "far": "الخنزير بيتمرّغ في الطين عشان يبرّد جسمه ويحمي جلده من الشمس.",
+   "far": "يَتَمَرَّغُ الْخِنْزِيرُ فِي الطِّينِ لِيُبَرِّدَ جِسْمَهُ وَيَحْمِيَ جِلْدَهُ مِنَ الشَّمْسِ، لِأَنَّهُ لَا يَعْرَقُ مِثْلَنَا.",
    "fen": "Pigs roll in mud to cool down and protect their skin from the sun."
   },
   {
@@ -143,7 +143,7 @@
    "hab": "farm",
    "ar": "الديك",
    "en": "Rooster",
-   "far": "الديك بيصيح الصبح بدري، وبيصيح كمان في أوقات تانية من اليوم.",
+   "far": "يَصِيحُ الدِّيكُ فِي الصَّبَاحِ الْبَاكِرِ، وَيَصِيحُ أَيْضًا فِي أَوْقَاتٍ أُخْرَى مِنَ الْيَوْمِ.",
    "fen": "A rooster crows early in the morning, and at other times of the day too."
   },
   {
@@ -154,7 +154,7 @@
    "hab": "water",
    "ar": "البطة",
    "en": "Duck",
-   "far": "ريش البط عليه زيت بيمنع المية توصل لجسمه، فبيفضل ناشف وهو بيعوم.",
+   "far": "عَلَى رِيشِ الْبَطِّ زَيْتٌ يَمْنَعُ الْمَاءَ مِنَ الْوُصُولِ إِلَى جِسْمِهِ، فَيَبْقَى جَافًّا وَهُوَ يَسْبَحُ.",
    "fen": "A duck's feathers are coated with oil that keeps water out, so it stays dry while swimming."
   },
   {
@@ -165,7 +165,7 @@
    "hab": "water",
    "ar": "الإوزة",
    "en": "Goose",
-   "far": "الإوز بيطير في أسراب على شكل حرف V عشان يوفّر مجهوده في الرحلات الطويلة.",
+   "far": "يَطِيرُ الْإِوَزُّ فِي أَسْرَابٍ عَلَى شَكْلِ حَرْفِ V لِيُوَفِّرَ جُهْدَهُ فِي الرِّحْلَاتِ الطَّوِيلَةِ.",
    "fen": "Geese fly in a V shape to save energy on long journeys."
   },
   {
@@ -175,7 +175,7 @@
    "hab": "forest",
    "ar": "الديك الرومي",
    "en": "Turkey",
-   "far": "الديك الرومي بينفش ريش ديله زي المروحة وبيطلع صوت «جوبل جوبل».",
+   "far": "يَنْفُشُ الدِّيكُ الرُّومِيُّ رِيشَ ذَيْلِهِ مِثْلَ الْمِرْوَحَةِ، وَيُصْدِرُ صَوْتًا يُشْبِهُ «جُوبِل جُوبِل».",
    "fen": "A male turkey fans out its tail feathers and makes a loud 'gobble gobble' call."
   },
   {
@@ -186,7 +186,7 @@
    "hab": "home",
    "ar": "الكلب",
    "en": "Dog",
-   "far": "مناخير الكلب أقوى من مناخير الإنسان آلاف المرات، وبيستخدمها عشان يتعرّف على كل حاجة.",
+   "far": "أَنْفُ الْكَلْبِ أَقْوَى مِنْ أَنْفِ الْإِنْسَانِ آلَافَ الْمَرَّاتِ، وَيَسْتَخْدِمُهُ لِيَتَعَرَّفَ عَلَى كُلِّ شَيْءٍ.",
    "fen": "A dog's nose is thousands of times stronger than ours, and it uses it to explore everything."
   },
   {
@@ -196,7 +196,7 @@
    "hab": "home",
    "ar": "القطة",
    "en": "Cat",
-   "far": "شنبات القطة بتساعدها تحس بالحاجات اللي حواليها حتى في الضلمة.",
+   "far": "تُسَاعِدُ الشَّوَارِبُ الْقِطَّةَ عَلَى الْإِحْسَاسِ بِمَا حَوْلَهَا حَتَّى فِي الظَّلَامِ.",
    "fen": "A cat's whiskers help it feel things around it, even in the dark."
   },
   {
@@ -206,8 +206,8 @@
    "hab": "forest",
    "ar": "البومة",
    "en": "Owl",
-   "far": "البومة بتصطاد بالليل، وتقدر تلفّ راسها لورا تقريبًا من غير ما تحرّك جسمها.",
-   "fen": "Owls hunt at night and can turn their heads almost all the way round."
+   "far": "تَصْطَادُ الْبُومَةُ فِي اللَّيْلِ، وَتَسْتَطِيعُ أَنْ تُدِيرَ رَأْسَهَا إِلَى الْخَلْفِ تَقْرِيبًا دُونَ أَنْ تُحَرِّكَ جِسْمَهَا.",
+   "fen": "Owls hunt at night and can turn their heads almost all the way around without moving their bodies."
   },
   {
    "id": "raven",
@@ -217,7 +217,7 @@
    "hab": "forest",
    "ar": "الغراب",
    "en": "Raven",
-   "far": "الغراب من أذكى الطيور، وبيقدر يحلّ ألغاز ويفتكر وشوش الناس.",
+   "far": "الْغُرَابُ مِنْ أَذْكَى الطُّيُورِ، وَيَسْتَطِيعُ أَنْ يَحُلَّ الْأَلْغَازَ وَأَنْ يَتَذَكَّرَ وُجُوهَ النَّاسِ.",
    "fen": "Ravens are among the cleverest birds. They can solve puzzles and remember faces."
   },
   {
@@ -228,7 +228,7 @@
    "hab": "forest",
    "ar": "الوقواق",
    "en": "Cuckoo",
-   "far": "صوت الوقواق «كوكو» هو اللي اتعملت على شكله ساعات الوقواق المشهورة.",
+   "far": "صَوْتُ الْوَقْوَاقِ «كُوكُو» هُوَ الَّذِي صُنِعَتْ عَلَى مِثَالِهِ سَاعَاتُ الْوَقْوَاقِ الْمَشْهُورَةُ.",
    "fen": "The cuckoo's 'cuck-oo' call is the sound that cuckoo clocks copy."
   },
   {
@@ -239,7 +239,7 @@
    "hab": "jungle",
    "ar": "الطاووس",
    "en": "Peacock",
-   "far": "ذكر الطاووس بيفرد ريش ديله الملوّن زي المروحة، وصوته عالي وغريب.",
+   "far": "يَفْرِدُ ذَكَرُ الطَّاوُوسِ رِيشَ ذَيْلِهِ الْمُلَوَّنَ مِثْلَ الْمِرْوَحَةِ، وَصَوْتُهُ عَالٍ وَغَرِيبٌ.",
    "fen": "A male peacock spreads its colourful tail like a fan, and its call is loud and strange."
   },
   {
@@ -249,8 +249,8 @@
    "hab": "jungle",
    "ar": "الببغاء",
    "en": "Parrot",
-   "far": "الببغاء الرمادي يقدر يقلّد الأصوات وكلام الناس، ويعيش عمر طويل ممكن يوصل 60 سنة.",
-   "fen": "The grey parrot can copy sounds and human words, and it can live for 60 years."
+   "far": "الْبَبَّغَاءُ الَّذِي فِي الصُّورَةِ اسْمُهُ الْمَكَاوُ الْقِرْمِزِيُّ، وَرِيشُهُ أَحْمَرُ وَأَصْفَرُ وَأَزْرَقُ.",
+   "fen": "The parrot in the picture is a scarlet macaw, with red, yellow and blue feathers."
   },
   {
    "id": "pigeon",
@@ -259,7 +259,7 @@
    "hab": "garden",
    "ar": "الحمامة",
    "en": "Pigeon",
-   "far": "الحمام يقدر يرجع لبيته من أماكن بعيدة جدًا، وزمان كانوا بيستخدموه في توصيل الرسايل.",
+   "far": "يَسْتَطِيعُ الْحَمَامُ أَنْ يَعُودَ إِلَى بَيْتِهِ مِنْ أَمَاكِنَ بَعِيدَةٍ جِدًّا، وَكَانَ النَّاسُ قَدِيمًا يَسْتَخْدِمُونَهُ فِي نَقْلِ الرَّسَائِلِ.",
    "fen": "Pigeons can find their way home from very far away, so people once used them to carry letters."
   },
   {
@@ -269,7 +269,7 @@
    "hab": "home",
    "ar": "الكناري",
    "en": "Canary",
-   "far": "الكناري طائر صغير صوته حلو، والذكر هو اللي بيغنّي أكتر.",
+   "far": "الْكَنَارِيُّ طَائِرٌ صَغِيرٌ صَوْتُهُ جَمِيلٌ، وَالذَّكَرُ هُوَ الَّذِي يُغَرِّدُ أَكْثَرَ.",
    "fen": "The canary is a small bird with a sweet song. The males sing the most."
   },
   {
@@ -279,7 +279,7 @@
    "hab": "forest",
    "ar": "العندليب",
    "en": "Nightingale",
-   "far": "العندليب مشهور بغناه الجميل، وبيغني بالليل كمان مش بالنهار بس.",
+   "far": "الْعَنْدَلِيبُ مَشْهُورٌ بِتَغْرِيدِهِ الْجَمِيلِ، وَهُوَ يُغَرِّدُ فِي اللَّيْلِ أَيْضًا لَا فِي النَّهَارِ فَقَطْ.",
    "fen": "The nightingale is famous for its beautiful song, which it sings at night as well as by day."
   },
   {
@@ -289,7 +289,7 @@
    "hab": "water",
    "ar": "الغوّاص",
    "en": "Loon",
-   "far": "الغوّاص طائر بيغطس في المية عشان يصطاد السمك، وصوته بيشبه الضحكة.",
+   "far": "الْغَوَّاصُ طَائِرٌ يَغْطِسُ فِي الْمَاءِ لِيَصْطَادَ السَّمَكَ، وَصَوْتُهُ يُشْبِهُ الضَّحِكَةَ.",
    "fen": "The loon dives underwater to catch fish, and its call sounds like laughter."
   },
   {
@@ -299,7 +299,7 @@
    "hab": "forest",
    "ar": "الكوكابورا",
    "en": "Kookaburra",
-   "far": "الكوكابورا طائر من أستراليا صوته شبه الضحك العالي، عشان كده اسمه «الطائر الضاحك».",
+   "far": "الْكُوكَابُورَا طَائِرٌ مِنْ أُسْتُرَالِيَا صَوْتُهُ يُشْبِهُ الضَّحِكَ الْعَالِيَ، وَلِذَلِكَ يُسَمَّى «الطَّائِرَ الضَّاحِكَ».",
    "fen": "The kookaburra from Australia has a call like loud laughter, so it is called the laughing bird."
   },
   {
@@ -309,8 +309,8 @@
    "hab": "water",
    "ar": "العُقاب",
    "en": "Eagle",
-   "far": "نظر العُقاب قوي جدًا، يقدر يشوف سمكة في المية وهو طاير عالي في السما.",
-   "fen": "An eagle's eyesight is so sharp it can spot a fish in the water from high in the sky."
+   "far": "الْعُقَابُ الَّذِي فِي الصُّورَةِ اسْمُهُ الْعُقَابُ الذَّهَبِيُّ، لِأَنَّ رِيشَ رَأْسِهِ وَرَقَبَتِهِ لَوْنُهُ ذَهَبِيٌّ.",
+   "fen": "The eagle in the picture is a golden eagle: the feathers on its head and neck are golden."
   },
   {
    "id": "frog",
@@ -319,7 +319,7 @@
    "hab": "water",
    "ar": "الضفدع",
    "en": "Frog",
-   "far": "الضفدع بينفخ كيس تحت بقه عشان يعلّي صوت نقيقه.",
+   "far": "يَنْفُخُ الضِّفْدَعُ كِيسًا تَحْتَ فَمِهِ لِيَرْفَعَ صَوْتَ نَقِيقِهِ.",
    "fen": "A frog puffs up a pouch under its mouth to make its croak louder."
   },
   {
@@ -330,7 +330,7 @@
    "hab": "garden",
    "ar": "صرّار الليل",
    "en": "Cricket",
-   "far": "صرّار الليل بيطلع صوته بإنه يحكّ جناحاته في بعض، مش من بقه.",
+   "far": "يُصْدِرُ صَرَّارُ اللَّيْلِ صَوْتَهُ بِحَكِّ جَنَاحَيْهِ أَحَدِهِمَا بِالْآخَرِ، لَا مِنْ فَمِهِ.",
    "fen": "A cricket chirps by rubbing its wings together, not with its mouth."
   },
   {
@@ -340,7 +340,7 @@
    "hab": "garden",
    "ar": "النحلة",
    "en": "Bee",
-   "far": "النحلة بتنقل حبوب اللقاح من زهرة لزهرة، وبتعمل العسل في الخلية.",
+   "far": "تَنْقُلُ النَّحْلَةُ حُبُوبَ اللِّقَاحِ مِنْ زَهْرَةٍ إِلَى زَهْرَةٍ، وَتَصْنَعُ الْعَسَلَ فِي الْخَلِيَّةِ.",
    "fen": "Bees carry pollen from flower to flower and make honey in their hive."
   },
   {
@@ -350,7 +350,7 @@
    "hab": "water",
    "ar": "الناموسة",
    "en": "Mosquito",
-   "far": "الطنين اللي بنسمعه من الناموسة هو صوت جناحاتها اللي بتضرب مئات المرات في الثانية.",
+   "far": "الطَّنِينُ الَّذِي نَسْمَعُهُ مِنَ النَّامُوسَةِ هُوَ صَوْتُ جَنَاحَيْهَا اللَّذَيْنِ يَضْرِبَانِ مِئَاتِ الْمَرَّاتِ فِي الثَّانِيَةِ.",
    "fen": "The whine of a mosquito is the sound of its wings beating hundreds of times a second."
   },
   {
@@ -361,7 +361,7 @@
    "hab": "garden",
    "ar": "الزيز",
    "en": "Cicada",
-   "far": "الزيز من أعلى الحشرات صوتًا، وبيغني في الأيام الحر في الصيف.",
+   "far": "الزِّيزُ مِنْ أَعْلَى الْحَشَرَاتِ صَوْتًا، وَيُغَنِّي فِي الْأَيَّامِ الْحَارَّةِ مِنَ الصَّيْفِ.",
    "fen": "The cicada is one of the loudest insects, and it sings on hot summer days."
   },
   {
@@ -371,7 +371,7 @@
    "hab": "ocean",
    "ar": "الدولفين",
    "en": "Dolphin",
-   "far": "الدولفين بيتنفس هوا زينا، فلازم يطلع على سطح المية عشان ياخد نفَس.",
+   "far": "يَتَنَفَّسُ الدُّلْفِينُ الْهَوَاءَ مِثْلَنَا، فَلَا بُدَّ أَنْ يَصْعَدَ إِلَى سَطْحِ الْمَاءِ لِيَأْخُذَ نَفَسًا.",
    "fen": "Dolphins breathe air like us, so they swim up to the surface to take a breath."
   },
   {
@@ -381,7 +381,7 @@
    "hab": "ocean",
    "ar": "الحوت الأحدب",
    "en": "Humpback whale",
-   "far": "ذكور الحوت الأحدب بتغني أغاني طويلة تحت المية ممكن تفضل ساعات.",
+   "far": "تُغَنِّي ذُكُورُ الْحُوتِ الْأَحْدَبِ أَغَانِيَ طَوِيلَةً تَحْتَ الْمَاءِ قَدْ تَسْتَمِرُّ سَاعَاتٍ.",
    "fen": "Male humpback whales sing long songs underwater that can go on for hours."
   },
   {
@@ -391,7 +391,7 @@
    "hab": "ocean",
    "ar": "فيل البحر",
    "en": "Elephant seal",
-   "far": "ذكر فيل البحر عنده مناخير كبيرة زي الخرطوم بيستخدمها عشان يعلّي صوته.",
+   "far": "لِذَكَرِ فِيلِ الْبَحْرِ أَنْفٌ كَبِيرٌ يُشْبِهُ الْخُرْطُومَ، يَسْتَخْدِمُهُ لِيُضَخِّمَ صَوْتَهُ.",
    "fen": "A male elephant seal has a big trunk-like nose that makes its call much louder."
   },
   {
@@ -401,7 +401,7 @@
    "hab": "jungle",
    "ar": "الشمبانزي",
    "en": "Chimpanzee",
-   "far": "الشمبانزي ذكي جدًا وبيستخدم العيدان كأدوات عشان يطلّع النمل من بيوته.",
+   "far": "الشِّمْبَانْزِي ذَكِيٌّ جِدًّا، وَيَسْتَخْدِمُ الْعِيدَانَ أَدَوَاتٍ لِيُخْرِجَ النَّمْلَ مِنْ بُيُوتِهِ.",
    "fen": "Chimpanzees are very clever and use sticks as tools to fish ants out of nests."
   },
   {
@@ -411,7 +411,7 @@
    "hab": "jungle",
    "ar": "القرد العوّاء",
    "en": "Howler monkey",
-   "far": "القرد العوّاء من أعلى الحيوانات صوتًا على الأرض، وصوته بيتسمع من كيلومترات.",
+   "far": "الْقِرْدُ الْعَوَّاءُ مِنْ أَعْلَى الْحَيَوَانَاتِ صَوْتًا عَلَى الْيَابِسَةِ، وَيُسْمَعُ صَوْتُهُ مِنْ بُعْدِ كِيلُومِتْرَاتٍ.",
    "fen": "Howler monkeys are among the loudest land animals; their calls carry for kilometres."
   },
   {
@@ -421,7 +421,7 @@
    "hab": "jungle",
    "ar": "الجيبون",
    "en": "Gibbon",
-   "far": "الجيبون بيتنطّط بين الشجر بدراعاته الطويلة، والعيلة بتغني مع بعض كل صبح.",
+   "far": "يَتَنَقَّلُ الْجِيبُونُ بَيْنَ الْأَشْجَارِ بِذِرَاعَيْهِ الطَّوِيلَتَيْنِ، وَتُغَنِّي الْأُسْرَةُ مَعًا كُلَّ صَبَاحٍ.",
    "fen": "Gibbons swing through trees on long arms, and families sing together every morning."
   },
   {
@@ -431,7 +431,7 @@
    "hab": "savanna",
    "ar": "الضبع",
    "en": "Hyena",
-   "far": "الضبع المرقّط بيطلع صوت شبه الضحك لما يكون متوتر أو متحمس.",
+   "far": "يُصْدِرُ الضَّبُعُ الْمُرَقَّطُ صَوْتًا يُشْبِهُ الضَّحِكَ عِنْدَمَا يَكُونُ مُتَوَتِّرًا أَوْ مُتَحَمِّسًا.",
    "fen": "The spotted hyena makes a giggling sound when it is nervous or excited."
   },
   {
@@ -441,7 +441,7 @@
    "hab": "jungle",
    "ar": "النمر",
    "en": "Tiger",
-   "far": "كل نمر خطوطه مختلفة عن أي نمر تاني، زي بصمة الإيد عندنا.",
+   "far": "لِكُلِّ نَمِرٍ خُطُوطٌ تَخْتَلِفُ عَنْ خُطُوطِ أَيِّ نَمِرٍ آخَرَ، مِثْلَ بَصْمَةِ الْإِصْبَعِ عِنْدَنَا.",
    "fen": "Every tiger has its own stripe pattern, just like our fingerprints."
   },
   {
@@ -451,7 +451,7 @@
    "hab": "water",
    "ar": "فرس النهر",
    "en": "Hippopotamus",
-   "far": "فرس النهر بيقضي معظم النهار في المية عشان جلده ما يتحرقش من الشمس.",
+   "far": "يَقْضِي فَرَسُ النَّهْرِ مُعْظَمَ النَّهَارِ فِي الْمَاءِ حَتَّى لَا تَحْرِقَ الشَّمْسُ جِلْدَهُ.",
    "fen": "A hippo spends most of the day in water to keep its skin safe from the sun."
   },
   {
@@ -461,7 +461,7 @@
    "hab": "desert",
    "ar": "الأفعى الجرسية",
    "en": "Rattlesnake",
-   "far": "الأفعى الجرسية بتهزّ جرس في آخر ديلها عشان تحذّر اللي يقرّب منها.",
+   "far": "تَهُزُّ الْأَفْعَى الْجَرَسِيَّةُ جَرَسًا فِي طَرَفِ ذَيْلِهَا لِتُحَذِّرَ مَنْ يَقْتَرِبُ مِنْهَا.",
    "fen": "A rattlesnake shakes the rattle at the end of its tail to warn others away."
   },
   {
@@ -472,7 +472,7 @@
    "hab": "water",
    "ar": "البجعة",
    "en": "Swan",
-   "far": "البجعة بتختار شريك واحد وبيفضلوا مع بعض سنين طويلة.",
+   "far": "تَخْتَارُ الْبَجَعَةُ شَرِيكًا وَاحِدًا، وَيَبْقَيَانِ مَعًا سِنِينَ طَوِيلَةً.",
    "fen": "Swans choose one partner and often stay together for many years."
   },
   {
@@ -482,7 +482,7 @@
    "hab": "water",
    "ar": "الكُركي",
    "en": "Crane",
-   "far": "طيور الكُركي بترقص وتنط في الهوا، وندائها عالي وبيتسمع من بعيد.",
+   "far": "تَرْقُصُ طُيُورُ الْكُرْكِيِّ وَتَقْفِزُ فِي الْهَوَاءِ، وَنِدَاؤُهَا عَالٍ يُسْمَعُ مِنْ بَعِيدٍ.",
    "fen": "Cranes dance and leap in the air, and their trumpeting calls carry a long way."
   },
   {
@@ -492,8 +492,8 @@
    "hab": "polar",
    "ar": "البطريق",
    "en": "Penguin",
-   "far": "البطريق ما بيطيرش، لكنه سبّاح ماهر جدًا، وكل فرخ بيعرف صوت أبوه وأمه وسط الزحمة.",
-   "fen": "Penguins cannot fly but are superb swimmers, and each chick knows its parents' voices in a crowd."
+   "far": "الْبِطْرِيقُ لَا يَطِيرُ، لَكِنَّهُ سَبَّاحٌ مَاهِرٌ جِدًّا، وَيَعْرِفُ كُلُّ فَرْخٍ صَوْتَ أَبِيهِ وَأُمِّهِ وَسَطَ الزِّحَامِ.",
+   "fen": "Penguins cannot fly, but they are superb swimmers, and every chick knows its parents’ voices in the crowd."
   },
   {
    "id": "gull",
@@ -502,7 +502,7 @@
    "hab": "ocean",
    "ar": "النورس",
    "en": "Seagull",
-   "far": "النورس بيعيش جنب البحر وبياكل تقريبًا أي حاجة، وصوته عالي ومميز.",
+   "far": "يَعِيشُ النَّوْرَسُ قُرْبَ الْبَحْرِ وَيَأْكُلُ كُلَّ شَيْءٍ تَقْرِيبًا، وَصَوْتُهُ عَالٍ وَمُمَيَّزٌ.",
    "fen": "Seagulls live by the sea, eat almost anything and have loud, noisy calls."
   },
   {
@@ -512,7 +512,7 @@
    "hab": "forest",
    "ar": "الإلكة",
    "en": "Elk",
-   "far": "ذكر الإلكة عنده قرون كبيرة بتتجدد كل سنة، وبيطلع صوت عالي زي الصفارة.",
+   "far": "لِذَكَرِ الْإِلْكَةِ قُرُونٌ كَبِيرَةٌ تَتَجَدَّدُ كُلَّ سَنَةٍ، وَيُصْدِرُ صَوْتًا عَالِيًا يُشْبِهُ الصَّفِيرَ.",
    "fen": "A male elk grows huge antlers every year and makes a loud whistling call called a bugle."
   },
   {
@@ -522,7 +522,7 @@
    "hab": "garden",
    "ar": "اللقلق",
    "en": "Stork",
-   "far": "اللقلق تقريبًا ما بيطلعش صوت من حنجرته، وبدل كده بيطقطق بمنقاره.",
+   "far": "لَا يَكَادُ اللَّقْلَقُ يُصْدِرُ صَوْتًا مِنْ حَنْجَرَتِهِ، بَلْ يُطَقْطِقُ بِمِنْقَارِهِ.",
    "fen": "The stork is almost silent; instead it makes a clattering sound with its beak."
   },
   {
@@ -532,7 +532,7 @@
    "hab": "forest",
    "ar": "الثعلب",
    "en": "Fox",
-   "far": "ودان الثعلب حساسة جدًا لدرجة إنه بيسمع الفار وهو ماشي تحت التلج.",
+   "far": "أُذُنَا الثَّعْلَبِ حَسَّاسَتَانِ جِدًّا، حَتَّى إِنَّهُ يَسْمَعُ الْفَأْرَ وَهُوَ يَمْشِي تَحْتَ الثَّلْجِ.",
    "fen": "A fox's hearing is so good it can hear a mouse moving under the snow."
   },
   {
@@ -542,7 +542,7 @@
    "hab": "savanna",
    "ar": "الفهد",
    "en": "Cheetah",
-   "far": "الفهد أسرع حيوان على الأرض، وبدل ما يزأر بيطلع صوت شبه زقزقة العصافير.",
+   "far": "الْفَهْدُ أَسْرَعُ حَيَوَانٍ عَلَى الْيَابِسَةِ، وَبَدَلًا مِنْ أَنْ يَزْأَرَ يُصْدِرُ صَوْتًا يُشْبِهُ زَقْزَقَةَ الْعَصَافِيرِ.",
    "fen": "The cheetah is the fastest land animal, and instead of roaring it chirps like a bird."
   },
   {
@@ -552,7 +552,7 @@
    "hab": "savanna",
    "ar": "الزرافة",
    "en": "Giraffe",
-   "far": "الزرافة أطول حيوان في الدنيا، ورقبتها بتساعدها توصل لورق الشجر العالي.",
+   "far": "الزَّرَافَةُ أَطْوَلُ حَيَوَانٍ فِي الْعَالَمِ، وَتُسَاعِدُهَا رَقَبَتُهَا عَلَى الْوُصُولِ إِلَى أَوْرَاقِ الشَّجَرِ الْعَالِيَةِ.",
    "fen": "The giraffe is the tallest animal in the world; its neck helps it reach high leaves."
   },
   {
@@ -561,7 +561,7 @@
    "hab": "savanna",
    "ar": "الحمار الوحشي",
    "en": "Zebra",
-   "far": "كل حمار وحشي ليه خطوط مختلفة، والخطوط بتلخبط الحيوانات المفترسة.",
+   "far": "لِكُلِّ حِمَارٍ وَحْشِيٍّ خُطُوطٌ مُخْتَلِفَةٌ، وَهَذِهِ الْخُطُوطُ تُرْبِكُ الْحَيَوَانَاتِ الْمُفْتَرِسَةَ، وَتُبْعِدُ الذُّبَابَ أَيْضًا.",
    "fen": "Every zebra has its own stripes, and the stripes confuse animals that hunt them."
   },
   {
@@ -570,7 +570,7 @@
    "hab": "savanna",
    "ar": "وحيد القرن",
    "en": "Rhinoceros",
-   "far": "قرن وحيد القرن معمول من نفس المادة اللي معمولة منها ضوافرنا.",
+   "far": "قَرْنُ وَحِيدِ الْقَرْنِ مَصْنُوعٌ مِنَ الْمَادَّةِ نَفْسِهَا الَّتِي صُنِعَتْ مِنْهَا أَظَافِرُنَا.",
    "fen": "A rhino's horn is made of the same material as our fingernails."
   },
   {
@@ -579,7 +579,7 @@
    "hab": "desert",
    "ar": "الجمل",
    "en": "Camel",
-   "far": "الجمل بيخزّن الدهون في سنامه، ويقدر يستحمل أيام طويلة من غير مية.",
+   "far": "يُخَزِّنُ الْجَمَلُ الدُّهُونَ فِي سَنَامِهِ، وَيَسْتَطِيعُ أَنْ يَتَحَمَّلَ أَيَّامًا طَوِيلَةً دُونَ مَاءٍ.",
    "fen": "A camel stores fat in its hump and can go many days without water."
   },
   {
@@ -588,7 +588,7 @@
    "hab": "desert",
    "ar": "ثعلب الفنك",
    "en": "Fennec fox",
-   "far": "ودان الفنك الكبيرة بتساعده يسمع الفرايس وكمان بتطلّع الحرارة من جسمه.",
+   "far": "تُسَاعِدُ أُذُنَا الْفَنَكِ الْكَبِيرَتَانِ عَلَى سَمَاعِ الْفَرَائِسِ، وَعَلَى إِخْرَاجِ الْحَرَارَةِ مِنْ جِسْمِهِ أَيْضًا.",
    "fen": "The fennec's huge ears help it hear prey and also let heat escape from its body."
   },
   {
@@ -597,8 +597,9 @@
    "hab": "savanna",
    "ar": "النعامة",
    "en": "Ostrich",
-   "far": "النعامة أكبر طائر في الدنيا، وما بتطيرش لكنها بتجري أسرع من الحصان.",
-   "fen": "The ostrich is the biggest bird. It cannot fly, but it runs faster than a horse."
+   "far": "النَّعَامَةُ أَكْبَرُ طَائِرٍ فِي الْعَالَمِ، وَهِيَ لَا تَطِيرُ، لَكِنَّهَا تَجْرِي أَسْرَعَ مِنَ الْحِصَانِ.",
+   "fen": "The ostrich is the biggest bird. It cannot fly, but it runs faster than a horse.",
+   "silent": true
   },
   {
    "id": "kangaroo",
@@ -606,7 +607,7 @@
    "hab": "savanna",
    "ar": "الكنغر",
    "en": "Kangaroo",
-   "far": "صغير الكنغر بيعيش في جراب على بطن أمه لحد ما يكبر.",
+   "far": "يَعِيشُ صَغِيرُ الْكَنْغَرِ فِي جِرَابٍ عَلَى بَطْنِ أُمِّهِ حَتَّى يَكْبُرَ.",
    "fen": "A baby kangaroo lives in a pouch on its mother's belly until it grows bigger."
   },
   {
@@ -615,8 +616,9 @@
    "hab": "forest",
    "ar": "الكوالا",
    "en": "Koala",
-   "far": "الكوالا بياكل ورق شجر الكافور تقريبًا بس، وبينام أغلب اليوم.",
-   "fen": "Koalas eat almost only eucalyptus leaves and sleep most of the day."
+   "far": "يَأْكُلُ الْكُوَالَا أَوْرَاقَ شَجَرِ الْكَافُورِ فَقَطْ تَقْرِيبًا، وَيَنَامُ أَغْلَبَ الْيَوْمِ، فَقَدْ يَنَامُ 20 سَاعَةً!",
+   "fen": "Koalas eat almost only eucalyptus leaves and sleep most of the day.",
+   "silent": true
   },
   {
    "id": "panda",
@@ -624,7 +626,7 @@
    "hab": "forest",
    "ar": "الباندا",
    "en": "Giant panda",
-   "far": "الباندا بتقضي معظم يومها في أكل البامبو، ممكن تاكل منه أكتر من 12 كيلو في اليوم.",
+   "far": "تَقْضِي الْبَانْدَا مُعْظَمَ يَوْمِهَا فِي أَكْلِ الْخَيْزُرَانِ، وَقَدْ تَأْكُلُ مِنْهُ أَكْثَرَ مِنْ 12 كِيلُوجْرَامًا فِي الْيَوْمِ.",
    "fen": "Pandas spend most of the day eating bamboo, more than 12 kg of it a day."
   },
   {
@@ -633,7 +635,7 @@
    "hab": "jungle",
    "ar": "الغوريلا",
    "en": "Gorilla",
-   "far": "الغوريلا أكبر القرود، وبتخبط على صدرها عشان تبيّن قوتها.",
+   "far": "الْغُورِيلَّا أَكْبَرُ الْقُرُودِ، وَتَضْرِبُ عَلَى صَدْرِهَا لِتُظْهِرَ قُوَّتَهَا.",
    "fen": "Gorillas are the largest apes, and they beat their chests to show how strong they are."
   },
   {
@@ -642,7 +644,7 @@
    "hab": "forest",
    "ar": "الدب البني",
    "en": "Brown bear",
-   "far": "الدب البني بياكل كتير في الخريف، وبعدين بينام طول الشتا في جحره.",
+   "far": "يَأْكُلُ الدُّبُّ الْبُنِّيُّ كَثِيرًا فِي الْخَرِيفِ، ثُمَّ يَنَامُ طُولَ الشِّتَاءِ فِي جُحْرِهِ.",
    "fen": "Brown bears eat a lot in autumn, then sleep through the winter in a den."
   },
   {
@@ -651,7 +653,7 @@
    "hab": "polar",
    "ar": "الدب القطبي",
    "en": "Polar bear",
-   "far": "جلد الدب القطبي أسود تحت الفرو الأبيض، وده بيساعده يمتص دفا الشمس.",
+   "far": "جِلْدُ الدُّبِّ الْقُطْبِيِّ أَسْوَدُ تَحْتَ الْفِرَاءِ الْأَبْيَضِ، وَهَذَا يُسَاعِدُهُ عَلَى امْتِصَاصِ دِفْءِ الشَّمْسِ.",
    "fen": "Under its white fur, a polar bear's skin is black, which helps it soak up the sun's warmth."
   },
   {
@@ -660,7 +662,7 @@
    "hab": "polar",
    "ar": "الفظ",
    "en": "Walrus",
-   "far": "الفظ بيستخدم نابه الطويل عشان يشدّ نفسه ويطلع على الجليد.",
+   "far": "يَسْتَخْدِمُ الْفَظُّ نَابَيْهِ الطَّوِيلَيْنِ لِيَسْحَبَ نَفْسَهُ وَيَصْعَدَ فَوْقَ الْجَلِيدِ.",
    "fen": "A walrus uses its long tusks to pull itself up onto the ice."
   },
   {
@@ -669,7 +671,7 @@
    "hab": "ocean",
    "ar": "السلحفاة البحرية",
    "en": "Sea turtle",
-   "far": "أنثى السلحفاة البحرية بترجع لنفس الشط اللي اتولدت فيه عشان تحط بيضها في الرمل.",
+   "far": "تَعُودُ أُنْثَى السُّلَحْفَاةِ الْبَحْرِيَّةِ إِلَى الشَّاطِئِ نَفْسِهِ الَّذِي وُلِدَتْ فِيهِ لِتَضَعَ بَيْضَهَا فِي الرِّمَالِ.",
    "fen": "A female sea turtle returns to the beach where she hatched to lay her eggs in the sand."
   },
   {
@@ -678,7 +680,7 @@
    "hab": "water",
    "ar": "التمساح",
    "en": "Crocodile",
-   "far": "تمساح النيل بيقدر يفضل تحت المية أكتر من ساعة من غير ما يتنفس.",
+   "far": "يَسْتَطِيعُ تِمْسَاحُ النِّيلِ أَنْ يَبْقَى تَحْتَ الْمَاءِ أَكْثَرَ مِنْ سَاعَةٍ دُونَ أَنْ يَتَنَفَّسَ.",
    "fen": "A Nile crocodile can stay underwater for more than an hour without breathing."
   },
   {
@@ -687,7 +689,7 @@
    "hab": "garden",
    "ar": "القنفذ",
    "en": "Hedgehog",
-   "far": "القنفذ بيكوّر نفسه زي الكورة لما يخاف، فالأشواك بتحميه.",
+   "far": "يَلُفُّ الْقُنْفُذُ نَفْسَهُ مِثْلَ الْكُرَةِ عِنْدَمَا يَخَافُ، فَتَحْمِيهِ أَشْوَاكُهُ.",
    "fen": "A hedgehog rolls into a ball when scared, so its spines protect it."
   },
   {
@@ -696,7 +698,7 @@
    "hab": "forest",
    "ar": "السنجاب",
    "en": "Squirrel",
-   "far": "السنجاب بيدفن البندق والبذور عشان ياكلها في الشتا.",
+   "far": "يَدْفِنُ السِّنْجَابُ الْبُنْدُقَ وَالْبُذُورَ لِيَأْكُلَهَا فِي الشِّتَاءِ، وَالْبُذُورُ الَّتِي يَنْسَاهَا تَنْمُو أَشْجَارًا جَدِيدَةً.",
    "fen": "Squirrels bury nuts and seeds to eat later in the winter."
   },
   {
@@ -705,7 +707,7 @@
    "hab": "farm",
    "ar": "اللاما",
    "en": "Llama",
-   "far": "اللاما أصلها من جبال أمريكا الجنوبية، وبتطلع صوت همهمة ناعمة، ولما تتضايق ممكن تِتِف!",
+   "far": "أَصْلُ اللَّامَا مِنْ جِبَالِ أَمْرِيكَا الْجَنُوبِيَّةِ، وَهِيَ تُصْدِرُ هَمْهَمَةً نَاعِمَةً، وَإِذَا انْزَعَجَتْ فَقَدْ تَبْصُقُ!",
    "fen": "Llamas come from the mountains of South America. They hum softly, and when annoyed they may spit!"
   },
   {
@@ -714,7 +716,7 @@
    "hab": "ocean",
    "ar": "كلب البحر",
    "en": "Seal",
-   "far": "كلب البحر بيعوم بسرعة تحت المية ويقدر يكتم نَفَسه حوالي نص ساعة، وبيستريح على الصخور جنب الشط.",
+   "far": "يَسْبَحُ كَلْبُ الْبَحْرِ بِسُرْعَةٍ تَحْتَ الْمَاءِ، وَيَسْتَطِيعُ أَنْ يَحْبِسَ نَفَسَهُ نَحْوَ نِصْفِ سَاعَةٍ، وَيَسْتَرِيحُ عَلَى الصُّخُورِ قُرْبَ الشَّاطِئِ.",
    "fen": "Seals are fast swimmers that can hold their breath for about half an hour, and they rest on rocks by the shore."
   },
   {
@@ -723,7 +725,7 @@
    "hab": "farm",
    "ar": "الجاموس",
    "en": "Water buffalo",
-   "far": "الجاموس بيحب ينزل في المية والطين عشان يبرّد جسمه، ومن لبنه بيتعمل جبن وزبدة كتير.",
+   "far": "يُحِبُّ الْجَامُوسُ أَنْ يَنْزِلَ فِي الْمَاءِ وَالطِّينِ لِيُبَرِّدَ جِسْمَهُ، وَمِنْ حَلِيبِهِ يُصْنَعُ كَثِيرٌ مِنَ الْجُبْنِ وَالزُّبْدِ.",
    "fen": "Water buffalo love wallowing in water and mud to keep cool, and their milk makes lots of cheese and butter."
   },
   {
@@ -732,8 +734,294 @@
    "hab": "forest",
    "ar": "الخفاش",
    "en": "Bat",
-   "far": "الخفاش هو الحيوان الثديي الوحيد اللي بيطير بجد، وبيلاقي طريقه في الضلمة بالصدى: بيطلع أصوات ويسمع رجوعها.",
+   "far": "الْخُفَّاشُ هُوَ الْحَيَوَانُ الثَّدْيِيُّ الْوَحِيدُ الَّذِي يَطِيرُ حَقًّا، وَكَثِيرٌ مِنَ الْخَفَافِيشِ تَجِدُ طَرِيقَهَا فِي الظَّلَامِ بِالصَّدَى: تُصْدِرُ أَصْوَاتًا وَتَسْمَعُ ارْتِدَادَهَا.",
    "fen": "Bats are the only mammals that can truly fly, and many find their way in the dark by echolocation."
+  },
+  {
+   "id": "anteater",
+   "sci": "Myrmecophaga tridactyla",
+   "hab": "savanna",
+   "ar": "آكل النمل",
+   "en": "Anteater",
+   "far": "لَيْسَ لِآكِلِ النَّمْلِ أَسْنَانٌ أَبَدًا، وَهُوَ يَأْكُلُ بِلِسَانِهِ الطَّوِيلِ الَّذِي يَبْلُغُ طُولُهُ نَحْوَ 60 سَنْتِيمِتْرًا.",
+   "fen": "Anteaters have no teeth at all; they eat with a long tongue about 60 cm long.",
+   "silent": true
+  },
+  {
+   "id": "ibis",
+   "sci": "Threskiornis aethiopicus",
+   "hab": "water",
+   "ar": "الأبو منجل",
+   "en": "Ibis",
+   "far": "جَاءَ اسْمُ أَبِي مِنْجَلٍ مِنْ مِنْقَارِهِ الطَّوِيلِ الْمُعْوَجِّ الَّذِي يُشْبِهُ الْمِنْجَلَ.",
+   "fen": "The ibis gets its Arabic name from its long curved beak, shaped like a sickle."
+  },
+  {
+   "id": "octopus",
+   "sci": "Octopus vulgaris",
+   "hab": "ocean",
+   "ar": "الأخطبوط",
+   "en": "Octopus",
+   "far": "لِلْأُخْطُبُوطِ 8 أَذْرُعٍ، وَفِي كُلِّ ذِرَاعٍ مَمَاصُّ كَثِيرَةٌ يُمْسِكُ بِهَا الْأَشْيَاءَ.",
+   "fen": "An octopus has 8 arms covered with suckers for gripping.",
+   "silent": true
+  },
+  {
+   "id": "rabbit",
+   "sci": "Oryctolagus cuniculus",
+   "hab": "garden",
+   "ar": "الأرنب",
+   "en": "Rabbit",
+   "far": "أُذُنَا الْأَرْنَبِ طَوِيلَتَانِ تُسَاعِدَانِهِ عَلَى السَّمْعِ الْجَيِّدِ جِدًّا، وَيَسْتَطِيعُ أَنْ يُدِيرَ كُلَّ أُذُنٍ وَحْدَهَا.",
+   "fen": "A rabbit's long ears help it hear very well, and it can turn each ear on its own.",
+   "silent": true
+  },
+  {
+   "id": "mallard",
+   "sci": "Anas platyrhynchos",
+   "hab": "water",
+   "ar": "البطة البرية",
+   "en": "Mallard",
+   "far": "رَأْسُ ذَكَرِ الْبَطَّةِ الْبَرِّيَّةِ لَوْنُهُ أَخْضَرُ لَامِعٌ، أَمَّا الْأُنْثَى فَلَوْنُهَا بُنِّيٌّ لِتَخْتَبِئَ وَهِيَ تَرْقُدُ عَلَى الْبَيْضِ.",
+   "fen": "A male mallard has a shiny green head, while the female is brown so she stays hidden on her nest."
+  },
+  {
+   "id": "emperorpenguin",
+   "sci": "Aptenodytes forsteri",
+   "hab": "polar",
+   "ar": "البطريق الإمبراطور",
+   "en": "Emperor penguin",
+   "far": "الْبِطْرِيقُ الْإِمْبِرَاطُورُ أَكْبَرُ بِطْرِيقٍ فِي الْعَالَمِ، وَقَدْ يَصِلُ طُولُهُ إِلَى نَحْوِ 120 سَنْتِيمِتْرًا.",
+   "fen": "The emperor penguin is the biggest penguin in the world, up to about 120 cm tall."
+  },
+  {
+   "id": "bulbul",
+   "sci": "Pycnonotus xanthopygos",
+   "hab": "garden",
+   "ar": "البلبل",
+   "en": "Bulbul",
+   "far": "الْبُلْبُلُ عُصْفُورٌ صَغِيرٌ صَوْتُهُ جَمِيلٌ وَعَالٍ، وَنَسْمَعُهُ كَثِيرًا فِي الْحَدَائِقِ.",
+   "fen": "The bulbul is a small bird with a loud, sweet song, often heard in gardens."
+  },
+  {
+   "id": "grasshopper",
+   "sci": "Caelifera",
+   "hab": "garden",
+   "ar": "الجندب",
+   "en": "Grasshopper",
+   "far": "يَقْفِزُ الْجُنْدُبُ مَسَافَةً أَطْوَلَ مِنْ جِسْمِهِ بِنَحْوِ 20 مَرَّةً، بِفَضْلِ رِجْلَيْهِ الْخَلْفِيَّتَيْنِ الْقَوِيَّتَيْنِ.",
+   "fen": "A grasshopper can jump about 20 times its body length with its strong back legs."
+  },
+  {
+   "id": "chameleon",
+   "sci": "Chamaeleo calyptratus",
+   "hab": "jungle",
+   "ar": "الحرباء",
+   "en": "Chameleon",
+   "far": "تُغَيِّرُ الْحِرْبَاءُ لَوْنَهَا بِحَسَبِ حَالَتِهَا وَدَرَجَةِ الْحَرَارَةِ.",
+   "fen": "A chameleon changes colour with its mood and the temperature.",
+   "silent": true
+  },
+  {
+   "id": "ladybug",
+   "sci": "Coccinella septempunctata",
+   "hab": "garden",
+   "ar": "الدعسوقة",
+   "en": "Ladybug",
+   "far": "الدُّعْسُوقَةُ حَشَرَةٌ صَغِيرَةٌ لَوْنُهَا أَحْمَرُ وَعَلَيْهَا نُقَطٌ سَوْدَاءُ.",
+   "fen": "A ladybug is a small red beetle with black spots.",
+   "silent": true
+  },
+  {
+   "id": "raccoon",
+   "sci": "Procyon lotor",
+   "hab": "forest",
+   "ar": "الراكون",
+   "en": "Raccoon",
+   "far": "عَلَى وَجْهِ الرَّاكُونِ لَوْنٌ أَسْوَدُ حَوْلَ عَيْنَيْهِ يُشْبِهُ الْقِنَاعَ.",
+   "fen": "A raccoon has a black mask around its eyes."
+  },
+  {
+   "id": "tortoise",
+   "sci": "Testudo hermanni",
+   "hab": "garden",
+   "ar": "السلحفاة البرية",
+   "en": "Tortoise",
+   "far": "تَعِيشُ السُّلَحْفَاةُ الْبَرِّيَّةُ عَلَى الْيَابِسَةِ، وَلَا تُجِيدُ السِّبَاحَةَ مِثْلَ السُّلَحْفَاةِ الْبَحْرِيَّةِ.",
+   "fen": "A tortoise lives on land and can't swim like a sea turtle.",
+   "silent": true
+  },
+  {
+   "id": "falcon",
+   "sci": "Falco peregrinus",
+   "hab": "desert",
+   "ar": "الصقر",
+   "en": "Falcon",
+   "far": "الصَّقْرُ الشَّاهِينُ أَسْرَعُ حَيَوَانٍ فِي الْعَالَمِ!",
+   "fen": "The peregrine falcon is the fastest animal in the world!"
+  },
+  {
+   "id": "toucan",
+   "sci": "Ramphastos toco",
+   "hab": "jungle",
+   "ar": "الطوقان",
+   "en": "Toucan",
+   "far": "مِنْقَارُ الطُّوقَانِ كَبِيرٌ وَمُلَوَّنٌ، لَكِنَّهُ خَفِيفٌ جِدًّا، لِأَنَّ دَاخِلَهُ يُشْبِهُ الْإِسْفَنْجَ.",
+   "fen": "A toucan's big colourful beak is very light because it's like a sponge inside."
+  },
+  {
+   "id": "skunk",
+   "sci": "Mephitis mephitis",
+   "hab": "forest",
+   "ar": "الظربان",
+   "en": "Skunk",
+   "far": "الظَّرِبَانُ لَوْنُهُ أَسْوَدُ وَعَلَيْهِ خُطُوطٌ بَيْضَاءُ.",
+   "fen": "A skunk is black with white stripes.",
+   "silent": true
+  },
+  {
+   "id": "spider",
+   "sci": "Araneus diadematus",
+   "hab": "garden",
+   "ar": "العنكبوت",
+   "en": "Spider",
+   "far": "لِلْعَنْكَبُوتِ 8 أَرْجُلٍ، وَلِأَغْلَبِ الْعَنَاكِبِ 8 عُيُونٍ.",
+   "fen": "A spider has 8 legs, and most spiders have 8 eyes.",
+   "silent": true
+  },
+  {
+   "id": "gazelle",
+   "sci": "Gazella dorcas",
+   "hab": "desert",
+   "ar": "الغزال",
+   "en": "Gazelle",
+   "far": "الْغَزَالُ حَيَوَانٌ رَشِيقٌ وَسَرِيعٌ جِدًّا، وَيَعِيشُ فِي صَحَارِي مِصْرَ وَالْوَطَنِ الْعَرَبِيِّ.",
+   "fen": "The gazelle is graceful and very fast, and lives in the deserts of Egypt and the Arab world.",
+   "silent": true
+  },
+  {
+   "id": "butterfly",
+   "sci": "Danaus plexippus",
+   "hab": "garden",
+   "ar": "الفراشة",
+   "en": "Butterfly",
+   "far": "تَبْدَأُ الْفَرَاشَةُ حَيَاتَهَا يَرَقَةً صَغِيرَةً، ثُمَّ تَصْنَعُ حَوْلَ نَفْسِهَا شَرْنَقَةً، وَتَخْرُجُ مِنْهَا فَرَاشَةً بِأَجْنِحَةٍ مُلَوَّنَةٍ.",
+   "fen": "A butterfly starts life as a small caterpillar, then makes a chrysalis around itself and comes out with colourful wings.",
+   "silent": true
+  },
+  {
+   "id": "flamingo",
+   "sci": "Phoenicopterus roseus",
+   "hab": "water",
+   "ar": "الفلامنغو",
+   "en": "Flamingo",
+   "far": "لَوْنُ الْفَلَامِنْغُو وَرْدِيٌّ بِسَبَبِ الطَّعَامِ الَّذِي يَأْكُلُهُ، مِثْلَ الرُّوبْيَانِ الصَّغِيرِ وَالطَّحَالِبِ.",
+   "fen": "A flamingo is pink because of what it eats, like tiny shrimp and algae."
+  },
+  {
+   "id": "shark",
+   "sci": "Carcharodon carcharias",
+   "hab": "ocean",
+   "ar": "القرش",
+   "en": "Shark",
+   "far": "الْقِرْشُ الْأَبْيَضُ الْكَبِيرُ مِنْ أَكْبَرِ الْأَسْمَاكِ الصَّيَّادَةِ فِي الْبَحْرِ.",
+   "fen": "The great white shark is one of the biggest hunting fish in the sea.",
+   "silent": true
+  },
+  {
+   "id": "beaver",
+   "sci": "Castor fiber",
+   "hab": "water",
+   "ar": "القندس",
+   "en": "Beaver",
+   "far": "أَسْنَانُ الْقُنْدُسِ قَوِيَّةٌ جِدًّا وَلَوْنُهَا بُرْتُقَالِيٌّ، وَيَقْطَعُ بِهَا الْأَشْجَارَ.",
+   "fen": "A beaver has very strong orange teeth that cut down trees.",
+   "silent": true
+  },
+  {
+   "id": "sloth",
+   "sci": "Bradypus variegatus",
+   "hab": "jungle",
+   "ar": "الكسلان",
+   "en": "Sloth",
+   "far": "الْكَسْلَانُ أَبْطَأُ حَيَوَانٍ فِي الْغَابَةِ، وَيَقْضِي أَغْلَبَ حَيَاتِهِ مُعَلَّقًا فِي الْأَشْجَارِ وَظَهْرُهُ إِلَى أَسْفَلَ.",
+   "fen": "The sloth is the slowest animal in the forest and spends most of its life hanging upside down in trees.",
+   "silent": true
+  },
+  {
+   "id": "meerkat",
+   "sci": "Suricata suricatta",
+   "hab": "desert",
+   "ar": "الميركات",
+   "en": "Meerkat",
+   "far": "يَعِيشُ الْمِيرْكَاتُ فِي أُسْرَةٍ كَبِيرَةٍ فِي جُحُورٍ تَحْتَ الْأَرْضِ فِي صَحْرَاءِ إِفْرِيقِيَا.",
+   "fen": "Meerkats live in big families in burrows in the African desert.",
+   "silent": true
+  },
+  {
+   "id": "vulture",
+   "sci": "Gyps fulvus",
+   "hab": "savanna",
+   "ar": "النسر",
+   "en": "Vulture",
+   "far": "النَّسْرُ مِنْ أَكْبَرِ الطُّيُورِ الْجَارِحَةِ، وَقَدْ يَصِلُ طُولُ جَنَاحَيْهِ إِذَا فَرَدَهُمَا إِلَى نَحْوِ مِتْرَيْنِ وَنِصْفٍ.",
+   "fen": "The vulture is one of the largest birds of prey; its wings can stretch about 2.5 metres."
+  },
+  {
+   "id": "hamster",
+   "sci": "Cricetus cricetus",
+   "hab": "garden",
+   "ar": "الهامستر",
+   "en": "Hamster",
+   "far": "لِلْهَامِسْتَرِ جُيُوبٌ فِي خَدَّيْهِ يَمْلَؤُهَا بِالطَّعَامِ، وَيَنْقُلُهُ لِيُخَزِّنَهُ فِي بَيْتِهِ.",
+   "fen": "A hamster has pouches in its cheeks that it fills with food to store in its home."
+  },
+  {
+   "id": "hoopoe",
+   "sci": "Upupa epops",
+   "hab": "garden",
+   "ar": "الهدهد",
+   "en": "Hoopoe",
+   "far": "عَلَى رَأْسِ الْهُدْهُدِ تَاجٌ مِنَ الرِّيشِ يَفْتَحُهُ وَيُغْلِقُهُ مِثْلَ الْمِرْوَحَةِ.",
+   "fen": "The hoopoe has a crown of feathers on its head that it opens and closes like a fan."
+  },
+  {
+   "id": "lynx",
+   "sci": "Lynx lynx",
+   "hab": "forest",
+   "ar": "الوشق",
+   "en": "Lynx",
+   "far": "الْوَشَقُ قِطٌّ بَرِّيٌّ كَبِيرٌ، عَلَى طَرَفَيْ أُذُنَيْهِ شَعْرٌ أَسْوَدُ طَوِيلٌ مِثْلُ الْفُرْشَاةِ.",
+   "fen": "The lynx is a large wild cat with long black tufts on the tips of its ears."
+  },
+  {
+   "id": "seahorse",
+   "sci": "Hippocampus",
+   "hab": "ocean",
+   "ar": "حصان البحر",
+   "en": "Seahorse",
+   "far": "حِصَانُ الْبَحْرِ سَمَكَةٌ رَأْسُهَا يُشْبِهُ رَأْسَ الْحِصَانِ.",
+   "fen": "A seahorse is a fish with a head like a horse.",
+   "silent": true
+  },
+  {
+   "id": "hummingbird",
+   "sci": "Archilochus colubris",
+   "hab": "garden",
+   "ar": "طائر الطنّان",
+   "en": "Hummingbird",
+   "far": "مِنْ أَنْوَاعِ الطَّنَّانِ أَصْغَرُ طَائِرٍ فِي الْعَالَمِ، وَبَعْضُهَا لَيْسَ أَكْبَرَ مِنْ إِصْبَعِ الْيَدِ.",
+   "fen": "Hummingbirds include the smallest bird in the world; some are no bigger than a finger.",
+   "silent": true
+  },
+  {
+   "id": "woodpecker",
+   "sci": "Dendrocopos major",
+   "hab": "forest",
+   "ar": "نقّار الخشب",
+   "en": "Woodpecker",
+   "far": "يَنْقُرُ نَقَّارُ الْخَشَبِ جِذْعَ الشَّجَرَةِ بِمِنْقَارِهِ بِسُرْعَةٍ كَبِيرَةٍ، قَدْ تَبْلُغُ 20 مَرَّةً فِي الثَّانِيَةِ.",
+   "fen": "A woodpecker drums on tree trunks very fast, up to 20 times a second."
   }
  ]
 }

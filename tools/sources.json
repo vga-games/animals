@@ -1,14 +1,9 @@
 {
  "lion": {
   "img": {
-   "file": "León (Panthera leo), parque nacional de Tarangire, Tanzania, 2024-05-24, DD 47.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Le%C3%B3n_(Panthera_leo),_parque_nacional_de_Tarangire,_Tanzania,_2024-05-24,_DD_47.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Le%C3%B3n_%28Panthera_leo%29%2C_parque_nacional_de_Tarangire%2C_Tanzania%2C_2024-05-24%2C_DD_47.jpg/1280px-Le%C3%B3n_%28Panthera_leo%29%2C_parque_nacional_de_Tarangire%2C_Tanzania%2C_2024-05-24%2C_DD_47.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 9995576,
-   "license": "CC BY-SA 4.0",
-   "artist": "Diego Delso",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "LION ROAR",
@@ -41,14 +36,9 @@
  },
  "elephant": {
   "img": {
-   "file": "Elephas maximus (Bandipur).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Elephas_maximus_(Bandipur).jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Elephas_maximus_%28Bandipur%29.jpg/960px-Elephas_maximus_%28Bandipur%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 3904600,
-   "license": "CC BY-SA 3.0",
-   "artist": "Yathin S Krishnappa",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Angry Elephant.aiff",
@@ -81,14 +71,9 @@
  },
  "wolf": {
   "img": {
-   "file": "Eurasian wolf 2.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Eurasian_wolf_2.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Eurasian_wolf_2.jpg/960px-Eurasian_wolf_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 5276838,
-   "license": "CC BY-SA 4.0",
-   "artist": "User:Mas3cf",
-   "credit": "This file was derived from: Eurasian wolf.JPG"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Igor17C-Howl-Squeal X.aif",
@@ -121,14 +106,9 @@
  },
  "horse": {
   "img": {
-   "file": "Cedar Creek reenactment VA25.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Cedar_Creek_reenactment_VA25.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Cedar_Creek_reenactment_VA25.jpg/1280px-Cedar_Creek_reenactment_VA25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 23885781,
-   "license": "CC BY-SA 4.0",
-   "artist": "Acroterion",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "20060419.horse.neigh.wav",
@@ -145,16 +125,15 @@
    ]
   },
   "vid": {
-   "file": "Kobila 113612.webm",
-   "page": "https://commons.wikimedia.org/wiki/File:Kobila_113612.webm",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/36/Kobila_113612.webm/Kobila_113612.webm.240p.vp9.webm",
-   "mime": "video/webm",
-   "size": 1738627,
-   "license": "CC BY-SA 3.0",
-   "artist": "Quahadi Añtó 12:22, 18 March 2015 (UTC)",
-   "credit": "Own work",
+   "file": "horse.wmv",
+   "url": "extras/user-vid/horse.wmv",
+   "own": true,
+   "user": true,
+   "artist": "Happy Animals",
+   "license": "own recording",
+   "crop": "384:288:0:273",
    "clip": [
-    6.3,
+    0,
     4
    ],
    "mute": true
@@ -162,14 +141,9 @@
  },
  "cow": {
   "img": {
-   "file": "Entzia - Ganado vacuno 01.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Entzia_-_Ganado_vacuno_01.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Entzia_-_Ganado_vacuno_01.jpg/1280px-Entzia_-_Ganado_vacuno_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 7625957,
-   "license": "CC BY-SA 4.0",
-   "artist": "Basotxerri",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Moo 1 - Moo Moo the Cow",
@@ -203,14 +177,9 @@
  },
  "sheep": {
   "img": {
-   "file": "Schafe in Schoren.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Schafe_in_Schoren.JPG",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Schafe_in_Schoren.JPG/1280px-Schafe_in_Schoren.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 7716123,
-   "license": "CC BY-SA 2.5",
-   "artist": "--Böhringer",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "sheep bleats 02 160830_0957.wav",
@@ -244,14 +213,9 @@
  },
  "goat": {
   "img": {
-   "file": "Goat on Mallorca 02.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Goat_on_Mallorca_02.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Goat_on_Mallorca_02.jpg/1280px-Goat_on_Mallorca_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 10441216,
-   "license": "CC BY-SA 4.0",
-   "artist": "Kritzolina",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Herd of goats bleating.ogg",
@@ -285,14 +249,9 @@
  },
  "donkey": {
   "img": {
-   "file": "Donkey in Clovelly, North Devon, England.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Donkey_in_Clovelly,_North_Devon,_England.jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Donkey_in_Clovelly%2C_North_Devon%2C_England.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "mime": "image/jpeg",
-   "size": 185637,
-   "license": "Public domain",
-   "artist": "Adrian Pingstone",
-   "credit": "Self-photographed"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "vid": {
    "file": "Braying donkey (Equus africanus asinus).webm",
@@ -306,7 +265,8 @@
    "clip": [
     0,
     4
-   ]
+   ],
+   "mute": true
   },
   "snd": {
    "file": "Donkey braying close to the market, in Morocco.",
@@ -325,14 +285,9 @@
  },
  "pig": {
   "img": {
-   "file": "Pig farm Vampula 9.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Pig_farm_Vampula_9.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Pig_farm_Vampula_9.jpg/1280px-Pig_farm_Vampula_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 3586339,
-   "license": "CC BY-SA 4.0",
-   "artist": "kallerna",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "vid": {
    "file": "Domestic pig grunting.webm",
@@ -346,7 +301,8 @@
    "clip": [
     0,
     4
-   ]
+   ],
+   "mute": true
   },
   "snd": {
    "file": "Pig_Chewing_And_Grunting_01.flac",
@@ -365,14 +321,9 @@
  },
  "rooster": {
   "img": {
-   "file": "Rooster - Gallus gallus domesticus.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Rooster_-_Gallus_gallus_domesticus.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Rooster_-_Gallus_gallus_domesticus.jpg/1280px-Rooster_-_Gallus_gallus_domesticus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 3180189,
-   "license": "CC BY-SA 3.0",
-   "artist": "MrPanyGoff",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Rooster crow",
@@ -400,19 +351,15 @@
    "clip": [
     1.1,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "duck": {
   "img": {
-   "file": "Anas platyrhynchos (mixed pair) (32428014687).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_(mixed_pair)_(32428014687).jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Anas_platyrhynchos_%28mixed_pair%29_%2832428014687%29.jpg/960px-Anas_platyrhynchos_%28mixed_pair%29_%2832428014687%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 10293291,
-   "license": "CC BY 2.0",
-   "artist": "Rolf Dietrich Brecher from Germany",
-   "credit": "P1092899"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Duck Quack",
@@ -440,19 +387,15 @@
    "clip": [
     0.6,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "goose": {
   "img": {
-   "file": "00 3688 Graugans (Anser anser).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:00_3688_Graugans_(Anser_anser).jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/00_3688_Graugans_%28Anser_anser%29.jpg/960px-00_3688_Graugans_%28Anser_anser%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 3174634,
-   "license": "CC BY-SA 4.0",
-   "artist": "W. Bulach",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Anser anser - Greylag Goose XC436358.mp3",
@@ -486,14 +429,9 @@
  },
  "turkey": {
   "img": {
-   "file": "Wild Turkey.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Wild_Turkey.jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Wild_Turkey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "mime": "image/jpeg",
-   "size": 790621,
-   "license": "CC BY-SA 2.0",
-   "artist": "Malcolm",
-   "credit": "originally posted to Flickr as Turkey"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "turkeygobble1.wav",
@@ -527,14 +465,9 @@
  },
  "dog": {
   "img": {
-   "file": "Labrador Retriever snow.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Labrador_Retriever_snow.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Labrador_Retriever_snow.jpg/1280px-Labrador_Retriever_snow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 1900279,
-   "license": "CC BY 2.5",
-   "artist": "Original author Hand, edit by Pharaoh Hound",
-   "credit": "Edit of Image:Afra 011.jpg"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Barking of a dog.ogg",
@@ -568,14 +501,9 @@
  },
  "cat": {
   "img": {
-   "file": "Felis catus-cat on snow.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Felis_catus-cat_on_snow.jpg/1280px-Felis_catus-cat_on_snow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 2125399,
-   "license": "CC BY-SA 3.0",
-   "artist": "Von.grzanka",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Meow.ogg",
@@ -610,14 +538,9 @@
  },
  "owl": {
   "img": {
-   "file": "Waldkauz-Strix aluco.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Waldkauz-Strix_aluco.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Waldkauz-Strix_aluco.jpg/1280px-Waldkauz-Strix_aluco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 1189070,
-   "license": "CC BY-SA 2.5",
-   "artist": "Andreas Trepte",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "owl_hooting_000102_0145S3 002-070 000-002 007-015.wav",
@@ -651,14 +574,9 @@
  },
  "raven": {
   "img": {
-   "file": "La Palma - Cuervo Canario.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:La_Palma_-_Cuervo_Canario.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/La_Palma_-_Cuervo_Canario.jpg/1280px-La_Palma_-_Cuervo_Canario.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 20746824,
-   "license": "CC BY-SA 4.0",
-   "artist": "Ingo Mehling",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Corvus corax - Northern Raven - XC110257, noisefiltered-cropped.oga",
@@ -686,19 +604,15 @@
    "clip": [
     0.5,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "cuckoo": {
   "img": {
-   "file": "Cuculus canorus vogelartinfo chris romeiks CHR0791 cropped.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Cuculus_canorus_vogelartinfo_chris_romeiks_CHR0791_cropped.jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Cuculus_canorus_vogelartinfo_chris_romeiks_CHR0791_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "mime": "image/jpeg",
-   "size": 425651,
-   "license": "GFDL 1.2",
-   "artist": "Cuculus_canorus_vogelartinfo_chris_romeiks_CHR0791.jpg: Vogelartinfo derivative work: Bogbumper (talk)",
-   "credit": "Cuculus_canorus_vogelartinfo_chris_romeiks_CHR0791.jpg"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Cuculus canorus.ogg",
@@ -726,19 +640,15 @@
    "clip": [
     52.4,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "peacock": {
   "img": {
-   "file": "Indian Peacock in Tholpetty Wildlife Sanctuary 01.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Indian_Peacock_in_Tholpetty_Wildlife_Sanctuary_01.JPG",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Indian_Peacock_in_Tholpetty_Wildlife_Sanctuary_01.JPG/960px-Indian_Peacock_in_Tholpetty_Wildlife_Sanctuary_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 5571826,
-   "license": "CC BY-SA 4.0",
-   "artist": "Praveenp",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "MalePeacockCall.ogg",
@@ -766,19 +676,15 @@
    "clip": [
     0,
     3.4
-   ]
+   ],
+   "mute": true
   }
  },
  "parrot": {
   "img": {
-   "file": "African Grey Parrot, full body (8453530573).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:African_Grey_Parrot,_full_body_(8453530573).jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/African_Grey_Parrot%2C_full_body_%288453530573%29.jpg/1280px-African_Grey_Parrot%2C_full_body_%288453530573%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 3237634,
-   "license": "CC BY-SA 2.0",
-   "artist": "Found Animals Foundation from Los Angeles, United States",
-   "credit": "African Grey Parrot, full body"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Amazona mercenarius - Scaly-naped Amazon XC250470.mp3",
@@ -812,14 +718,9 @@
  },
  "pigeon": {
   "img": {
-   "file": "Feral pigeon 2022 03 18 01.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Feral_pigeon_2022_03_18_01.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Feral_pigeon_2022_03_18_01.jpg/1280px-Feral_pigeon_2022_03_18_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 4231570,
-   "license": "CC BY 4.0",
-   "artist": "Alexis Lours",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "pigeon walking and cooing.wav",
@@ -853,14 +754,9 @@
  },
  "canary": {
   "img": {
-   "file": "Serinus canaria 369321643.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Serinus_canaria_369321643.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Serinus_canaria_369321643.jpg/1280px-Serinus_canaria_369321643.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 191839,
-   "license": "CC0",
-   "artist": "steve b",
-   "credit": "https://www.inaturalist.org/photos/369321643"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "CanaryArtie-2.wav",
@@ -888,19 +784,15 @@
    "clip": [
     35.2,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "nightingale": {
   "img": {
-   "file": "Nachtigall (April 2025) 2.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Nachtigall_(April_2025)_2.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Nachtigall_%28April_2025%29_2.jpg/1280px-Nachtigall_%28April_2025%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 5561471,
-   "license": "CC0",
-   "artist": "Romzig",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Nightingale 10",
@@ -928,19 +820,15 @@
    "clip": [
     48.4,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "loon": {
   "img": {
-   "file": "Gavia immer2 BS.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Gavia_immer2_BS.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Gavia_immer2_BS.jpg/1280px-Gavia_immer2_BS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 3797473,
-   "license": "CC BY-SA 3.0",
-   "artist": "Cephas",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Common Loon, Dejarlais Lake, 210702-T004..wav",
@@ -968,19 +856,15 @@
    "clip": [
     0,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "kookaburra": {
   "img": {
-   "file": "Laughing Kookaburra Gravestone.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Laughing_Kookaburra_Gravestone.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Laughing_Kookaburra_Gravestone.jpg/1280px-Laughing_Kookaburra_Gravestone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 4174905,
-   "license": "CC BY-SA 3.0",
-   "artist": "Toby Hudson",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Dacelo novaeguineae ANWC X00516.opus",
@@ -1014,14 +898,9 @@
  },
  "eagle": {
   "img": {
-   "file": "20241018 bald eagle hockanum river linear trail PD209061.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:20241018_bald_eagle_hockanum_river_linear_trail_PD209061.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/20241018_bald_eagle_hockanum_river_linear_trail_PD209061.jpg/1280px-20241018_bald_eagle_hockanum_river_linear_trail_PD209061.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 5834535,
-   "license": "CC BY-SA 4.0",
-   "artist": "Paul Danese",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Bald Eagle Yellowstone National Park.ogg",
@@ -1055,14 +934,9 @@
  },
  "frog": {
   "img": {
-   "file": "Frog 1.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Frog_1.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Frog_1.jpg/1280px-Frog_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 4030474,
-   "license": "CC BY-SA 4.0",
-   "artist": "Ookami.kb",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Frogs",
@@ -1090,19 +964,15 @@
    "clip": [
     5.3,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "cricket": {
   "img": {
-   "file": "Gryllus campestris 3.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Gryllus_campestris_3.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Gryllus_campestris_3.jpg/960px-Gryllus_campestris_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 380554,
-   "license": "CC BY-SA 3.0",
-   "artist": "Roberto Zanon",
-   "credit": "Photo taken by Roberto Zanon"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "vid": {
    "file": "Gryllus campestris.ogv",
@@ -1116,7 +986,8 @@
    "clip": [
     0,
     4
-   ]
+   ],
+   "mute": true
   },
   "snd": {
    "file": "Cricket singing (close recording)",
@@ -1135,14 +1006,9 @@
  },
  "bee": {
   "img": {
-   "file": "Mimetismo letale.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Mimetismo_letale.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Mimetismo_letale.jpg/1280px-Mimetismo_letale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 12462428,
-   "license": "CC BY-SA 4.0",
-   "artist": "Maurizio Carlini",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Bee buzzing sound (animal noises).opus",
@@ -1170,19 +1036,15 @@
    "clip": [
     5.1,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "mosquito": {
   "img": {
-   "file": "Culex pipiens.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Culex_pipiens.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Culex_pipiens.jpg/1280px-Culex_pipiens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 4088997,
-   "license": "CC BY-SA 4.0",
-   "artist": "Jedesto",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Mosquito 2 Edit.wav",
@@ -1216,14 +1078,9 @@
  },
  "cicada": {
   "img": {
-   "file": "Cicada orni ventral Ateret 0715.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Cicada_orni_ventral_Ateret_0715.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Cicada_orni_ventral_Ateret_0715.jpg/1280px-Cicada_orni_ventral_Ateret_0715.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 2013229,
-   "license": "CC BY-SA 4.0",
-   "artist": "Sir Shurf",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Cicada orni (Singing).ogg",
@@ -1251,19 +1108,15 @@
    "clip": [
     10.4,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "dolphin": {
   "img": {
-   "file": "Tursiops truncatus 01-cropped.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Tursiops_truncatus_01-cropped.jpg/960px-Tursiops_truncatus_01-cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 549357,
-   "license": "Public domain",
-   "artist": "NASA",
-   "credit": "https://images.nasa.gov/details/KSC-04pd0178 http://mediaarchive.ksc.nasa.gov/detail.cfm?mediaid=21807 on the Wayback Machine at the Wayback Machine"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Dolphin Noise-.wav",
@@ -1291,19 +1144,15 @@
    "clip": [
     16.4,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "whale": {
   "img": {
-   "file": "Baleine à bosse et son baleineau 2.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Baleine_%C3%A0_bosse_et_son_baleineau_2.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Baleine_%C3%A0_bosse_et_son_baleineau_2.jpg/1280px-Baleine_%C3%A0_bosse_et_son_baleineau_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 3755517,
-   "license": "CC BY-SA 4.0",
-   "artist": "Jérémie Silvestro (If you can improve this photo development, ask me the RAW.)",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Humpback-Whale-Song-on-the-Southern-Ocean-Feeding-Grounds-Implications-for-Cultural-Transmission-pone.0079422.s003.oga",
@@ -1335,19 +1184,15 @@
    "clip": [
     56,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "elephantseal": {
   "img": {
-   "file": "Mirounga angustirostris calling 1.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Mirounga_angustirostris_calling_1.JPG",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Mirounga_angustirostris_calling_1.JPG/1280px-Mirounga_angustirostris_calling_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 8439475,
-   "license": "CC BY-SA 4.0",
-   "artist": "Grendelkhan",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "vid": {
    "file": "Male northern elephant seals in California.webm",
@@ -1361,7 +1206,8 @@
    "clip": [
     4.3,
     4
-   ]
+   ],
+   "mute": true
   },
   "snd": {
    "file": "صوت فيل البحر.mp3",
@@ -1380,14 +1226,9 @@
  },
  "chimp": {
   "img": {
-   "file": "Chimpancé común (Pan troglodytes), Tierpark Hellabrunn, Múnich, Alemania, 2012-06-17, DD 04.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Chimpanc%C3%A9_com%C3%BAn_(Pan_troglodytes),_Tierpark_Hellabrunn,_M%C3%BAnich,_Alemania,_2012-06-17,_DD_04.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Chimpanc%C3%A9_com%C3%BAn_%28Pan_troglodytes%29%2C_Tierpark_Hellabrunn%2C_M%C3%BAnich%2C_Alemania%2C_2012-06-17%2C_DD_04.jpg/1280px-Chimpanc%C3%A9_com%C3%BAn_%28Pan_troglodytes%29%2C_Tierpark_Hellabrunn%2C_M%C3%BAnich%2C_Alemania%2C_2012-06-17%2C_DD_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 1362186,
-   "license": "CC BY-SA 3.0",
-   "artist": "Diego Delso",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "monkeys3.wav",
@@ -1415,19 +1256,15 @@
    "clip": [
     11,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "howler": {
   "img": {
-   "file": "Alouatta pigra 201037200.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Alouatta_pigra_201037200.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Alouatta_pigra_201037200.jpg/1280px-Alouatta_pigra_201037200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 1799449,
-   "license": "CC BY 4.0",
-   "artist": "Francisco Emilio Roldán Velasco",
-   "credit": "https://www.inaturalist.org/photos/201037200"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Howler Monkeys.wav",
@@ -1461,14 +1298,9 @@
  },
  "gibbon": {
   "img": {
-   "file": "Gibbon Amiens 26873.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Gibbon_Amiens_26873.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Gibbon_Amiens_26873.jpg/1280px-Gibbon_Amiens_26873.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 2067168,
-   "license": "Public domain",
-   "artist": "Vassil",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Lar Gibbon hoots.ogg",
@@ -1500,19 +1332,15 @@
    "clip": [
     30,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "hyena": {
   "img": {
-   "file": "Crocuta crocuta - Etosha 2015.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Crocuta_crocuta_-_Etosha_2015.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Crocuta_crocuta_-_Etosha_2015.jpg/1280px-Crocuta_crocuta_-_Etosha_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 9393165,
-   "license": "CC BY-SA 4.0",
-   "artist": "Yathin S Krishnappa",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "HyenaLaugh1.wav",
@@ -1546,14 +1374,9 @@
  },
  "tiger": {
   "img": {
-   "file": "Bengal tiger in Sanjay Dubri Tiger Reserve December 2024 by Tisha Mukherjee 11.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg/1280px-Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 9532627,
-   "license": "CC BY-SA 4.0",
-   "artist": "Tisha Mukherjee",
-   "credit": "Self-photographed"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Tiger sound effect.wav",
@@ -1587,14 +1410,9 @@
  },
  "hippo": {
   "img": {
-   "file": "Hipopótamo (Hippopotamus amphibius), parque nacional de Chobe, Botsuana, 2018-07-28, DD 80.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Hipop%C3%B3tamo_(Hippopotamus_amphibius),_parque_nacional_de_Chobe,_Botsuana,_2018-07-28,_DD_80.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Hipop%C3%B3tamo_%28Hippopotamus_amphibius%29%2C_parque_nacional_de_Chobe%2C_Botsuana%2C_2018-07-28%2C_DD_80.jpg/1280px-Hipop%C3%B3tamo_%28Hippopotamus_amphibius%29%2C_parque_nacional_de_Chobe%2C_Botsuana%2C_2018-07-28%2C_DD_80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 9565727,
-   "license": "CC BY-SA 4.0",
-   "artist": "Diego Delso",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Hippopotamus sound effect.wav",
@@ -1628,14 +1446,9 @@
  },
  "rattlesnake": {
   "img": {
-   "file": "Crotalus atrox USFWS.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Crotalus_atrox_USFWS.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Crotalus_atrox_USFWS.jpg/960px-Crotalus_atrox_USFWS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 1563109,
-   "license": "Public domain",
-   "artist": "Gary Stolz (original)",
-   "credit": "This image originates from the National Digital Library of the United States Fish and Wildlife Service at this page This tag does not indicate the copyright sta"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Rattlesnake.ogg",
@@ -1710,14 +1523,9 @@
  },
  "crane": {
   "img": {
-   "file": "2017.07.04.-01-Wendisch Rietz--Kranich.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:2017.07.04.-01-Wendisch_Rietz--Kranich.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/2017.07.04.-01-Wendisch_Rietz--Kranich.jpg/960px-2017.07.04.-01-Wendisch_Rietz--Kranich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 4190813,
-   "license": "CC BY-SA 4.0",
-   "artist": "Andreas Eichler",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Grus grus - Common Crane XC594758.mp3",
@@ -1751,14 +1559,9 @@
  },
  "penguin": {
   "img": {
-   "file": "King Penguins on Saunders Island (5586254113).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:King_Penguins_on_Saunders_Island_(5586254113).jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/King_Penguins_on_Saunders_Island_%285586254113%29.jpg/960px-King_Penguins_on_Saunders_Island_%285586254113%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 4526209,
-   "license": "CC BY-SA 2.0",
-   "artist": "Liam Quinn from Canada",
-   "credit": "King Penguins on Saunders Island"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "vid": {
    "file": "Adélie penguin (Pygoscelis adeliae) in Antarctica.webm",
@@ -1792,14 +1595,9 @@
  },
  "gull": {
   "img": {
-   "file": "Larus argentatus01.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Larus_argentatus01.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Larus_argentatus01.jpg/960px-Larus_argentatus01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 3053806,
-   "license": "CC BY-SA 3.0",
-   "artist": "Kulac",
-   "credit": "Self-published work by Kulac"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Möwengeschrei.ogg",
@@ -1874,14 +1672,9 @@
  },
  "stork": {
   "img": {
-   "file": "Ciconia ciconia - White Stork 02.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_-_White_Stork_02.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Ciconia_ciconia_-_White_Stork_02.jpg/1280px-Ciconia_ciconia_-_White_Stork_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 3209747,
-   "license": "CC BY-SA 4.0",
-   "artist": "Zeynel Cebeci",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Klapperstorch.ogg",
@@ -1909,19 +1702,15 @@
    "clip": [
     5.8,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "fox": {
   "img": {
-   "file": "Red fox 2025 05 30.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Red_fox_2025_05_30.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Red_fox_2025_05_30.jpg/1280px-Red_fox_2025_05_30.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 6748881,
-   "license": "CC BY 4.0",
-   "artist": "Alexis Lours",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Bellender Fuchs.ogg",
@@ -1955,14 +1744,9 @@
  },
  "cheetah": {
   "img": {
-   "file": "South African cheetah (Acinonyx jubatus jubatus).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:South_African_cheetah_(Acinonyx_jubatus_jubatus).jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/South_African_cheetah_%28Acinonyx_jubatus_jubatus%29.jpg/1280px-South_African_cheetah_%28Acinonyx_jubatus_jubatus%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 11149050,
-   "license": "CC BY-SA 4.0",
-   "artist": "Charles J. Sharp",
-   "credit": "Own work, from Sharp Photography, sharpphotography.co.uk"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga",
@@ -1990,19 +1774,15 @@
    "clip": [
     6.8,
     4
-   ]
+   ],
+   "mute": true
   }
  },
  "giraffe": {
   "img": {
-   "file": "106 Angolan giraffe walking in the Kalahari Desert of Namibia Photo by Giles Laurent.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:106_Angolan_giraffe_walking_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/106_Angolan_giraffe_walking_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg/1280px-106_Angolan_giraffe_walking_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 33571667,
-   "license": "CC BY-SA 4.0",
-   "artist": "Giles Laurent",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Giraffe Hum.oga",
@@ -2036,14 +1816,9 @@
  },
  "zebra": {
   "img": {
-   "file": "Kruger National Park (ZA), Zebra -- 2024 -- 0317.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Kruger_National_Park_(ZA),_Zebra_--_2024_--_0317.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Kruger_National_Park_%28ZA%29%2C_Zebra_--_2024_--_0317.jpg/1280px-Kruger_National_Park_%28ZA%29%2C_Zebra_--_2024_--_0317.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 19632419,
-   "license": "CC BY-SA 4.0",
-   "artist": "Dietmar Rabich",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Grévys zebra (Sound Effects).ogg",
@@ -2077,14 +1852,9 @@
  },
  "rhino": {
   "img": {
-   "file": "109 Male White rhinoceros walking in the Kalahari Desert of Namibia Photo by Giles Laurent.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:109_Male_White_rhinoceros_walking_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/109_Male_White_rhinoceros_walking_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg/1280px-109_Male_White_rhinoceros_walking_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 27803520,
-   "license": "CC BY-SA 4.0",
-   "artist": "Giles Laurent",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Indian rhinoceros (Rhinoceros unicornis)",
@@ -2118,14 +1888,9 @@
  },
  "camel": {
   "img": {
-   "file": "Camelus dromedarius.001 - Zoo Aquarium de Madrid.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Camelus_dromedarius.001_-_Zoo_Aquarium_de_Madrid.JPG",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Camelus_dromedarius.001_-_Zoo_Aquarium_de_Madrid.JPG/1280px-Camelus_dromedarius.001_-_Zoo_Aquarium_de_Madrid.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 2884711,
-   "license": "CC BY-SA 4.0",
-   "artist": "Fernando Losada Rodríguez",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "camel.flac",
@@ -2159,14 +1924,9 @@
  },
  "fennec": {
   "img": {
-   "file": "Fennec Fox Vulpes zerda.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Fennec_Fox_Vulpes_zerda.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Fennec_Fox_Vulpes_zerda.jpg/1280px-Fennec_Fox_Vulpes_zerda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 6280604,
-   "license": "CC BY 2.0",
-   "artist": "Drew Avery",
-   "credit": "Flickr: Fennec Fox {Vulpes zerda}"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "26-angry fox.wav",
@@ -2200,14 +1960,9 @@
  },
  "ostrich": {
   "img": {
-   "file": "Avestruz de cuello azul (Struthio camelus australis), cabo de Buena Esparanza, Sudáfrica, 2018-07-23, DD 87.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Avestruz_de_cuello_azul_(Struthio_camelus_australis),_cabo_de_Buena_Esparanza,_Sud%C3%A1frica,_2018-07-23,_DD_87.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Avestruz_de_cuello_azul_%28Struthio_camelus_australis%29%2C_cabo_de_Buena_Esparanza%2C_Sud%C3%A1frica%2C_2018-07-23%2C_DD_87.jpg/1280px-Avestruz_de_cuello_azul_%28Struthio_camelus_australis%29%2C_cabo_de_Buena_Esparanza%2C_Sud%C3%A1frica%2C_2018-07-23%2C_DD_87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 9682148,
-   "license": "CC BY-SA 4.0",
-   "artist": "Diego Delso",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "strus i gesi.mp3",
@@ -2241,14 +1996,9 @@
  },
  "kangaroo": {
   "img": {
-   "file": "Red Kangaroos at Sturt National Park NSW.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Red_Kangaroos_at_Sturt_National_Park_NSW.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Red_Kangaroos_at_Sturt_National_Park_NSW.jpg/1280px-Red_Kangaroos_at_Sturt_National_Park_NSW.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 1074863,
-   "license": "CC BY-SA 4.0",
-   "artist": "PotMart186",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "vid": {
    "file": "Australian Wildlife- Kangaroo Marking Territory.webm",
@@ -2282,14 +2032,9 @@
  },
  "koala": {
   "img": {
-   "file": "Koala on Kangaroo Island.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Koala_on_Kangaroo_Island.jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Koala_on_Kangaroo_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "mime": "image/jpeg",
-   "size": 1850647,
-   "license": "CC BY-SA 4.0",
-   "artist": "C. Brück",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "vid": {
    "file": "Koala eating eucalyptus at Tiergarten Schönbrunn Vienna September 2026.webm",
@@ -2323,14 +2068,9 @@
  },
  "panda": {
   "img": {
-   "file": "Grosser Panda.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Grosser_Panda.JPG/960px-Grosser_Panda.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 5012179,
-   "license": "CC BY-SA 3.0",
-   "artist": "J. Patrick Fischer",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Giant panda twittering.ogg",
@@ -2364,14 +2104,9 @@
  },
  "gorilla": {
   "img": {
-   "file": "Male Gorilla gorilla gorilla Apenheul 2023 02.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Male_Gorilla_gorilla_gorilla_Apenheul_2023_02.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Male_Gorilla_gorilla_gorilla_Apenheul_2023_02.jpg/1280px-Male_Gorilla_gorilla_gorilla_Apenheul_2023_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 6196087,
-   "license": "CC BY-SA 4.0",
-   "artist": "Tuxyso",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "vid": {
    "file": "006 Mountain gorilla eating at Bwindi Impenetrable Forest National Park Video by Giles Laurent.webm",
@@ -2405,14 +2140,9 @@
  },
  "bear": {
   "img": {
-   "file": "Ursus arctos, Kuterevo (HR) -- 2022 -- 0379.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Ursus_arctos,_Kuterevo_(HR)_--_2022_--_0379.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ursus_arctos%2C_Kuterevo_%28HR%29_--_2022_--_0379.jpg/1280px-Ursus_arctos%2C_Kuterevo_%28HR%29_--_2022_--_0379.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 18321167,
-   "license": "CC BY-SA 4.0",
-   "artist": "Anil Öztas",
-   "credit": "Own work, anil-oeztas.de"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Growl",
@@ -2446,14 +2176,9 @@
  },
  "polarbear": {
   "img": {
-   "file": "Female polar bear (Ursus maritimus) with cub, Svalbard.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Female_polar_bear_(Ursus_maritimus)_with_cub,_Svalbard.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Female_polar_bear_%28Ursus_maritimus%29_with_cub%2C_Svalbard.jpg/1280px-Female_polar_bear_%28Ursus_maritimus%29_with_cub%2C_Svalbard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 3752929,
-   "license": "CC BY-SA 4.0",
-   "artist": "AWeith",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Final Growl.wav",
@@ -2487,14 +2212,9 @@
  },
  "walrus": {
   "img": {
-   "file": "Pacific Walrus - Bull (8247646168).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Pacific_Walrus_-_Bull_(8247646168).jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Pacific_Walrus_-_Bull_%288247646168%29.jpg/1280px-Pacific_Walrus_-_Bull_%288247646168%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 2457615,
-   "license": "Public domain",
-   "artist": "Joel Garlich-Miller, U.S. Fish and Wildlife Service",
-   "credit": "Pacific Walrus Bull"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Walrus sound effect.wav",
@@ -2528,14 +2248,9 @@
  },
  "turtle": {
   "img": {
-   "file": "Green sea turtle (Chelonia mydas) Moorea.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Green_sea_turtle_%28Chelonia_mydas%29_Moorea.jpg/960px-Green_sea_turtle_%28Chelonia_mydas%29_Moorea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 6880283,
-   "license": "CC BY-SA 4.0",
-   "artist": "Charles J. Sharp",
-   "credit": "Own work, from Sharp Photography, sharpphotography.co.uk"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "vid": {
    "file": "Green Turtle (Chelonia mydas) - October 2026.webm",
@@ -2569,14 +2284,9 @@
  },
  "crocodile": {
   "img": {
-   "file": "Crocodylus niloticus6.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Crocodylus_niloticus6.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Crocodylus_niloticus6.jpg/960px-Crocodylus_niloticus6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 1064762,
-   "license": "CC BY-SA 2.0",
-   "artist": "Tim Muttoo",
-   "credit": "IMG_1186"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Alligatorbellow1.ogg",
@@ -2610,14 +2320,9 @@
  },
  "hedgehog": {
   "img": {
-   "file": "Erinaceus europaeus in Avesta 04.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_in_Avesta_04.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Erinaceus_europaeus_in_Avesta_04.jpg/1280px-Erinaceus_europaeus_in_Avesta_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 2732922,
-   "license": "CC BY-SA 3.0",
-   "artist": "Calle Eklund/V-wolf",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "vid": {
    "file": "Erinaceus europaeus, eating noisily 01.ogg",
@@ -2631,7 +2336,8 @@
    "clip": [
     2.6,
     4
-   ]
+   ],
+   "mute": true
   },
   "snd": {
    "file": "صوت القنفذ.mp3",
@@ -2650,14 +2356,9 @@
  },
  "squirrel": {
   "img": {
-   "file": "Red squirrel (21813).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Red_squirrel_(21813).jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Red_squirrel_%2821813%29.jpg/1280px-Red_squirrel_%2821813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 15022632,
-   "license": "CC BY-SA 4.0",
-   "artist": "Rhododendrites",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Squirrel Chatter 4 3 2016 Lincoln Nebraska .mp3",
@@ -2691,14 +2392,9 @@
  },
  "llama": {
   "img": {
-   "file": "Lama glama Laguna Colorada 2.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Lama_glama_Laguna_Colorada_2.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Lama_glama_Laguna_Colorada_2.jpg/1280px-Lama_glama_Laguna_Colorada_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 4775389,
-   "license": "CC BY-SA 4.0",
-   "artist": "kallerna",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Alpaca noises",
@@ -2732,14 +2428,9 @@
  },
  "seal": {
   "img": {
-   "file": "Common seal (Phoca vitulina).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Common_seal_(Phoca_vitulina).jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Common_seal_%28Phoca_vitulina%29.jpg/1280px-Common_seal_%28Phoca_vitulina%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 1617654,
-   "license": "CC BY-SA 4.0",
-   "artist": "Charles J. Sharp",
-   "credit": "Own work, from Sharp Photography, sharpphotography"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "Sound of a Seal",
@@ -2773,14 +2464,9 @@
  },
  "buffalo": {
   "img": {
-   "file": "BUFFALO159.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:BUFFALO159.JPG",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/BUFFALO159.JPG/1280px-BUFFALO159.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 3658644,
-   "license": "CC BY 2.5",
-   "artist": "Da",
-   "credit": "Own work"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "vid": {
    "file": "Wasserbüffel (Büffelreservat Kapolnapuszta, Ungarn) (33).webm",
@@ -2796,18 +2482,25 @@
     4
    ],
    "mute": true
+  },
+  "snd": {
+   "file": "Buffalo sound.m4a",
+   "url": "extras/user-snd/buffalo.m4a",
+   "own": true,
+   "user": true,
+   "artist": "Happy Animals",
+   "license": "own recording",
+   "clip": [
+    0,
+    4.8
+   ]
   }
  },
  "bat": {
   "img": {
-   "file": "Polynesian flying fox (Pteropus tonganus) in flight Taveuni.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Polynesian_flying_fox_(Pteropus_tonganus)_in_flight_Taveuni.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Polynesian_flying_fox_%28Pteropus_tonganus%29_in_flight_Taveuni.jpg/1280px-Polynesian_flying_fox_%28Pteropus_tonganus%29_in_flight_Taveuni.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "mime": "image/jpeg",
-   "size": 5336275,
-   "license": "CC BY-SA 4.0",
-   "artist": "Charles J. Sharp",
-   "credit": "Own work, from Sharp Photography, sharpphotography.co.uk"
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
   },
   "snd": {
    "file": "bats.wav",
@@ -2834,6 +2527,903 @@
    "credit": "Bat Research",
    "clip": [
     1.7,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "anteater": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "vid": {
+   "file": "Northern tamandua (Tamandua mexicana).webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Northern_tamandua_(Tamandua_mexicana).webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/05/Northern_tamandua_%28Tamandua_mexicana%29.webm/Northern_tamandua_%28Tamandua_mexicana%29.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 44773717,
+   "license": "CC BY 2.0",
+   "artist": "Katja Schulz",
+   "credit": "https://www.flickr.com/photos/treegrow/6906395001/",
+   "clip": [
+    1.1,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "beaver": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "Water Trickling | Beaver Dam ",
+   "page": "https://freesound.org/people/IESP/sounds/339933/",
+   "url": "https://cdn.freesound.org/previews/339/339933_5984982-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC BY 4.0",
+   "artist": "IESP",
+   "credit": "Freesound",
+   "fs": 339933,
+   "clip": [
+    44.1,
+    5
+   ]
+  },
+  "vid": {
+   "file": "Beaver in Khimka River.webmsd.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Beaver_in_Khimka_River.webmsd.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/29/Beaver_in_Khimka_River.webmsd.webm/Beaver_in_Khimka_River.webmsd.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 3587256,
+   "license": "CC BY-SA 4.0",
+   "artist": "Анатолич1",
+   "credit": "Own work",
+   "clip": [
+    25.3,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "bulbul": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "Red whiskered bulbul.wav",
+   "page": "https://freesound.org/people/genghisattenborough/sounds/27869/",
+   "url": "https://cdn.freesound.org/previews/27/27869_205108-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC BY 4.0",
+   "artist": "genghisattenborough",
+   "credit": "Freesound",
+   "fs": 27869,
+   "clip": [
+    39.7,
+    5
+   ]
+  },
+  "vid": {
+   "file": "Red-whiskered bulbul (Pycnonotus jocosus) in Jorhat, Assam DSC 7193.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Red-whiskered_bulbul_(Pycnonotus_jocosus)_in_Jorhat,_Assam_DSC_7193.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Red-whiskered_bulbul_%28Pycnonotus_jocosus%29_in_Jorhat%2C_Assam_DSC_7193.webm/Red-whiskered_bulbul_%28Pycnonotus_jocosus%29_in_Jorhat%2C_Assam_DSC_7193.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 1874847,
+   "license": "CC BY-SA 4.0",
+   "artist": "JyotiPN",
+   "credit": "Own work",
+   "clip": [
+    1.5,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "butterfly": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "vid": {
+   "file": "Monarch Butterfly on Swamp Milkweed (29066537375).webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_on_Swamp_Milkweed_(29066537375).webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/09/Monarch_Butterfly_on_Swamp_Milkweed_%2829066537375%29.webm/Monarch_Butterfly_on_Swamp_Milkweed_%2829066537375%29.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 3045319,
+   "license": "Public domain",
+   "artist": "U.S. Fish and Wildlife Service - Midwest Region",
+   "credit": "Monarch Butterfly on Swamp Milkweed",
+   "clip": [
+    0,
+    2.9
+   ],
+   "mute": true
+  }
+ },
+ "chameleon": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "vid": {
+   "file": "Chameleons' Eye Coordination 01.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Chameleons%27_Eye_Coordination_01.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/67/Chameleons%27_Eye_Coordination_01.webm/Chameleons%27_Eye_Coordination_01.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 34082703,
+   "license": "CC BY-SA 4.0",
+   "artist": "Suyash Dwivedi",
+   "credit": "Own work",
+   "clip": [
+    15.5,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "emperorpenguin": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "Pinguin Colony at Gourdin Island  in the Antarctica Peninsula",
+   "page": "https://freesound.org/people/al.barbosa/sounds/150873/",
+   "url": "https://cdn.freesound.org/previews/150/150873_1257975-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC0",
+   "artist": "al.barbosa",
+   "credit": "Freesound",
+   "fs": 150873,
+   "clip": [
+    1.8,
+    5
+   ]
+  },
+  "vid": {
+   "file": "Life in the Colony.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File:Life_in_the_Colony.ogv",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8f/Life_in_the_Colony.ogv/Life_in_the_Colony.ogv.360p.mpeg4.mov",
+   "mime": "application/ogg",
+   "size": 16886463,
+   "license": "CC BY 2.0",
+   "artist": "Christopher Michel",
+   "credit": "https://www.flickr.com/photos/cmichel67/11246637224",
+   "clip": [
+    1.1,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "falcon": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "Peregrine_Falcon_2.wav",
+   "page": "https://freesound.org/people/digifishmusic/sounds/54083/",
+   "url": "https://cdn.freesound.org/previews/54/54083_29541-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC BY 4.0",
+   "artist": "digifishmusic",
+   "credit": "Freesound",
+   "fs": 54083,
+   "clip": [
+    0,
+    2.3
+   ]
+  },
+  "vid": {
+   "file": "Peregrine falcon (Falco peregrinus) in West Reno, Nevada, USA.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Peregrine_falcon_(Falco_peregrinus)_in_West_Reno,_Nevada,_USA.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f6/Peregrine_falcon_%28Falco_peregrinus%29_in_West_Reno%2C_Nevada%2C_USA.webm/Peregrine_falcon_%28Falco_peregrinus%29_in_West_Reno%2C_Nevada%2C_USA.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 3407047,
+   "license": "CC BY-SA 2.0",
+   "artist": "Paul Hurtado",
+   "credit": "https://www.flickr.com/photos/pauljhurtado/16063685760/",
+   "clip": [
+    4.5,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "flamingo": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "Flamingo Calls, Ensemble, A.wav",
+   "page": "https://freesound.org/people/InspectorJ/sounds/400860/",
+   "url": "https://cdn.freesound.org/previews/400/400860_5121236-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC BY 4.0",
+   "artist": "InspectorJ",
+   "credit": "Freesound",
+   "fs": 400860,
+   "clip": [
+    8.2,
+    5
+   ]
+  },
+  "vid": {
+   "file": "Phoenicopterus roseus feeding - adult.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File:Phoenicopterus_roseus_feeding_-_adult.ogv",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/Phoenicopterus_roseus_feeding_-_adult.ogv/Phoenicopterus_roseus_feeding_-_adult.ogv.360p.mpeg4.mov",
+   "mime": "application/ogg",
+   "size": 13408120,
+   "license": "CC BY-SA 3.0",
+   "artist": "Yathin S Krishnappa",
+   "credit": "Own work",
+   "clip": [
+    0.4,
+    4
+   ]
+  }
+ },
+ "gazelle": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "vid": {
+   "file": "Thomson's Gazelles.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File:Thomson%27s_Gazelles.ogv",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ee/Thomson%27s_Gazelles.ogv/Thomson%27s_Gazelles.ogv.360p.mpeg4.mov",
+   "mime": "application/ogg",
+   "size": 9844981,
+   "license": "CC BY-SA 3.0",
+   "artist": "D. Gordon E. Robertson",
+   "credit": "Own work",
+   "clip": [
+    2,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "grasshopper": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "Grasshopper",
+   "page": "https://freesound.org/people/lauris3722/sounds/161720/",
+   "url": "https://cdn.freesound.org/previews/161/161720_1902132-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC0",
+   "artist": "lauris3722",
+   "credit": "Freesound",
+   "fs": 161720,
+   "clip": [
+    0.3,
+    5
+   ]
+  },
+  "vid": {
+   "file": "Grasshopper HD Video Flickr.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Grasshopper_HD_Video_Flickr.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/80/Grasshopper_HD_Video_Flickr.webm/Grasshopper_HD_Video_Flickr.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 7104163,
+   "license": "CC BY 2.0",
+   "artist": "Jim, the Photographer",
+   "credit": "Grasshopper HD Video - Flickr",
+   "clip": [
+    0,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "hamster": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "hamster.mp3",
+   "page": "https://freesound.org/people/Olivaque/sounds/181426/",
+   "url": "https://cdn.freesound.org/previews/181/181426_3382841-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC0",
+   "artist": "Olivaque",
+   "credit": "Freesound",
+   "fs": 181426,
+   "clip": [
+    6.8,
+    5
+   ]
+  },
+  "vid": {
+   "file": "Dwarf hamsters eating cooked, frozen beans - 03.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File:Dwarf_hamsters_eating_cooked,_frozen_beans_-_03.ogv",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/83/Dwarf_hamsters_eating_cooked%2C_frozen_beans_-_03.ogv/Dwarf_hamsters_eating_cooked%2C_frozen_beans_-_03.ogv.360p.mpeg4.mov",
+   "mime": "application/ogg",
+   "size": 5993544,
+   "license": "CC0",
+   "artist": "Anna Frodesiak",
+   "credit": "Own work",
+   "clip": [
+    0,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "hoopoe": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "Upupa epops · XC135728.ogg",
+   "page": "https://commons.wikimedia.org/wiki/File:Upupa_epops_%C2%B7_XC135728.ogg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Upupa_epops_%C2%B7_XC135728.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "mime": "application/ogg",
+   "size": 638950,
+   "license": "CC BY-SA 3.0",
+   "artist": "Fernand DEROUSSEN",
+   "credit": "http://www.xeno-canto.org/135728",
+   "clip": [
+    34.2,
+    5
+   ]
+  },
+  "vid": {
+   "file": "African Hoopoe (Upupa africana) foraging.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:African_Hoopoe_(Upupa_africana)_foraging.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0f/African_Hoopoe_%28Upupa_africana%29_foraging.webm/African_Hoopoe_%28Upupa_africana%29_foraging.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 68691611,
+   "license": "CC BY-SA 2.0",
+   "artist": "Bernard DUPONT",
+   "credit": "African Hoopoe (Upupa africana) foraging in the ground ... - Flickr",
+   "clip": [
+    8.8,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "hummingbird": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "hummingbird strafe.wav",
+   "page": "https://freesound.org/people/gezortenplotz/sounds/77311/",
+   "url": "https://cdn.freesound.org/previews/77/77311_11536-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC BY 4.0",
+   "artist": "gezortenplotz",
+   "credit": "Freesound",
+   "fs": 77311,
+   "clip": [
+    0,
+    5
+   ]
+  },
+  "vid": {
+   "file": "Hummingbird at Flower in California.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Hummingbird_at_Flower_in_California.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/02/Hummingbird_at_Flower_in_California.webm/Hummingbird_at_Flower_in_California.webm.240p.vp9.webm",
+   "mime": "video/webm",
+   "size": 4890050,
+   "license": "CC BY-SA 2.0",
+   "artist": "Mike's Birds",
+   "credit": "https://www.flickr.com/photos/pazzani/8630119506/",
+   "clip": [
+    3.4,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "ibis": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "Ibis Nero_Theristicus melanopis_birds",
+   "page": "https://freesound.org/people/SoundChemist/sounds/752714/",
+   "url": "https://cdn.freesound.org/previews/752/752714_12917804-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC BY 4.0",
+   "artist": "SoundChemist",
+   "credit": "Freesound",
+   "fs": 752714,
+   "clip": [
+    13.8,
+    5
+   ]
+  },
+  "vid": {
+   "file": "African sacred ibis (Threskiornis aethiopicus) in Sweden.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:African_sacred_ibis_(Threskiornis_aethiopicus)_in_Sweden.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/55/African_sacred_ibis_%28Threskiornis_aethiopicus%29_in_Sweden.webm/African_sacred_ibis_%28Threskiornis_aethiopicus%29_in_Sweden.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 7571567,
+   "license": "CC BY 3.0",
+   "artist": "Foto: Jonn Leffmann",
+   "credit": "https://commons.wikimedia.org/wiki/File:Helig_Ibis_-_Ystad_26_dec_2015.ogv",
+   "clip": [
+    0,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "ladybug": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "vid": {
+   "file": "Coccinella septempunctata.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File:Coccinella_septempunctata.ogv",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3d/Coccinella_septempunctata.ogv/Coccinella_septempunctata.ogv.360p.mpeg4.mov",
+   "mime": "application/ogg",
+   "size": 2680456,
+   "license": "CC BY-SA 3.0",
+   "artist": "Pristurus",
+   "credit": "Own work",
+   "clip": [
+    2,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "lynx": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "Lynx Cat",
+   "page": "https://freesound.org/people/EminYILDIRIM/sounds/611192/",
+   "url": "https://cdn.freesound.org/previews/611/611192_10912485-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC BY 4.0",
+   "artist": "EminYILDIRIM",
+   "credit": "Freesound",
+   "fs": 611192,
+   "clip": [
+    0,
+    3
+   ]
+  },
+  "vid": {
+   "file": "Bobcat (Lynx rufus).webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Bobcat_(Lynx_rufus).webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ac/Bobcat_%28Lynx_rufus%29.webm/Bobcat_%28Lynx_rufus%29.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 3081192,
+   "license": "Public domain",
+   "artist": "U.S. Fish and Wildlife Service, National Conservation Training Center (USFWS/NCTC)",
+   "credit": "http://digitalmedia.fws.gov/cdm/singleitem/collection/video/id/1447/rec/1",
+   "clip": [
+    0,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "mallard": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "Duck Quack",
+   "page": "https://freesound.org/people/qubodup/sounds/442820/",
+   "url": "https://cdn.freesound.org/previews/442/442820_71257-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC BY 4.0",
+   "artist": "qubodup",
+   "credit": "Freesound",
+   "fs": 442820,
+   "clip": [
+    0,
+    1.1
+   ]
+  },
+  "vid": {
+   "file": "Anas platyrhynchos Oulu 20200626.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_Oulu_20200626.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b4/Anas_platyrhynchos_Oulu_20200626.webm/Anas_platyrhynchos_Oulu_20200626.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 25126170,
+   "license": "CC0",
+   "artist": "Estormiz",
+   "credit": "Own work",
+   "clip": [
+    0.1,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "meerkat": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "vid": {
+   "file": "Erdmaennchen leipzig raufen.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File:Erdmaennchen_leipzig_raufen.ogv",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/Erdmaennchen_leipzig_raufen.ogv/Erdmaennchen_leipzig_raufen.ogv.360p.mpeg4.mov",
+   "mime": "application/ogg",
+   "size": 13047420,
+   "license": "CC BY-SA 3.0",
+   "artist": "Candoom",
+   "credit": "Own work",
+   "clip": [
+    0.2,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "octopus": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "vid": {
+   "file": "Octopus vulgaris - 5919.ogg",
+   "page": "https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_-_5919.ogg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/99/Octopus_vulgaris_-_5919.ogg/Octopus_vulgaris_-_5919.ogg.360p.mpeg4.mov",
+   "mime": "application/ogg",
+   "size": 19477571,
+   "license": "CC BY-SA 3.0",
+   "artist": "Amada44",
+   "credit": "Own work",
+   "clip": [
+    0,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "rabbit": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "Rabbit 2",
+   "page": "https://freesound.org/people/quetzalcontla/sounds/348514/",
+   "url": "https://cdn.freesound.org/previews/348/348514_241103-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC BY 4.0",
+   "artist": "quetzalcontla",
+   "credit": "Freesound",
+   "fs": 348514,
+   "clip": [
+    0.5,
+    5
+   ]
+  },
+  "vid": {
+   "file": "European Rabbit 2025 06 18 02.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:European_Rabbit_2025_06_18_02.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f6/European_Rabbit_2025_06_18_02.webm/European_Rabbit_2025_06_18_02.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 28064027,
+   "license": "CC BY 4.0",
+   "artist": "Alexis Lours",
+   "credit": "Own work",
+   "clip": [
+    4.3,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "raccoon": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "120827 Raccoon, bark, screech, yelp, squeal, backyard, Toronto.wav",
+   "page": "https://freesound.org/people/TRP/sounds/616622/",
+   "url": "https://cdn.freesound.org/previews/616/616622_97550-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC0",
+   "artist": "TRP",
+   "credit": "Freesound",
+   "fs": 616622,
+   "clip": [
+    35.4,
+    5
+   ]
+  },
+  "vid": {
+   "file": "Procyon lotor.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File:Procyon_lotor.ogv",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bf/Procyon_lotor.ogv/Procyon_lotor.ogv.360p.mpeg4.mov",
+   "mime": "application/ogg",
+   "size": 89786983,
+   "license": "CC BY-SA 3.0",
+   "artist": "Cephas",
+   "credit": "Own work",
+   "clip": [
+    13.8,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "seahorse": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "vid": {
+   "file": "Seah1002.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Seah1002.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/83/Seah1002.webm/Seah1002.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 4119688,
+   "license": "CC BY-SA 4.0",
+   "artist": "Jon Houseman",
+   "credit": "Own work",
+   "clip": [
+    0,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "shark": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "vid": {
+   "file": "Blacktip Shark Redang Malaysia Aug 2009.theora.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File:Blacktip_Shark_Redang_Malaysia_Aug_2009.theora.ogv",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/44/Blacktip_Shark_Redang_Malaysia_Aug_2009.theora.ogv/Blacktip_Shark_Redang_Malaysia_Aug_2009.theora.ogv.360p.mpeg4.mov",
+   "mime": "application/ogg",
+   "size": 5319424,
+   "license": "CC BY-SA 3.0",
+   "artist": "SystemBuilder",
+   "credit": "Donald W. Gillies",
+   "clip": [
+    3,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "skunk": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "vid": {
+   "file": "Mephitis mephitis.ogv",
+   "page": "https://commons.wikimedia.org/wiki/File:Mephitis_mephitis.ogv",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/Mephitis_mephitis.ogv/Mephitis_mephitis.ogv.360p.mpeg4.mov",
+   "mime": "application/ogg",
+   "size": 60503965,
+   "license": "CC BY-SA 3.0",
+   "artist": "Cephas",
+   "credit": "Own work",
+   "clip": [
+    0.2,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "sloth": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "vid": {
+   "file": "Hoffman's Two-toed Sloth. Choloepus hoffmanni video.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Hoffman%27s_Two-toed_Sloth._Choloepus_hoffmanni_video.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Hoffman%27s_Two-toed_Sloth._Choloepus_hoffmanni_video.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original",
+   "mime": "video/webm",
+   "size": 34556230,
+   "license": "CC BY 2.0",
+   "artist": "https://www.flickr.com/photos/gails_pictures/",
+   "credit": "Hoffman's Two-toed Sloth. Choloepus hoffmanni - Flickr",
+   "clip": [
+    3.2,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "spider": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "vid": {
+   "file": "Argiope argentata building web.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Argiope_argentata_building_web.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/18/Argiope_argentata_building_web.webm/Argiope_argentata_building_web.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 5577013,
+   "license": "CC BY-SA 4.0",
+   "artist": "Rhalah",
+   "credit": "Own work",
+   "clip": [
+    8.9,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "tortoise": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "vid": {
+   "file": "Galapagos tortoise (Chelonoidis nigra).webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Galapagos_tortoise_(Chelonoidis_nigra).webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/db/Galapagos_tortoise_%28Chelonoidis_nigra%29.webm/Galapagos_tortoise_%28Chelonoidis_nigra%29.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 12566328,
+   "license": "CC BY-SA 2.0",
+   "artist": "pantxorama",
+   "credit": "https://www.flickr.com/photos/54703555@N00/12387684993/",
+   "clip": [
+    11,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "toucan": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "Toucan screaming in the Amazon Forest (Venezuela)",
+   "page": "https://freesound.org/people/felix.blume/sounds/376669/",
+   "url": "https://cdn.freesound.org/previews/376/376669_1661766-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC0",
+   "artist": "felix.blume",
+   "credit": "Freesound",
+   "fs": 376669,
+   "clip": [
+    19.7,
+    5
+   ]
+  },
+  "vid": {
+   "file": "Pantanal - Tucano.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Pantanal_-_Tucano.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9d/Pantanal_-_Tucano.webm/Pantanal_-_Tucano.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 5008599,
+   "license": "CC BY-SA 4.0",
+   "artist": "Ppgold1963",
+   "credit": "Own work",
+   "clip": [
+    9.7,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "vulture": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "Oiseaux+vautour.aif",
+   "page": "https://freesound.org/people/roubignolle/sounds/34648/",
+   "url": "https://cdn.freesound.org/previews/34/34648_328279-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC BY 4.0",
+   "artist": "roubignolle",
+   "credit": "Freesound",
+   "fs": 34648,
+   "clip": [
+    0.5,
+    5
+   ]
+  },
+  "vid": {
+   "file": "Griffon Vultures feeding and fighting.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Griffon_Vultures_feeding_and_fighting.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e3/Griffon_Vultures_feeding_and_fighting.webm/Griffon_Vultures_feeding_and_fighting.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 33808465,
+   "license": "CC BY 3.0",
+   "artist": "Lennart Hessel",
+   "credit": "YouTube: Griffon Vultures feeding and fighting – View/save archived versions on archive.org",
+   "clip": [
+    55.6,
+    4
+   ],
+   "mute": true
+  }
+ },
+ "woodpecker": {
+  "img": {
+   "own": true,
+   "artist": "Happy Animals",
+   "license": "game photo"
+  },
+  "snd": {
+   "file": "Woodpecker, Distant, B.wav",
+   "page": "https://freesound.org/people/InspectorJ/sounds/418737/",
+   "url": "https://cdn.freesound.org/previews/418/418737_5121236-hq.mp3",
+   "mime": "audio/mpeg",
+   "license": "CC BY 4.0",
+   "artist": "InspectorJ",
+   "credit": "Freesound",
+   "fs": 418737,
+   "clip": [
+    0,
+    2
+   ]
+  },
+  "vid": {
+   "file": "Crimson-crested Woodpecker. Campephilus melanoleucos video.webm",
+   "page": "https://commons.wikimedia.org/wiki/File:Crimson-crested_Woodpecker._Campephilus_melanoleucos_video.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7f/Crimson-crested_Woodpecker._Campephilus_melanoleucos_video.webm/Crimson-crested_Woodpecker._Campephilus_melanoleucos_video.webm.360p.mpeg4.mov",
+   "mime": "video/webm",
+   "size": 15530535,
+   "license": "CC BY 2.0",
+   "artist": "https://www.flickr.com/photos/gails_pictures/",
+   "credit": "Crimson-crested Woodpecker. Campephilus melanoleucos - Flickr",
+   "clip": [
+    7,
     4
    ],
    "mute": true

@@ -8,7 +8,7 @@ const FS=fs.existsSync(path.join(here,'fscands.json'))?JSON.parse(fs.readFileSyn
 const flags=JSON.parse(fs.readFileSync(path.join(here,'flags.json'),'utf8'));
 const ex=f=>fs.existsSync(path.join(root,f));
 const ONLY=process.env.ONLY?.split(',');
-const A=cat.animals.map(a=>a.id).filter(id=>!ONLY||ONLY.includes(id)).map(id=>{const a=cat.animals.find(x=>x.id===id);C[id]??={};return {id,ar:a.ar,en:a.en,note:flags.notes[id]||'',
+const A=cat.animals.map(a=>a.id).filter(id=>!ONLY||ONLY.includes(id)).map(id=>{const a=cat.animals.find(x=>x.id===id);C[id]??={};return {id,ar:a.ar,en:a.en,silent:!!a.silent,note:flags.notes[id]||'',
   want:{img:flags.img.includes(id),snd:flags.snd.includes(id),vid:flags.vid.includes(id)},
   cur:{img:ex(`media/img/${id}.jpg`)&&`media/img/${id}.jpg`,snd:ex(`media/snd/${id}.mp3`)&&`media/snd/${id}.mp3`,vid:ex(`media/vid/${id}.mp4`)&&`media/vid/${id}.mp4`},
   c:{img:(C[id].img||[]).map(x=>({f:x.file,t:x.thumb,p:x.page,l:x.lic,b:x.by,q:x.q,w:x.w,h:x.h})),
@@ -25,7 +25,7 @@ nav{max-width:1240px;margin:10px auto;padding:0 16px;display:flex;flex-wrap:wrap
 nav a{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--ink);text-decoration:none}nav a.done{background:#d7efe9;border-color:var(--sel)}
 .help{max-width:1240px;margin:8px auto;padding:0 16px;color:var(--mute);font-size:14px}
 section.an{max-width:1240px;margin:14px auto;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
-section.an h2{margin:0 0 4px;font-size:20px}section.an h2 small{color:var(--mute);font-size:14px;font-weight:400}
+section.an h2{margin:0 0 4px;font-size:20px;display:flex;align-items:center;gap:12px}section.an h2 .face{width:200px;aspect-ratio:4/3;object-fit:cover;border-radius:10px}section.an h2 small{color:var(--mute);font-size:14px;font-weight:400}
 .note{color:#a04000;font-size:14px}
 h3{font-size:15px;margin:14px 0 6px;display:flex;gap:8px;align-items:center}h3 .k{font-weight:400;color:var(--mute);font-size:13px}
 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
@@ -52,14 +52,14 @@ h3{font-size:15px;margin:14px 0 6px;display:flex;gap:8px;align-items:center}h3 .
 <nav id="nav"></nav><main id="main"></main>
 <div id="out"><p style="margin:0 0 6px"><b>اتنسخت.</b> الصقها في الشات. ولو النسخ ماشتغلش، انسخ النص ده بإيدك:</p><textarea id="outT" readonly></textarea><button id="close" style="margin-top:6px">قفل</button></div>
 <script>
-const A=${JSON.stringify(A)};
+const A=${JSON.stringify(A)},SKIP=${JSON.stringify((process.env.SKIP||'').split(','))};
 const KEY='wadi-picker-v1'+(${JSON.stringify(process.env.OUT||'')}||'');let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const meta=x=>\`<div class="m">\${x.fs?'<span class="badge">Freesound</span> ':''}\${x.q?'<span class="badge">صورة مميّزة</span> ':''}\${x.d!=null?x.d+' ث · ':''}\${x.w?x.w+'×'+x.h+' · ':''}\${E(x.l)} · \${E((x.b||'').slice(0,40))} · <a href="\${x.p}" target="_blank" rel="noopener">المصدر</a></div>\`;
 const LBL={img:'الصورة',snd:'الصوت',vid:'الفيديو'};
-function sec(a){const s=S[a.id]??={};let h=\`<section class="an" id="a-\${a.id}"><h2>\${E(a.ar)} <small>\${E(a.en)}</small></h2>\${a.note?\`<div class="note">ملاحظتك: \${E(a.note)}</div>\`:''}\`;
- for(const k of ['img','snd','vid']){const list=a.c[k]||[];if(!a.want[k]&&!a.cur[k]&&!list.length)continue;
+function sec(a){const s=S[a.id]??={};let h=\`<section class="an" id="a-\${a.id}"><h2>\${a.cur.img?\`<img class="face" src="\${a.cur.img}" alt="">\`:''}\${E(a.ar)} <small>\${E(a.en)}</small></h2>\${a.note?\`<div class="note">ملاحظتك: \${E(a.note)}</div>\`:''}\`;
+ for(const k of ['img','snd','vid']){const list=a.c[k]||[];if(SKIP.includes(k)||(k==='snd'&&a.silent))continue;if(!a.want[k]&&!a.cur[k]&&!list.length)continue;
   h+=\`<h3>\${LBL[k]} <span class="k">\${list.length?list.length+' بديل':''}</span></h3><div class="row \${k==='snd'?'s':k==='vid'?'v':''}">\`;
   if(a.cur[k])h+=\`<div class="opt cur">\${k==='img'?\`<img src="\${a.cur.img}">\`:k==='snd'?\`<audio controls preload="none" src="\${a.cur.snd}"></audio>\`:\`<video controls preload="none" poster="\${a.cur.img||''}" src="\${a.cur.vid}"></video>\`}<div class="m">الحالي</div></div>\`;
   if(a.cur[k])h+=\`<div class="opt del \${s[k]==='DELETE'?'on':''}" data-k="\${k}" data-f="DELETE"><span class="tick">✓</span><div class="trash">🗑</div><div class="m"><b>احذف \${LBL[k]} الحالي</b><br>لو مايصلحش خالص ومفيش بديل عاجبك. الحيوان هيفضل في اللعبة من غيره.</div></div>\`;

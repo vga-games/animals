@@ -1,0 +1,4 @@
+{
+ "_note": "on: true = the Arabic word before ، . ! ؟ : ends in sukun (pausal reading) in the game's speech and fact text and in the recording script. false = full endings as written in facts.json and strings.js. After changing it run: node tools/build.mjs  and  node tools/girlscript.mjs <folder>/نصوص التسجيل.html",
+ "on": true
+}

@@ -37,6 +37,8 @@ function loudest(f,win){
 }
 // a window the reviewer chose by hand: at=[start,end|null]
 const fixed=(f,at,max)=>{const t=duration(f),st=Math.min(at[0],Math.max(0,t-.5));return {start:st,len:(at[1]!=null?Math.min(at[1],t):Math.min(st+max,t))-st};};
+// animals that make no sound we can hear: no sound file, and their clip may be silent
+const SIL=new Set(JSON.parse(fs.readFileSync(path.join(here,'catalog.json'),'utf8')).animals.filter(a=>a.silent).map(a=>a.id));
 const report=[];const FORCE=!!process.env.FORCE;const done=f=>!FORCE&&fs.existsSync(f);
 for(const [id,r] of Object.entries(src)){
   if(only&&!only.includes(id))continue;
@@ -50,13 +52,13 @@ for(const [id,r] of Object.entries(src)){
     else ff(['-ss',String(L.start),'-t',String(L.len),'-i',raw,'-vn','-ac','1','-ar','44100','-af',af,'-b:a','96k',out]);
     r.snd.clip=[+L.start.toFixed(1),+L.len.toFixed(1)];line.push(`snd ${(fs.statSync(out).size>>10)}k @${L.start.toFixed(1)}s`);}
   if(r.vid&&(r.vid.clip||r.vid.noAudio)&&!FORCE)line.push('vid cached');else if(r.vid){const raw=await download(r.vid.url,path.join(cache,`${id}.vid.${ext(r.vid.url)}`));const out=path.join(root,'media/vid',id+'.mp4');
-    if(!hasAudio(raw)){line.push('vid NO AUDIO - skipped');r.vid.noAudio=true;if(fs.existsSync(out))fs.unlinkSync(out);}
-    else{const L=r.vid.at?fixed(raw,r.vid.at,4):loudest(raw,4);const fo=Math.max(0,L.len-.3);
+    const na=!hasAudio(raw);if(na&&!SIL.has(id)){line.push('vid NO AUDIO - skipped');r.vid.noAudio=true;if(fs.existsSync(out))fs.unlinkSync(out);}
+    else{const L=r.vid.at?fixed(raw,r.vid.at,4):na?fixed(raw,[Math.min(2,duration(raw)/3)],4):loudest(raw,4);const fo=Math.max(0,L.len-.3);
       ff(['-ss',String(L.start),'-t',String(L.len),'-i',raw,'-vf','scale=480:360:force_original_aspect_ratio=increase,crop=480:360'+(r.vid.cropx!=null?':(iw-ow)*'+r.vid.cropx+':0':'')+',fps=25','-c:v','libx264','-profile:v','main','-pix_fmt','yuv420p','-crf','28','-preset','slow',
-        '-af',`loudnorm=I=-16:TP=-1.5,afade=t=in:d=0.05,afade=t=out:st=${fo.toFixed(2)}:d=0.3`,'-c:a','aac','-b:a','96k','-ac','1','-movflags','+faststart',out]);
+        ...(na?['-an']:['-af',`loudnorm=I=-16:TP=-1.5,afade=t=in:d=0.05,afade=t=out:st=${fo.toFixed(2)}:d=0.3`,'-c:a','aac','-b:a','96k','-ac','1']),'-movflags','+faststart',out]);
       if(fs.statSync(out).size>700<<10){ff(['-i',out,'-c:v','libx264','-profile:v','main','-pix_fmt','yuv420p','-crf','33','-preset','slow','-c:a','copy','-movflags','+faststart',out+'.tmp.mp4']);fs.renameSync(out+'.tmp.mp4',out);}
       // animals with no separate recording take their sound from the clip, before any muting
-      const so=path.join(root,'media/snd',id+'.mp3');if(!r.snd)ff(['-i',out,'-vn','-ac','1','-ar','44100','-b:a','96k',so]);
+      const so=path.join(root,'media/snd',id+'.mp3');if(!r.snd&&!na&&!SIL.has(id))ff(['-i',out,'-vn','-ac','1','-ar','44100','-b:a','96k',so]);
       // mute: the reviewer chose to show this clip without its own sound
       if(r.vid.mute){ff(['-i',out,'-c:v','copy','-an','-movflags','+faststart',out+'.tmp.mp4']);fs.renameSync(out+'.tmp.mp4',out);}
       r.vid.clip=[+L.start.toFixed(1),+L.len.toFixed(1)];line.push(`vid ${(fs.statSync(out).size>>10)}k @${L.start.toFixed(1)}s`);}}

@@ -16,7 +16,10 @@ const Q={kangaroo:{fs:['kangaroo','wallaby','kangaroo grunt'],w:['kangaroo','wal
   gorilla:{fs:['gorilla','silverback','gorilla zoo'],w:['gorilla'],c:['Gorilla gorilla','gorilla']},
   chimp:{fs:['chimpanzee','chimp','chimpanzees zoo','pant hoot'],w:['chimpanzee','chimp','pan troglodytes','pant-hoot','pant hoot'],c:['chimpanzee','Pan troglodytes']},
   parrot:{fs:['african grey parrot','parrot squawk','macaw','parrot','grey parrot'],w:['parrot','macaw','psittacus','amazona','ara ','cockatoo','papagei'],c:['Psittacus erithacus','parrot','Ara macao','Amazona']},
-  ostrich:{fs:['ostrich','ostrich boom','ostrich hiss'],w:['ostrich','struthio','strauss','strauß'],c:['Struthio camelus','ostrich']}};
+  ostrich:{fs:['ostrich','ostrich boom','ostrich hiss'],w:['ostrich','struthio','strauss','strauß'],c:['Struthio camelus','ostrich']},
+  koala:{fs:['koala','koala bellow','koala grunt'],w:['koala','phascolarctos'],c:['Phascolarctos cinereus','koala']},
+  buffalo:{fs:['water buffalo','buffalo','bison grunt','cape buffalo','buffalo moo'],w:['buffalo','bubalus','syncerus','bison','büffel'],c:['Bubalus bubalis','water buffalo','Syncerus caffer','buffalo']},
+  hummingbird:{fs:['hummingbird','hummingbird chirp','hummingbird call','hummingbird wings'],w:['hummingbird','colibri','kolibri','archilochus','calypte','selasphorus','trochil'],c:['hummingbird','Archilochus colubris','Calypte anna','Trochilidae']}};
 const BAD=/\b(alien|imitat\w*|impression|keyboard|switch(es)?|typing|clap\w*|toy|cartoon|monster|synth\w*|human|voice ?over|vocal effect|kids?|dinosaur|music\w*|song|game|robot\w*|processed|creature|fantasy|zombie|orc|horror|scary|ghost|beat|loop|guitar|drum|plush|costume|doll|mascot|meme|funny|lol|plane|aircraft|car|tank|ninja|movie|film|trailer|whoosh|glitch)\b/i;
 // Commons word-pronunciation files: "De-Walross.ogg", "En-us-walrus.ogg", "LL-Q1860 (eng)-...", "Nl-...", "Kcg-..."
 const PRON=/^(LL-Q\d+|[A-Z][a-z]{1,2}(-[a-z]{2,4})?-)|pronunciation|aussprache|\bspoken\b|wikipedia|audiobook|librivox|story|tale|chapter|lecture|podcast|hop\b|by .* \(19\d\d\)/i;

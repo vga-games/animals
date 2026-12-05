@@ -15,7 +15,8 @@ const free=l=>l&&!/\bNC\b|\bND\b|fair use|non-free/i.test(l);
 const VERB={lion:'roar',wolf:'howl',horse:'neigh',cow:'moo',sheep:'bleat',goat:'bleat',duck:'quack',goose:'honk',turkey:'gobble',cat:'meow',owl:'hoot',
   raven:'call',llama:'hum',seal:'bark',buffalo:'call',bat:'squeak',parrot:'squawk',pigeon:'coo',canary:'song',loon:'call',kookaburra:'laugh',eagle:'call',frog:'croak',mosquito:'buzz',cicada:'song',dolphin:'whistle',
   whale:'song',chimp:'call',howler:'howl',gibbon:'song',hyena:'whoop',tiger:'roar',swan:'call',gull:'call',elk:'bugle',fox:'bark',cheetah:'chirp',giraffe:'',
-  zebra:'bark',rhino:'',camel:'grunt',fennec:'',ostrich:'boom',kangaroo:'',panda:'bleat',gorilla:'',bear:'growl',polarbear:'',walrus:'',turtle:'',crocodile:'hiss',squirrel:'chatter',hippo:'grunt'};
+  zebra:'bark',rhino:'',camel:'grunt',fennec:'',ostrich:'boom',kangaroo:'',panda:'bleat',gorilla:'',bear:'growl',polarbear:'',walrus:'',turtle:'',crocodile:'hiss',squirrel:'chatter',hippo:'grunt',
+  ibis:'call',mallard:'quack',emperorpenguin:'call',bulbul:'song',grasshopper:'stridulation',falcon:'call',toucan:'call',flamingo:'call',meerkat:'call',hoopoe:'call',lynx:'call',woodpecker:'drumming'};
 const used=new Set(Object.values(src).flatMap(s=>[s.img?.file,s.snd?.file,s.vid?.file]).filter(Boolean));
 async function search(q,kind,limit=30){
   const p={action:'query',generator:'search',gsrsearch:q,gsrnamespace:'6',gsrlimit:String(limit),prop:kind==='vid'?'imageinfo|videoinfo':'imageinfo',

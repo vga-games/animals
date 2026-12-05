@@ -11,7 +11,8 @@ const TERM={lion:['lion roar'],cow:['cow moo'],sheep:['sheep bleat'],goat:['goat
   mosquito:['mosquito buzz'],dolphin:['dolphin'],whale:['humpback whale song'],chimp:['chimpanzee'],howler:['howler monkey'],hyena:['hyena','hyena laugh'],
   gull:['seagull','herring gull'],fox:['fox bark','red fox scream'],giraffe:['giraffe'],squirrel:['squirrel chatter','squirrel'],zebra:['zebra'],rhino:['rhino','rhinoceros'],
   camel:['camel','camel growl'],fennec:['fennec','fox'],gorilla:['gorilla'],bear:['bear growl','bear roar'],polarbear:['polar bear','bear growl'],
-  llama:['llama','alpaca'],seal:['harbor seal','seal bark','grey seal'],buffalo:['water buffalo','buffalo'],bat:['fruit bats','bat squeak','bats colony']};
+  llama:['llama','alpaca'],seal:['harbor seal','seal bark','grey seal'],buffalo:['water buffalo','buffalo'],bat:['fruit bats','bat squeak','bats colony'],
+  mallard:['mallard duck','duck quack'],emperorpenguin:['emperor penguin','penguin colony'],bulbul:['bulbul'],grasshopper:['grasshopper'],hoopoe:['hoopoe'],woodpecker:['woodpecker drumming','woodpecker'],falcon:['peregrine falcon','falcon call'],toucan:['toucan'],flamingo:['flamingo'],meerkat:['meerkat'],lynx:['lynx'],raccoon:['raccoon'],hummingbird:['hummingbird'],rabbit:['rabbit'],hamster:['hamster'],ibis:['ibis'],vulture:['vulture'],beaver:['beaver'],gazelle:['gazelle'],skunk:['skunk'],sloth:['sloth'],tortoise:['tortoise'],chameleon:['chameleon'],anteater:['anteater'],octopus:['octopus'],shark:['shark'],seahorse:['seahorse'],ladybug:['ladybug'],butterfly:['butterfly'],spider:['spider']};
 const only=process.argv[2]?.split(',');const outF=path.join(here,'fscands.json');
 const out=fs.existsSync(outF)?JSON.parse(fs.readFileSync(outF,'utf8')):{};
 const ids=only||[...new Set([...flags.snd,...Object.keys(TERM)])];

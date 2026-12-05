@@ -9,7 +9,9 @@ const JUNK=/^K is for|Attenborough|Irwin|\bRag\b|Turtle-ar|Enyinnunu|Damar|Yonga
 const cd=path.join(root,'extras/clipsnd');fs.mkdirSync(cd,{recursive:true});
 const A=Object.keys(R).map(id=>{const a=cat.animals.find(x=>x.id===id),r=src[id]||{};
   let clip='';const v=path.join(root,'media/vid',id+'.mp4');
-  if(fs.existsSync(v)){const o=path.join(cd,id+'.mp3');spawnSync(FF,['-v','error','-y','-i',v,'-vn','-ac','1','-b:a','96k',o]);if(fs.existsSync(o)&&fs.statSync(o).size>2000)clip='extras/clipsnd/'+id+'.mp3';}
+  // a muted clip: take the sound from the copy kept with its sound
+  const loud=path.join(root,'extras/old/vid',id+'--with-sound.mp4');
+  if(fs.existsSync(v)){const o=path.join(cd,id+'.mp3');spawnSync(FF,['-v','error','-y','-i',fs.existsSync(loud)?loud:v,'-vn','-ac','1','-b:a','96k',o]);if(fs.existsSync(o)&&fs.statSync(o).size>2000)clip='extras/clipsnd/'+id+'.mp3';}
   return {id,ar:a.ar,en:a.en,cur:fs.existsSync(path.join(root,'media/snd',id+'.mp3'))?'media/snd/'+id+'.mp3':'',curF:r.snd?.file||'',
     clip,clipF:r.vid?.file||'',vid:fs.existsSync(v)?'media/vid/'+id+'.mp4':'',
     c:R[id].filter(x=>!JUNK.test(x.f.replace(/^freesound:\d+ /,''))&&!(r.snd&&x.f.endsWith(r.snd.file)))};});

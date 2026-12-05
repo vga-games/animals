@@ -58,16 +58,19 @@ function stopTalk(){talkId++;if(talkAudio){talkAudio.pause();talkAudio=null;}try
 const hasRec=(voice,lang,key)=>!!D.voices?.[voice]?.[lang]?.includes(key);
 function ttsVoice(lang,kind){const vs=(window.speechSynthesis?.getVoices()||[]).filter(v=>v.lang.toLowerCase().startsWith(lang));if(!vs.length)return null;
   const fem=/female|woman|zira|hoda|salma|zariyah|samantha|karen|victoria|susan|hazel|amira|laila|mariam|aria|jenny|sara|fiona|moira|tessa|amina|noura/i,male=/\bmale|david|mark|naayf|hamed|shakir|daniel|alex|fred|george|james|tarik|maged|guy|ryan|bassel|omar/i;
-  const want=kind==='man'||kind==='boy'?male:fem;const eg=vs.filter(v=>/eg/i.test(v.lang));return (eg.find(v=>want.test(v.name))||vs.find(v=>want.test(v.name))||eg[0]||vs[0]);}
+  const want=kind==='man'||kind==='boy'?male:fem;const eg=vs.filter(v=>/eg/i.test(v.lang)),nat=v=>/natural|online|neural/i.test(v.name)&&want.test(v.name);
+  return (eg.find(nat)||vs.find(nat)||eg.find(v=>want.test(v.name))||vs.find(v=>want.test(v.name))||eg[0]||vs[0]);}
 function sayPiece(p,my){const s=set(),lang=s.lang,vol=s.vol.voice;if(!vol)return Promise.resolve();
   if(p.key&&hasRec(s.voice,lang,p.key))return new Promise(r=>{const au=new Audio(`voices/${s.voice}/${lang}/${p.key}.mp3?v=${D.vv||1}`);au.volume=vol;talkAudio=au;au.onended=au.onerror=r;au.play().catch(r);});
   if(!window.speechSynthesis||!p.text)return Promise.resolve();
   return new Promise(r=>{const u=new SpeechSynthesisUtterance(p.text.replace(/<[^>]+>/g,''));u.lang=lang==='ar'?'ar-EG':'en-US';const v=ttsVoice(lang,s.voice);if(v)u.voice=v;
     u.pitch={boy:1.45,girl:1.7,man:.85,woman:1.1}[s.voice];u.rate=s.voice==='boy'||s.voice==='girl'?1.05:.98;u.volume=vol;u.onend=u.onerror=r;setTimeout(r,9000);if(my===talkId)speechSynthesis.speak(u);});}
 async function say(...parts){stopTalk();const my=talkId;duckMusic(true);for(const p of parts){if(my!==talkId)return;await sayPiece(p,my);}if(my===talkId)duckMusic(false);}
-const line=k=>({key:k,text:L().say[k]});
-const nameLine=a=>({key:'animal.'+a.id,text:a[set().lang]});
-const factLine=a=>({key:'fact.'+a.id,text:a['f'+set().lang]});
+// Arabic pausal reading (sukun before a stop) when WADI.waqf is on
+const wq=s=>D.waqf&&set().lang==='ar'&&window.WAQF?WAQF(s):s;
+const line=k=>({key:k,text:wq(L().say[k])});
+const nameLine=a=>({key:'animal.'+a.id,text:set().lang==='ar'?a.sar||a.ar:a.en});
+const factLine=a=>({key:'fact.'+a.id,text:wq(a['f'+set().lang])});
 // one of several spoken variants of a line: wrong, wrong2, wrong3...
 const anyLine=k=>{const ks=Object.keys(L().say).filter(x=>x===k||(x.startsWith(k)&&/^\d+$/.test(x.slice(k.length))));return line(ks[Math.random()*ks.length|0]);};
 const cheer=()=>{const i=Math.random()*L().right.length|0;return {txt:L().right[i],say:line('right'+(i+1))};};
@@ -89,6 +92,7 @@ const I={
   grid:svg('<rect x="5" y="5" width="9" height="9"/><rect x="18" y="5" width="9" height="9"/><rect x="5" y="18" width="9" height="9"/><rect x="18" y="18" width="9" height="9" fill="#f2c14e"/>'),
   book:svg('<path d="M5 7c4-1 8 0 11 2 3-2 7-3 11-2v18c-4-1-8 0-11 2-3-2-7-3-11-2z"/><path d="M16 9v18"/>'),
   gear:svg('<circle cx="16" cy="16" r="4" fill="#f2c14e"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M7.5 24.5l2.8-2.8M21.7 10.3l2.8-2.8"/>'),
+  exit:svg('<path d="M7 4h13v24H7z" fill="#b5651d"/><path d="M7 4l9 3v24l-9-3z" fill="#7a3f12"/><circle cx="13.5" cy="17" r="1.3" fill="#f2c14e"/><path d="M22 16h8M27 12l4 4-4 4" stroke="#c0392b"/>'),
   user:svg('<circle cx="16" cy="11" r="5"/><path d="M6 27c1-6 5-9 10-9s9 3 10 9"/>'),
   star:svg('<path d="M16 4l3.6 7.6 8.4 1-6.2 5.8 1.6 8.3L16 22.6 8.6 26.7l1.6-8.3L4 12.6l8.4-1z" fill="#f2c14e"/>'),
   starOff:svg('<path d="M16 4l3.6 7.6 8.4 1-6.2 5.8 1.6 8.3L16 22.6 8.6 26.7l1.6-8.3L4 12.6l8.4-1z" fill="#e6dcc2"/>'),
@@ -116,6 +120,22 @@ const tb=(id,icon,tip,dis)=>`<button class="tb" id="${id}" data-tip="${esc(tip)}
 const on=(sel,fn)=>{const e=$(sel);if(e)e.addEventListener('click',ev=>{fx.click();fn(ev);});};
 const status=h=>{const e=$('#status');if(e)e.innerHTML=h;};
 function homeTools(){return tb('tHome','home',L().home);}
+/* ---------------- leaving the game: ask first, then close the tab if the browser lets us, else say goodbye ---------------- */
+function exitGame(back){
+  const t=L();document.querySelector('.askbox')?.remove();stopTalk();
+  const o=document.createElement('div');o.className='askbox';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML=`<div class="dlg"><h3>${t.exit}</h3><div class="pad"><p style="margin:0;font-size:20px;text-align:center">${t.exitAsk}</p>
+    <div class="row" style="justify-content:center"><button class="btn primary" id="exYes">${t.yes}</button><button class="btn" id="exNo">${t.no}</button></div></div></div>`;
+  document.body.append(o);const close=()=>o.remove();o.addEventListener('click',e=>{if(e.target===o)close();});
+  o.querySelector('#exNo').onclick=()=>{fx.click();close();};o.querySelector('#exYes').onclick=()=>{fx.click();close();
+    stopTalk();stopAnimal();stopMusic();persist();try{window.close();}catch(e){}
+    // still here: the browser keeps tabs it did not open by script, so show a goodbye page instead
+    setTimeout(()=>{frame({plates:[t.name],body:`<div class="dlg" style="margin-top:8vh"><h3>${t.exit}</h3><div class="pad" style="text-align:center">
+      <p style="font-size:24px;margin:6px 0">${t.bye}</p><p class="note" style="margin:0">${t.byeHint}</p>
+      <div class="row" style="justify-content:center"><button class="btn primary" id="exBack">${t.backGame}</button></div></div></div>`});
+      on('#exBack',()=>{syncMusic();back();});},250);};
+  o.querySelector('#exNo').focus();
+}
 
 /* ---------------- celebration when a player wins ---------------- */
 function celebrate(title,sub){
@@ -172,11 +192,11 @@ function signIn(){
       <div style="font-weight:700">${t.players}</div>
       <div class="list" id="plist">${db.players.length?db.players.map(p=>`<button data-id="${p.id}" class="${p.id===sel?'sel':''}"><img src="${img(p.avatar)}" alt=""><span>${esc(p.name)}<small>${starsOf(p)} ★</small></span></button>`).join(''):`<p class="note" style="padding:8px">${t.noPlayers}</p>`}</div>
       <div class="row"><button class="btn primary" id="go" ${sel?'':'disabled'}>${t.enter}</button><button class="btn" id="new">${t.newp}</button><button class="btn" id="guest">${t.guest}</button><button class="btn" id="del" ${sel?'':'disabled'}>${t.del}</button></div>
-      <div class="row"><button class="btn" id="lang">${I.globe} ${t.lang}</button></div></div></div>`});
+      <div class="row"><button class="btn" id="lang">${I.globe} ${t.lang}</button><button class="btn" id="exit">${I.exit} ${t.exit}</button></div></div></div>`});
     $$('#plist button').forEach(b=>{b.onclick=()=>{fx.click();sel=b.dataset.id;render();};b.ondblclick=()=>enter(b.dataset.id);});
     on('#go',()=>enter(sel));on('#new',newForm);on('#guest',()=>{guest={id:'guest',name:t.guestName,avatar:'lion',settings:defSettings(),seen:[],games:{}};mainMenu(true);});
     on('#del',()=>{const p=db.players.find(x=>x.id===sel);if(p&&confirm(t.delAsk(p.name))){db.players=db.players.filter(x=>x!==p);if(db.current===p.id)db.current=null;persist();sel=db.players[0]?.id;render();}});
-    on('#lang',()=>{db.device.lang=set().lang==='ar'?'en':'ar';persist();signIn();});
+    on('#lang',()=>{db.device.lang=set().lang==='ar'?'en':'ar';persist();signIn();});on('#exit',()=>exitGame(signIn));
   };
   render();
 }
@@ -201,9 +221,9 @@ function mainMenu(greet){
       <button class="big" id="mFacts"><span class="art">${f.map(a=>`<img src="${img(a.id)}" alt="">`).join('')}</span>${t.facts}</button>
       <button class="big" id="mGames"><span class="art xo"><span>${I.x}</span><span><img src="${img(g[0].id)}" alt=""></span><span>${I.o}</span><span><img src="${img(g[1].id)}" alt=""></span><span>${I.x}</span><span>${I.o}</span><span>${I.o}</span><span><img src="${img(g[2].id)}" alt=""></span><span>${I.x}</span></span>${t.games}</button>
     </div>`,
-    tools:tb('tStats','trophy',t.stats)+tb('tSet','gear',t.settings)+tb('tLang','globe',t.lang)+'<span class="grow"></span>'+tb('tUser','user',t.switchp),
+    tools:tb('tStats','trophy',t.stats)+tb('tSet','gear',t.settings)+tb('tLang','globe',t.lang)+'<span class="grow"></span>'+tb('tUser','user',t.switchp)+tb('tExit','exit',t.exit),
     status:`<span class="who"><img src="${img(p.avatar)}" alt="">${esc(p.name)}</span>`});
-  on('#mFacts',()=>catalog());on('#mGames',()=>gamesMenu());on('#tSet',settings);on('#tStats',stats);on('#tUser',()=>{stopTalk();signIn();});
+  on('#mFacts',()=>catalog());on('#mGames',()=>gamesMenu());on('#tSet',settings);on('#tStats',stats);on('#tUser',()=>{stopTalk();signIn();});on('#tExit',()=>exitGame(()=>mainMenu()));
   on('#tLang',()=>{const s=set();s.lang=s.lang==='ar'?'en':'ar';db.device.lang=s.lang;persist();mainMenu();});
   if(greet)say(line('welcome'),line('choose'));
 }
@@ -230,8 +250,8 @@ function detail(id,list){
   const p=me();if(!p.seen.includes(id)){p.seen.push(id);if(!guest)persist();}
   frame({plates:[t.factsT,esc(a[lang])],
     body:`<div class="detail"><div class="media" id="media">${a.vid?`<video id="vid" playsinline preload="metadata" poster="${img(id)}" src="media/vid/${id}.mp4?v=${D.mv[id]||1}"></video><button class="play" id="vplay" aria-label="${t.video}">${I.play.replace(/#3a2a1a/g,'#fff')}</button>`:`<img src="${img(id)}" alt="${esc(a[lang])}">`}
-        <div class="cr">${esc(a.cr.img)}</div></div>
-      <div class="txt"><h4>${esc(a[lang])}</h4><span class="hab">${t.habitat}: ${h}</span><p style="margin:.3em 0">${esc(a['f'+lang])}</p>${a.snd||a.vid?'':`<p class="note">${t.noSound}</p>`}</div></div>`,
+        ${a.cr.img?`<div class="cr">${esc(a.cr.img)}</div>`:''}</div>
+      <div class="txt"><h4>${esc(a[lang])}</h4><span class="hab">${t.habitat}: ${h}</span><p style="margin:.3em 0">${esc(wq(a['f'+lang]))}</p>${a.snd||a.vid?'':`<p class="note">${a.silent?t.silent:t.noSound}</p>`}</div></div>`,
     tools:tb('tPrev',set().lang==='ar'?'fwd':'back',t.prev,i<=0)+tb('tNext',set().lang==='ar'?'back':'fwd',t.next,i>=list.length-1)+tb('tListen','ear',t.listen,!a.snd&&!a.vid)+tb('tRead','speak',t.readFact)+(a.vid?tb('tVid','film',t.video):'')+'<span class="grow"></span>'+tb('tCat','book',t.backCat)+homeTools(),
     status:t.habitat+': <b>'+h+'</b>'});
   const v=$('#vid');
@@ -380,7 +400,7 @@ function stats(){
   on('#tHome',()=>mainMenu());
 }
 function credits(){
-  const t=L();frame({plates:[t.credits],body:`<div class="credits">${ALL.map(a=>`<p><b>${esc(a.en)}</b> — ${['img','face','snd','vid'].filter(k=>a.src[k]).map(k=>`${({img:'Photo',face:'Face photo',snd:'Sound',vid:'Video'})[k]}: <a href="${a.src[k].page}" target="_blank" rel="noopener">${esc(a.src[k].by)}</a>, ${esc(a.src[k].lic)}`).join(' · ')}</p>`).join('')}
+  const t=L();frame({plates:[t.credits],body:`<div class="credits">${ALL.map(a=>`<p><b>${esc(a.en)}</b> — ${['img','face','snd','vid'].filter(k=>a.src[k]).map(k=>`${({img:'Photo',face:'Face photo',snd:'Sound',vid:'Video'})[k]}: ${a.src[k].page?`<a href="${a.src[k].page}" target="_blank" rel="noopener">${esc(a.src[k].by)}</a>, ${esc(a.src[k].lic)}`:esc(a.src[k].by)}`).join(' · ')}</p>`).join('')}
     <p>Media from Wikimedia Commons, Freesound and YouTube (Creative Commons and public-domain works). Pictures, sounds and clips were resized and trimmed for the game.</p></div>`,tools:homeTools()+tb('tSet','gear',t.settings)});
   on('#tHome',()=>mainMenu());on('#tSet',settings);
 }
