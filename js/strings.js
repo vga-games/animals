@@ -1,7 +1,7 @@
 /* UI text and narration lines. Every line with a `say` key can be recorded:
    voices/<boy|girl|man|woman>/<ar|en>/<key>.mp3  (see VOICE-SCRIPT.md) */
 window.STR={
-ar:{dir:'rtl',name:'حيوانات فرحة',tag:'حقائق وألعاب عن 100 حيوان بصورهم وأصواتهم',
+ar:{dir:'rtl',name:'حَيَوَانَاتٌ فَرِحَةٌ',tag:'حقائق وألعاب عن 100 حيوان بصورهم وأصواتهم',
   start:'اضغط في أي مكان للبدء',loading:'بنجهّز الحيوانات…',ready:'جاهزين!',
   who:'مين بيلعب؟',players:'اللاعبين المسجّلين',enter:'دخول',newp:'لاعب جديد',guest:'دخول كزائر',del:'حذف',cancel:'إلغاء',save:'حفظ',
   pname:'اسم اللاعب',pick:'اختار صورتك',noPlayers:'لسه مفيش لاعبين. اعمل لاعب جديد أو ادخل كزائر.',guestName:'زائر',

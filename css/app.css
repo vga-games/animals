@@ -1,14 +1,14 @@
 /* VOICE occasion: a children's edutainment CD-ROM from the mid-90s, rebuilt for phones
    IDEA an explorer's field cabinet: carved wood frame, parchment panels, brass-edged title plates
-   COLOUR walnut desk #2a1d14, wood bevel #c8975a/#7a4f25, parchment #f7eed6, teal plates #1d5a5e, gold #f2c14e, found red #d8342c
+   COLOUR grass lawn (media/grass.jpg, cut from the cow photo) on #3d6b25, wood bevel #c8975a/#7a4f25, parchment #f7eed6, green plates #2e6a28, gold #f2c14e, found red #d8342c
    TYPE Lalezar for plates and big words, Cairo for reading
    LAYOUT one framed window: title plates on top, board in the middle, tool column at the side, instruction bar at the bottom */
 :root{
   color-scheme:light;
-  --desk:#2a1d14;--desk2:#3a281b;
+  --desk:#3d6b25;--desk2:#2f561c;
   --wood:#c8975a;--woodHi:#ecc58c;--woodLo:#7a4f25;--woodDk:#4e3016;
   --parch:#f7eed6;--parch2:#efe1bd;--parchLine:#d9c497;
-  --plate:#1d5a5e;--plateHi:#2f8188;--plateLo:#0f3437;
+  --plate:#2e6a28;--plateHi:#48913b;--plateLo:#173d14;
   --gold:#f2c14e;--ink:#3a2a1a;--muted:#6e5a40;
   --found:#d8342c;--ok:#2f8a3e;--x:#c0392b;--o:#1f6fb2;
   --r:10px;
@@ -16,7 +16,7 @@
 *{box-sizing:border-box;min-width:0}
 html{background:var(--desk);-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100svh;color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif;
-  background:var(--desk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%233a281b' stroke-width='2'%3E%3Cpath d='M0 20c20-8 40 8 80 0M0 60c20-8 40 8 80 0'/%3E%3C/g%3E%3C/svg%3E");
+  background:linear-gradient(#1a33101f,#1a331047),url("../media/grass.jpg") center top/1242px auto repeat,var(--desk);
   overflow-x:clip;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit}
 [hidden]{display:none!important}
@@ -168,8 +168,8 @@ button{font:inherit;color:inherit}
 .media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
 .media .cr{position:absolute;inset-inline:0;bottom:0;font-size:11px;padding:2px 6px;background:#0008;color:#fff;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .media .cr a{color:#fff}
-.media .play{position:absolute;inset:0;margin:auto;width:70px;height:70px;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer;display:grid;place-items:center}
-.media .play svg{width:34px;height:34px}
+.media .play{position:absolute;left:12px;bottom:12px;width:58px;height:58px;box-shadow:0 2px 6px #0006;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer;display:grid;place-items:center}
+.media .play svg{width:28px;height:28px}
 
 /* ---------- settings / stats ---------- */
 .form{display:grid;gap:14px;max-width:640px;margin:0 auto}
