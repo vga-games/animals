@@ -7,6 +7,8 @@ const ALL=D.animals,BY=Object.fromEntries(ALL.map(a=>[a.id,a])),SOUNDED=ALL.filt
 const shuffle=(l,n=l.length)=>{const o=[...l];for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]];}return o.slice(0,n);};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=id=>`media/img/${id}.jpg?v=${D.mv[id]||1}`;
+// a player's round picture: the animal's smiling face when it has one (media/face), else its normal photo
+const face=id=>D.animals.some(a=>a.id===id&&a.face)?`media/face/${id}.jpg?v=${D.mv[id]||1}`:img(id);
 
 /* ---------------- storage: players live on this device for good ---------------- */
 const KEY='wadi.v1';
@@ -173,7 +175,7 @@ function splash(){
 }
 /* download every picture/sound/clip once so the game works offline */
 async function warmCache(progress){
-  const urls=[...ALL.map(a=>img(a.id)),...SOUNDED.map(a=>`media/snd/${a.id}.mp3?v=${D.mv[a.id]||1}`),...ALL.filter(a=>a.vid).map(a=>`media/vid/${a.id}.mp4?v=${D.mv[a.id]||1}`)];
+  const urls=[...ALL.map(a=>img(a.id)),...ALL.filter(a=>a.face).map(a=>face(a.id)),...SOUNDED.map(a=>`media/snd/${a.id}.mp3?v=${D.mv[a.id]||1}`),...ALL.filter(a=>a.vid).map(a=>`media/vid/${a.id}.mp4?v=${D.mv[a.id]||1}`)];
   if(!('caches' in window)){progress(1);return;}
   let c;try{c=await caches.open('wadi-media');}catch(e){progress(1);return;}
   const have=new Set((await c.keys()).map(r=>new URL(r.url).pathname+new URL(r.url).search));
@@ -193,7 +195,7 @@ function signIn(){
   const render=()=>{
     frame({plates:[t.name,t.who],body:`<div class="dlg"><h3><span>${t.who}</span>${I.user.replace('<svg','<svg style="width:22px;height:22px;filter:invert(1)"')}</h3><div class="pad">
       <div style="font-weight:700">${t.players}</div>
-      <div class="list" id="plist">${db.players.length?db.players.map(p=>`<button data-id="${p.id}" class="${p.id===sel?'sel':''}"><img src="${img(p.avatar)}" alt=""><span>${esc(p.name)}<small>${starsOf(p)} ★</small></span></button>`).join(''):`<p class="note" style="padding:8px">${t.noPlayers}</p>`}</div>
+      <div class="list" id="plist">${db.players.length?db.players.map(p=>`<button data-id="${p.id}" class="${p.id===sel?'sel':''}"><img src="${face(p.avatar)}" alt=""><span>${esc(p.name)}<small>${starsOf(p)} ★</small></span></button>`).join(''):`<p class="note" style="padding:8px">${t.noPlayers}</p>`}</div>
       <div class="row"><button class="btn primary" id="go" ${sel?'':'disabled'}>${t.enter}</button><button class="btn" id="new">${t.newp}</button><button class="btn" id="guest">${t.guest}</button><button class="btn" id="del" ${sel?'':'disabled'}>${t.del}</button></div>
       <div class="row"><button class="btn" id="lang">${I.globe} ${t.lang}</button><button class="btn" id="exit">${I.exit} ${t.exit}</button></div></div></div>`});
     $$('#plist button').forEach(b=>{b.onclick=()=>{fx.click();sel=b.dataset.id;render();};b.ondblclick=()=>enter(b.dataset.id);});
@@ -206,10 +208,10 @@ function signIn(){
 const enter=id=>{if(!id)return;guest=null;db.current=id;persist();syncMusic();mainMenu(true);};
 const starsOf=p=>Object.values(p.games||{}).reduce((s,g)=>s+(g.stars||0),0);
 function newForm(){
-  const t=L();let av=shuffle(ALL,1)[0].id;const choices=shuffle(ALL,16);if(!choices.some(a=>a.id===av))choices[0]=BY[av];
+  const t=L();const faced=ALL.filter(a=>a.face),choices=faced.length>=8?shuffle(faced):shuffle(ALL,16);let av=choices[0].id;
   frame({plates:[t.name,t.newp],body:`<div class="dlg"><h3>${t.newp}</h3><div class="pad">
     <label class="field">${t.pname}<input id="nm" maxlength="20" autocomplete="off" enterkeyhint="done"></label>
-    <div style="font-weight:700">${t.pick}</div><div class="avatars">${choices.map(a=>`<button data-a="${a.id}" class="${a.id===av?'sel':''}" aria-label="${esc(a[set().lang])}"><img src="${img(a.id)}" alt=""></button>`).join('')}</div>
+    <div style="font-weight:700">${t.pick}</div><div class="avatars">${choices.map(a=>`<button data-a="${a.id}" class="${a.id===av?'sel':''}" aria-label="${esc(a[set().lang])}"><img src="${face(a.id)}" alt=""></button>`).join('')}</div>
     <div class="row"><button class="btn primary" id="ok">${t.save}</button><button class="btn" id="cancel">${t.cancel}</button></div></div></div>`});
   say(line('newPlayer'));
   $$('.avatars button').forEach(b=>b.onclick=()=>{fx.click();av=b.dataset.a;$$('.avatars button').forEach(x=>x.classList.toggle('sel',x===b));});
@@ -225,7 +227,7 @@ function mainMenu(greet){
       <button class="big" id="mGames"><span class="art xo"><span>${I.x}</span><span><img src="${img(g[0].id)}" alt=""></span><span>${I.o}</span><span><img src="${img(g[1].id)}" alt=""></span><span>${I.x}</span><span>${I.o}</span><span>${I.o}</span><span><img src="${img(g[2].id)}" alt=""></span><span>${I.x}</span></span>${t.games}</button>
     </div>`,
     tools:tb('tStats','trophy',t.stats)+tb('tSet','gear',t.settings)+tb('tLang','globe',t.lang)+'<span class="grow"></span>'+tb('tUser','user',t.switchp)+tb('tExit','exit',t.exit),
-    status:`<span class="who"><img src="${img(p.avatar)}" alt="">${esc(p.name)}</span>`});
+    status:`<span class="who"><img src="${face(p.avatar)}" alt="">${esc(p.name)}</span>`});
   on('#mFacts',()=>catalog());on('#mGames',()=>gamesMenu());on('#tSet',settings);on('#tStats',stats);on('#tUser',()=>{stopTalk();signIn();});on('#tExit',()=>exitGame(()=>mainMenu()));
   on('#tLang',()=>{const s=set();s.lang=s.lang==='ar'?'en':'ar';db.device.lang=s.lang;persist();mainMenu();});
   if(greet)say(line('welcome'),line('choose'));
@@ -397,7 +399,7 @@ function settings(){
 }
 function stats(){
   const t=L(),p=me();const rows=GAMES.map(g=>{const r=p.games[g.id]||{};return `<tr><td>${t[g.t]}</td><td>${r.played||0}</td><td>${r.best?'★'.repeat(r.best):'—'}</td></tr>`;}).join('');
-  frame({plates:[t.statsT,esc(p.name)],body:`<div class="form"><div class="who" style="font-size:20px"><img src="${img(p.avatar)}" alt="" style="width:56px;height:56px">${esc(p.name)}</div>
+  frame({plates:[t.statsT,esc(p.name)],body:`<div class="form"><div class="who" style="font-size:20px"><img src="${face(p.avatar)}" alt="" style="width:56px;height:56px">${esc(p.name)}</div>
     <table class="stats"><tr><th>${t.game}</th><th>${t.played}</th><th>${t.best}</th></tr>${rows}</table>
     <p style="font-weight:700;text-align:center">${t.discovered}: ${p.seen.length} / ${ALL.length} · ${t.totalStars}: ${starsOf(p)} ★</p></div>`,tools:homeTools()});
   on('#tHome',()=>mainMenu());

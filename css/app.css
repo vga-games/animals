@@ -87,7 +87,7 @@ button{font:inherit;color:inherit}
 .list button span small{display:block;font-weight:400;font-size:13px;opacity:.75}
 .field{display:grid;gap:4px;font-weight:700}
 .field input{font:inherit;padding:10px;border:0;border-radius:3px;background:#fff;box-shadow:inset 1px 1px 0 #7a6a4a,inset -1px -1px 0 #fff;user-select:text;-webkit-user-select:text}
-.avatars{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.avatars{display:grid;grid-template-columns:repeat(6,minmax(0,64px));justify-content:center;gap:8px}
 .avatars button{border:3px solid transparent;border-radius:50%;padding:0;background:none;cursor:pointer;aspect-ratio:1;overflow:hidden}
 .avatars button img{width:100%;height:100%;object-fit:cover;display:block}
 .avatars button.sel{border-color:var(--found)}
