@@ -268,7 +268,8 @@ async function accountScreen(){
   const head=st==='expired'?t.expiredT:st==='blocked'?t.blockedT:t.acctT;
   const msg=st==='expired'?`<p style="margin:0">${t.expired(`<b dir="ltr">${esc(acct.email)}</b>`)}</p>${priceBox(pr)}`
     :st==='blocked'?`<p style="margin:0">${t.blocked(`<b dir="ltr">${esc(acct.email)}</b>`)}</p><p class="mailline">${t.contact}: ${mailH()}</p>`
-    :`<p style="margin:0;font-size:19px">${t.gWhy(pr?.trial_days??7)}</p>${acct.error?`<p class="note" style="color:#b42626;margin:0">${t.signErr}${esc(acct.error)}</p>`:''}`;
+    :`<p style="margin:0;font-size:19px">${t.gWhy(pr?.trial_days??7)}</p>${acct.error?`<p class="note" style="color:#b42626;margin:0">${t.signErr}${esc(acct.error)}</p>`:''}
+      <details class="prices"><summary>${t.pricesT}</summary>${priceBox(pr)}</details><p class="mailline">${t.contact}: ${mailH()}</p>`;
   frame({plates:[t.name,head],body:`<div class="dlg acct"><h3>${head}</h3><div class="pad">${msg}
     <div class="row" style="justify-content:center">${st==='none'?`<button class="btn primary" id="gIn">${I.user} ${t.gIn}</button>`:`<button class="btn primary" id="gRe">${t.recheck}</button><button class="btn" id="gOther">${t.otherAcct}</button>`}
       <button class="btn" id="guest">${t.guestLim(D.animals.filter(a=>FREE.has(a.id)).length)}</button></div>

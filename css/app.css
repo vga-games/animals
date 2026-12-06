@@ -277,3 +277,6 @@ button{font:inherit;color:inherit}
 @media (max-width:520px){.aboutg{flex-direction:column;text-align:center}}
 .credits .aboutg{text-align:start;font-size:15px;overflow-wrap:anywhere}.credits .aboutg>div{min-width:0}.credits .mkbrand{flex-wrap:wrap}
 .credits{overflow-x:hidden}
+.dlg.acct details.prices{border:2px solid var(--parchLine);border-radius:12px;padding:6px 12px;background:#f8fcef}
+.dlg.acct details.prices summary{cursor:pointer;font-weight:800;color:var(--woodLo);padding:4px 0}
+.dlg.acct details.prices[open]{display:flex;flex-direction:column;gap:10px}
