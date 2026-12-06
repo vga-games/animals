@@ -201,9 +201,8 @@ function celebrate(title,sub){
 }
 /* ---------------- Mishkat, who makes the game ---------------- */
 const MK={mail:'mishkatapps@gmail.com',site:'https://mishkatapps.github.io/'};
-const brandH=()=>`<a class="mkbrand" href="${MK.site}" target="_blank" rel="noopener"><img src="icons/mishkat.svg" alt="">${L().brand}</a>`;
+const brandH=()=>`<a class="mkbrand" href="${MK.site}" target="_blank" rel="noopener"><img src="icons/mishkat.svg" alt=""><span><b>${L().brand}</b><small>${L().brandSub}</small></span></a>`;
 // the payment mail, ready with the account email and the chosen plan
-const mailH=(plan='')=>{const t=L();return `<a class="mkmail" dir="ltr" href="mailto:${MK.mail}?subject=${encodeURIComponent(t.mailSubj)}&body=${encodeURIComponent(t.mailBody(acct.email||'',plan))}">✉️ ${MK.mail}</a>`;};
 /* ---------------- a message to the Mishkat admin, with a photo of the payment receipt ---------------- */
 async function messageScreen(back){
   const t=L();stopTalk();
@@ -211,7 +210,7 @@ async function messageScreen(back){
   if(!acct.email){
     frame({plates:[t.name,t.msgT],body:`<div class="dlg acct"><h3>${t.msgT}</h3><div class="pad"><p style="margin:0;font-size:19px">${t.needSign}</p>
       <div class="row" style="justify-content:center"><button class="btn primary" id="gIn">${I.user} ${t.gIn}</button>${backBtn}</div>
-      <p class="mailline">${t.contact}: ${mailH()}</p>${brandH()}</div></div>`});
+      ${brandH()}</div></div>`});
     on('#gIn',ACCT.signIn);on('#mBack',back);return;}
   frame({plates:[t.name,t.msgT],body:`<div class="dlg acct"><h3>${t.msgT}</h3><div class="pad">
     <p style="margin:0">${t.acctAs} <b dir="ltr">${esc(acct.email)}</b></p>
@@ -277,7 +276,7 @@ function priceBox(pr){
       <div class="ip-addr" dir="ltr">${IP_ADDR}</div>
       <div class="ip-btns"><a class="btn primary" href="${IP_URL}" target="_blank" rel="noopener noreferrer">${t.ipPay} ↗</a><button class="btn" id="ipCopy">${t.ipCopy}</button></div>
       <small>${t.ipScan}</small></div>
-    <p class="note" style="margin:0">${t.payAfter}</p><p class="mailline">${t.mailTo}: <span id="mkMail">${mailH(pr.month_price!=null?t.pMonth:t.pYear)}</span></p>
+    <p class="note" style="margin:0">${t.payAfter}</p>
     <button class="btn primary msgbtn" id="gMsg">✉️ ${t.msgBtn}</button>`;
 }
 // the same InstaPay account as «ميزانية البيت» and the Mishkat support page
@@ -289,7 +288,7 @@ function bindPay(back){
   on('#gMsg',()=>messageScreen(back));
   const pick=b=>{$$('.dlg.acct .price').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b);});
     const y=b.dataset.k==='y',n=y?12:payN,amt=y?+b.dataset.amt:+b.dataset.amt*n;if(y)payN=12;
-    $('#ipAmt').textContent=amt.toLocaleString('en');const m=$('#mkMail');if(m)m.innerHTML=mailH(y?t.pYear:t.months(n));};
+    $('#ipAmt').textContent=amt.toLocaleString('en');};
   $$('.dlg.acct .price').forEach(b=>b.onclick=()=>{fx.click();if(b===mb&&payN>=12)payN=1;if(b===mb)$('#mN').textContent=t.months(payN);pick(b);});
   // the month stepper: up to 11 months, or 12 when there is no yearly price
   const step=d=>{fx.click();const top=yb?11:12;payN=Math.max(1,Math.min(top,(payN>=12&&yb?1:payN)+d));$('#mN').textContent=t.months(payN);pick(mb);};
@@ -310,14 +309,14 @@ async function accountScreen(){
   const goGuest=()=>{setAccess(false);guest={id:'guest',name:t.guestName,avatar:'lion',settings:defSettings(),seen:[],games:{}};mainMenu(true);};
   const head=st==='expired'?t.expiredT:st==='blocked'?t.blockedT:t.acctT;
   const msg=st==='expired'?`<p style="margin:0">${t.expired(`<b dir="ltr">${esc(acct.email)}</b>`)}</p>${priceBox(pr)}`
-    :st==='blocked'?`<p style="margin:0">${t.blocked(`<b dir="ltr">${esc(acct.email)}</b>`)}</p><p class="mailline">${t.contact}: ${mailH()}</p><button class="btn primary msgbtn" id="gMsg">✉️ ${t.msgBtn}</button>`
+    :st==='blocked'?`<p style="margin:0">${t.blocked(`<b dir="ltr">${esc(acct.email)}</b>`)}</p><button class="btn primary msgbtn" id="gMsg">✉️ ${t.msgBtn}</button>`
     :`<p style="margin:0;font-size:19px">${t.gWhy(pr?.trial_days??7)}</p>${acct.error?`<p class="note" style="color:#b42626;margin:0">${t.signErr}${esc(acct.error)}</p>`:''}
-      <details class="prices"><summary>${t.pricesT}</summary>${priceBox(pr)}</details><p class="mailline">${t.contact}: ${mailH()}</p>`;
+      <details class="prices"><summary>${t.pricesT}</summary>${priceBox(pr)}</details><button class="btn msgbtn" id="gContact">✉️ ${t.contact}</button>`;
   frame({plates:[t.name,head],body:`<div class="dlg acct"><h3>${head}</h3><div class="pad">${msg}
     <div class="row" style="justify-content:center">${st==='none'?`<button class="btn primary" id="gIn">${I.user} ${t.gIn}</button>`:`<button class="btn primary" id="gRe">${t.recheck}</button><button class="btn" id="gOther">${t.otherAcct}</button>`}
       <button class="btn" id="guest">${t.guestLim(D.animals.filter(a=>FREE.has(a.id)).length)}</button></div>
     <div class="row" style="justify-content:center"><button class="btn" id="lang">${I.globe} ${t.lang}</button><button class="btn" id="exit">${I.exit} ${t.exit}</button></div>${brandH()}</div></div>`});
-  bindPay(accountScreen);on('#gIn',ACCT.signIn);on('#gRe',gate);on('#gOther',()=>{ACCT.signOut();ACCT.signIn();});on('#guest',goGuest);
+  bindPay(accountScreen);on('#gIn',ACCT.signIn);on('#gRe',gate);on('#gOther',()=>{ACCT.signOut();ACCT.signIn();});on('#guest',goGuest);on('#gContact',()=>messageScreen(accountScreen));
   on('#lang',()=>{db.device.lang=set().lang==='ar'?'en':'ar';persist();accountScreen();});on('#exit',()=>exitGame(accountScreen));
 }
 
@@ -536,7 +535,7 @@ function settings(){
         <p class="note">${t.ttsNote}</p></div>
       <div class="line">${t.bgT}<span class="seg">${['nature','music','off'].map(m=>`<button data-bg="${m}" aria-pressed="${bgMode()===m}">${t['bg'+m[0].toUpperCase()+m.slice(1)]}</button>`).join('')}</span></div>
       ${sl('voice',t.vVoice)}${sl('animal',t.vAnimal)}${sl('fx',t.vFx)}${sl('music',t.vMusic)}
-      <p class="mailline">${t.contact}: ${mailH()}</p><button class="btn msgbtn" id="gMsg">✉️ ${t.msgBtn}</button>
+      <button class="btn msgbtn" id="gMsg">✉️ ${t.msgBtn}</button>
       <div class="row"><button class="btn" id="cr">${t.about}</button><button class="btn" id="upd">${I.renew} ${t.checkUpd}</button></div>
       <p class="note" style="text-align:center">${t.version} ${D.version}</p>${brandH()}</div>`,
     tools:homeTools()});
@@ -557,10 +556,10 @@ function stats(){
 }
 function credits(){
   const t=L();frame({plates:[t.about],body:`<div class="credits"><div class="aboutg" dir="${t.dir}"><img src="icons/logo.svg" alt=""><div><h3>${t.name}</h3><p>${t.aboutTxt}</p>
-      <p>${brandH()}</p><p><a href="${MK.site}" target="_blank" rel="noopener">🌐 ${t.mkSite}</a> · ${t.contact}: ${mailH()}</p></div></div>
+      <p>${brandH()}</p><p><a href="${MK.site}" target="_blank" rel="noopener">🌐 ${t.mkSite}</a></p><p><button class="btn msgbtn" id="gContact">✉️ ${t.contact}</button></p></div></div>
     <h3>${t.creditsH}</h3>${D.animals.map(a=>`<p><b>${esc(a.en)}</b> — ${['img','face','snd','vid'].filter(k=>a.src[k]).map(k=>`${({img:'Photo',face:'Face photo',snd:'Sound',vid:'Video'})[k]}: ${a.src[k].page?`<a href="${a.src[k].page}" target="_blank" rel="noopener">${esc(a.src[k].by)}</a>, ${esc(a.src[k].lic)}`:esc(a.src[k].by)}`).join(' · ')}</p>`).join('')}
     <p>Media from Wikimedia Commons, Freesound and YouTube (Creative Commons and public-domain works). Pictures, sounds and clips were resized and trimmed for the game.</p></div>`,tools:homeTools()+tb('tSet','gear',t.settings)});
-  on('#tHome',()=>mainMenu());on('#tSet',settings);
+  on('#tHome',()=>mainMenu());on('#tSet',settings);on('#gContact',()=>messageScreen(credits));
 }
 
 /* ---------------- updates arrive by themselves ---------------- */
