@@ -263,12 +263,14 @@ async function gate(){
 // prices from animals_pricing, with the discount when today is inside its days
 function priceBox(pr){
   const t=L();if(!pr||(pr.month_price==null&&pr.year_price==null))return `<p class="note">${t.noPrice}</p>`;
-  const today=new Date().toISOString().slice(0,10),on=pr.discount_percent>0&&pr.discount_from&&pr.discount_to&&today>=pr.discount_from&&today<=pr.discount_to;
-  const cur=esc(pr.currency||''),fin=v=>Math.round(on?v*(1-pr.discount_percent/100):v);
+  const today=new Date().toISOString().slice(0,10),gOn=pr.discount_percent>0&&pr.discount_from&&pr.discount_to&&today>=pr.discount_from&&today<=pr.discount_to;
+  // the account's own discount (set by the Mishkat admin) or the general one running now, whichever is bigger
+  const gp=gOn?+pr.discount_percent:0,mp=+acct.discount||0,pct=Math.max(gp,mp),on=pct>0;
+  const cur=esc(pr.currency||''),fin=v=>Math.round(on?v*(1-pct/100):v);
   // each plan is a button: picking one puts its amount on the InstaPay card
   const row=(v,lbl,sel,k)=>v==null?'':`<button class="price ${sel?'sel':''}" data-k="${k}" data-amt="${fin(v)}" aria-pressed="${!!sel}"><span>${lbl}</span><b>${on?`<s>${(+v).toLocaleString('en')}</s> `:''}${fin(v).toLocaleString('en')} ${cur}</b></button>`;
   const first=pr.month_price??pr.year_price;
-  return `${on?`<div class="pdisc">${t.disc(+pr.discount_percent,dateStr(pr.discount_to+'T12:00:00'))}</div>`:''}${row(pr.month_price,t.pMonth,pr.month_price!=null,'m')}${pr.month_price!=null?`<div class="mcount"><span>${t.mCount}</span><button class="btn" id="mMinus" aria-label="-">−</button><b id="mN">${t.months(1)}</b><button class="btn" id="mPlus" aria-label="+">+</button></div>`:''}${row(pr.year_price,t.pYear,pr.month_price==null,'y')}
+  return `${on?`<div class="pdisc">${mp>=gp?t.myDisc(mp):t.disc(gp,dateStr(pr.discount_to+'T12:00:00'))}</div>`:''}${row(pr.month_price,t.pMonth,pr.month_price!=null,'m')}${pr.month_price!=null?`<div class="mcount"><span>${t.mCount}</span><button class="btn" id="mMinus" aria-label="-">−</button><b id="mN">${t.months(1)}</b><button class="btn" id="mPlus" aria-label="+">+</button></div>`:''}${row(pr.year_price,t.pYear,pr.month_price==null,'y')}
     ${pr.payment_info?`<p class="payinfo">${esc(pr.payment_info)}</p>`:''}
     <div class="instapay"><div class="ip-via">${t.ipVia}</div><div class="ip-name">InstaPay</div>
       <div class="ip-amount">${t.ipAmount}: <b id="ipAmt">${fin(first).toLocaleString('en')}</b> ${cur}</div>
