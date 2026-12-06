@@ -66,17 +66,19 @@ async function startAmb(){const a=ac();if(!a||!D.av?.[ambScene])return;
   const old=ambNow;ambNow={scene:want,src,g};
   if(old){old.g.gain.setTargetAtTime(0,a.currentTime,.4);setTimeout(()=>{try{old.src.stop();}catch(e){}},2500);}}
 function stopAmb(){if(ambNow){try{ambNow.src.stop();}catch(e){}ambNow=null;}if(ambGain){ambGain.disconnect();ambGain=null;}}
-function setScene(sc){ambScene=sc;if(ambGain)startAmb();}
+function setScene(sc){ambScene=sc;if(!sc&&ambNow&&AC){const old=ambNow;ambNow=null;old.g.gain.setTargetAtTime(0,AC.currentTime,.3);setTimeout(()=>{try{old.src.stop();}catch(e){}},2000);}if(ambGain&&sc)startAmb();}
 // one button cycles nature sounds, then the tune, then silence
 const BG_ICON={nature:'leaf',music:'note',off:'mute'},bgTip=()=>{const t=L(),m=bgMode();return `${t.bgT}: ${t['bg'+m[0].toUpperCase()+m.slice(1)]}`;};
 function cycleBg(){const s=set(),m=bgMode();s.bg=m==='nature'?'music':m==='music'?'off':'nature';db.device.bg=s.bg;if(!guest)persist();syncMusic();
   const b=$('#tBg');if(b){b.innerHTML=I[BG_ICON[s.bg]];b.dataset.tip=bgTip();b.setAttribute('aria-label',bgTip());}}
 
 let animalAudio=null,videoEl=null;
-function stopAnimal(){if(animalAudio){animalAudio.pause();animalAudio=null;}}
+function stopAnimal(){if(animalAudio){animalAudio.pause();animalAudio=null;hushAmb(false);}}
 function playAnimal(a){stopAnimal();stopTalk();if(!a.snd)return Promise.resolve();const au=new Audio(`media/snd/${a.id}.mp3?v=${D.mv[a.id]||1}`);au.volume=set().vol.animal;animalAudio=au;
-  duckMusic(true);return new Promise(r=>{au.onended=au.onerror=()=>{duckMusic(false);r();};au.play().catch(()=>{duckMusic(false);r();});});}
-function duckMusic(on){if(!AC)return;const v=set().vol.music;if(musicGain)musicGain.gain.setTargetAtTime(on?v*.08:v*.35,AC.currentTime,.1);if(ambGain)ambGain.gain.setTargetAtTime(on?v*AMB_K*.35:v*AMB_K,AC.currentTime,.25);}
+  hushAmb(true);return new Promise(r=>{const end=()=>{if(animalAudio===au)hushAmb(false);r();};au.onended=au.onerror=end;au.play().catch(end);});}
+let hush=false;
+function hushAmb(on){hush=on;duckMusic(on);}
+function duckMusic(on){if(!AC)return;const v=set().vol.music;if(musicGain)musicGain.gain.setTargetAtTime(on?v*.08:v*.35,AC.currentTime,.1);if(ambGain)ambGain.gain.setTargetAtTime(hush?0:on?v*AMB_K*.35:v*AMB_K,AC.currentTime,hush?.08:.25);}
 
 /* narration: recorded file if we have it, device voice otherwise */
 let talkId=0,talkAudio=null;
@@ -291,8 +293,8 @@ function detail(id,list){
     tools:tb('tPrev',set().lang==='ar'?'fwd':'back',t.prev,i<=0)+tb('tNext',set().lang==='ar'?'back':'fwd',t.next,i>=list.length-1)+tb('tListen','ear',t.listen,!a.snd&&!a.vid)+tb('tRead','speak',t.readFact)+'<span class="grow"></span>'+tb('tCat','book',t.backCat)+homeTools(),
     status:t.habitat+': <b>'+h+'</b>',scene:HAB_SCENE[a.hab]||'mix'});
   const v=$('#vid');
-  const playVid=()=>{if(!v)return;stopTalk();stopAnimal();v.currentTime=0;v.volume=set().vol.animal;v.muted=false;$('#vplay').hidden=true;duckMusic(true);v.play().catch(()=>{$('#vplay').hidden=false;});};
-  if(v){v.onended=()=>{v.load();$('#vplay').hidden=false;duckMusic(false);};on('#vplay',playVid);cleanup.push(()=>{v.pause();duckMusic(false);});}
+  const playVid=()=>{if(!v)return;stopTalk();stopAnimal();v.currentTime=0;v.volume=set().vol.animal;v.muted=false;$('#vplay').hidden=true;hushAmb(true);v.play().catch(()=>{$('#vplay').hidden=false;});};
+  if(v){v.onended=()=>{v.load();$('#vplay').hidden=false;hushAmb(false);};on('#vplay',playVid);cleanup.push(()=>{v.pause();hushAmb(false);});}
   on('#tPrev',()=>detail(list[i-1],list));on('#tNext',()=>detail(list[i+1],list));
   on('#tListen',()=>a.snd?playAnimal(a):playVid());on('#tRead',()=>say(nameLine(a),factLine(a)));
   on('#tCat',()=>{stopTalk();catalog();});on('#tHome',()=>{stopTalk();mainMenu();});
@@ -327,7 +329,7 @@ function solo(kind){
   const title={names:'gNames',sounds:'gSounds',memory:'gMemory'}[kind];
   const cell=(a,i)=>{const show=phase==='study'||kind!=='memory'||found.has(a.id);
     return `<button class="cell ${found.has(a.id)?'found':''} ${show?'':'cover'}" data-i="${i}" aria-label="${show?esc(a[lang]):String(i+1)}" ${phase==='study'||found.has(a.id)?'disabled':''}>${show?`<img src="${img(a.id)}" alt="">`:`<span class="num">${i+1}</span>`}</button>`;};
-  const draw=()=>{frame({plates:[t.gamesT,t[title]],body:`<div class="grid g${cols}" id="grid">${pics.map(cell).join('')}</div>`,
+  const draw=()=>{frame({scene:kind==='sounds'?null:'mix',plates:[t.gamesT,t[title]],body:`<div class="grid g${cols}" id="grid">${pics.map(cell).join('')}</div>`,
       tools:(phase==='study'?tb('tReady','light',t.readyBtn):'')+tb('tRepeat','ear',t.repeat,phase==='study')+tb('tHint','bulb',t.hint,phase==='study')+tb('tHelp','help',t.help)+'<span class="grow"></span>'+tb('tNew','renew',t.newGame)+tb('tGames','grid',t.gamesMenu)+homeTools(),status:''});
     $$('#grid .cell').forEach(b=>b.onclick=()=>pick(+b.dataset.i,b));
     on('#tReady',()=>{phase='play';draw();ask();});on('#tRepeat',()=>ask(true));on('#tHint',hint);on('#tHelp',()=>talk('',{text:t[kind==='names'?'helpNames':kind==='sounds'?'helpSounds':'helpMemory']}));
@@ -375,7 +377,7 @@ function xo(kind){
     if(kind==='names')return `<div class="xoq">${top}<b>${esc(L().say.xoWhatName&&wq(L().say.xoWhatName))}</b><div class="xoopts">${opts.map((a,k)=>`<button class="btn xoa" data-k="${k}">${esc(a[lang])}</button>`).join('')}</div>${back}</div>`;
     if(kind==='sounds')return `<div class="xoq">${top}<b>${esc(wq(L().say.xoWhichSound))}</b><div class="xoopts">${opts.map((a,k)=>`<span class="xosnd"><button class="btn xop" data-k="${k}" aria-label="${k+1}">${I.ear} ${k+1}</button><button class="btn primary xoa" data-k="${k}">${t.xoThisOne}</button></span>`).join('')}</div>${back}</div>`;
     return `<div class="xoq">${top}<b>${esc(wq(L().say.xoWhoWasHere))}</b><div class="xoopts">${opts.map((a,k)=>`<button class="btn xoa xopic" data-k="${k}"><img src="${img(a.id)}" alt=""><span>${esc(a[lang])}</span></button>`).join('')}</div>${back}</div>`;};
-  const draw=()=>{frame({plates:[t.gamesT,t[title]],body:`<div style="display:flex;justify-content:center;gap:8px;align-items:center;font-weight:700;margin-bottom:8px">${scoreH()}</div><div class="grid g3" id="grid">${pics.map(cellH).join('')}</div><div id="xoq">${qH()}</div>`,
+  const draw=()=>{frame({scene:kind==='sounds'?null:'mix',plates:[t.gamesT,t[title]],body:`<div style="display:flex;justify-content:center;gap:8px;align-items:center;font-weight:700;margin-bottom:8px">${scoreH()}</div><div class="grid g3" id="grid">${pics.map(cellH).join('')}</div><div id="xoq">${qH()}</div>`,
       tools:(phase==='study'?tb('tReady','light',t.readyBtn):'')+tb('tRepeat','ear',t.repeat,phase==='study'||over||sel<0)+tb('tHelp','help',t.help)+'<span class="grow"></span>'+tb('tNew','renew',t.newGame)+tb('tGames','grid',t.gamesMenu)+homeTools(),status:''});
     $$('#grid .cell').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
     $$('#xoq .xop').forEach(b=>b.onclick=()=>playAnimal(opts[+b.dataset.k]));
