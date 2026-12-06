@@ -27,11 +27,11 @@ for(const v of['boy','girl','man','woman'])for(const l of['ar','en']){const d=P(
   const keys=fs.readdirSync(d).filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4)).sort();if(keys.length){(voices[v]??={})[l]=keys;for(const k of keys)vh.update(fs.readFileSync(path.join(d,k+'.mp3')));}}
 const vv=vh.digest('hex').slice(0,8);
 
-const shellFiles=['./','index.html','css/app.css','js/data.js','js/strings.js','js/waqf.js','js/app.js','manifest.webmanifest','media/grass.jpg','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
+const shellFiles=['./','index.html','css/app.css','js/data.js','js/strings.js','js/waqf.js','js/account.js','js/app.js','manifest.webmanifest','media/grass.jpg','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
 // pausal reading on/off (see tools/waqf.json)
 const waqf=!!JSON.parse(fs.readFileSync(path.join(here,'waqf.json'),'utf8')).on;
 const body=JSON.stringify({habitats:cat.habitats,animals,mv,voices,vv,waqf});
-const shellHash=hash(body+['css/app.css','js/strings.js','js/waqf.js','js/app.js','index.html'].map(f=>fs.readFileSync(P(f),'utf8')).join(''));
+const shellHash=hash(body+['css/app.css','js/strings.js','js/waqf.js','js/account.js','js/app.js','index.html'].map(f=>fs.readFileSync(P(f),'utf8')).join(''));
 // nature soundscapes (tools/ambience.mjs): a short hash each, so a remade loop is fetched again
 const av={};if(exists('media/amb'))for(const f of fs.readdirSync(P('media/amb')).filter(f=>f.endsWith('.mp3')))av[f.slice(0,-4)]=crypto.createHash('sha1').update(fs.readFileSync(P('media/amb/'+f))).digest('hex').slice(0,8);
 const d=new Date(),version=`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}-${shellHash}`;

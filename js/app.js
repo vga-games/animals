@@ -3,7 +3,11 @@
 'use strict';
 const D=window.WADI,S=window.STR,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const app=$('#app');
-const ALL=D.animals,BY=Object.fromEntries(ALL.map(a=>[a.id,a])),SOUNDED=ALL.filter(a=>a.snd);
+let ALL=D.animals,SOUNDED=ALL.filter(a=>a.snd);const BY=Object.fromEntries(D.animals.map(a=>[a.id,a]));
+// without an active Google account (a guest), the game shows only this small free set
+const FREE=new Set(['horse','cow','sheep','goat','donkey','pig','rooster','llama','buffalo','cat','dog','lion']);
+let full=true,acct={state:'none'};
+function setAccess(on){full=on;ALL=on?D.animals:D.animals.filter(a=>FREE.has(a.id));SOUNDED=ALL.filter(a=>a.snd);}
 const shuffle=(l,n=l.length)=>{const o=[...l];for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]];}return o.slice(0,n);};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=id=>`media/img/${id}.jpg?v=${D.mv[id]||1}`;
@@ -176,11 +180,15 @@ function exitGame(back){
 }
 
 /* ---------------- celebration when a player wins ---------------- */
+/* a right answer: the animal's laughing face pops up over the picture for a moment */
+function popFace(a,el){if(!a?.face||!el)return;const r=el.getBoundingClientRect(),s=Math.min(150,Math.max(90,r.width*.9)),o=document.createElement('img');
+  o.className='popface';o.alt='';o.src=face(a.id);Object.assign(o.style,{width:s+'px',height:s+'px',left:(r.left+r.width/2-s/2)+'px',top:(r.top+r.height/2-s/2)+'px'});
+  document.body.append(o);setTimeout(()=>o.remove(),1300);}
 function celebrate(title,sub){
   document.querySelector('.party')?.remove();
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const o=document.createElement('div');o.className='party';o.setAttribute('role','status');
-  o.innerHTML=`<canvas aria-hidden="true"></canvas><div class="cup"><div class="trophy" aria-hidden="true">🏆</div><h3>${title}</h3>${sub?`<p>${sub}</p>`:''}</div>`;
+  o.innerHTML=`<canvas aria-hidden="true"></canvas><div class="cup"><div class="trophy" aria-hidden="true">🏆</div><div class="laughs" aria-hidden="true">${shuffle(D.animals.filter(a=>a.face),3).map(a=>`<img src="${face(a.id)}" alt="">`).join('')}</div><h3>${title}</h3>${sub?`<p>${sub}</p>`:''}</div>`;
   document.body.append(o);fx.fanfare();
   const cv=o.querySelector('canvas'),g=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight;
   const COL=['#e9c46a','#e76f51','#2a9d8f','#f4a261','#8ab17d','#e63946','#457b9d','#ffffff'];
@@ -204,11 +212,60 @@ function splash(){
   document.documentElement.dir=t.dir;document.documentElement.lang=set().lang;document.title=t.name;
   $('#lang').onclick=e=>{e.stopPropagation();db.device.lang=set().lang==='ar'?'en':'ar';if(me())me().settings.lang=db.device.lang;persist();splash();};
   warmCache(p=>{$('#bar')&&($('#bar').style.width=Math.round(p*100)+'%');}).then(()=>{const m=$('#msg');if(!m)return;m.textContent=t.start;$('#bar').style.width='100%';
-    $('#board').style.cursor='pointer';$('#board').onclick=()=>{ac();fx.open();syncMusic();me()&&!guest?mainMenu(true):signIn();};});
+    $('#board').style.cursor='pointer';$('#board').onclick=()=>{ac();fx.open();syncMusic();gate();};});
 }
+/* ---------------- the Google account: free week, then paid access set from the Mishkat admin panel (js/account.js) ---------------- */
+const dateStr=s=>new Date(s).toLocaleDateString(set().lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+const daysLeft=s=>Math.max(1,Math.ceil((Date.parse(s)-Date.now())/864e5));
+function acctNote(){const t=L();if(acct.state==='trial')return t.trialLeft(daysLeft(acct.trial_ends_at));if(acct.state==='paid')return t.paidTill(dateStr(acct.paid_until));return '';}
+async function gate(){
+  status(L().checking);acct=await ACCT.status();
+  if(acct.state==='trial'||acct.state==='paid'){setAccess(true);if(guest?.id==='guest')guest=null;me()&&!guest?mainMenu(true):signIn();}
+  else{setAccess(false);accountScreen();}
+}
+// prices from animals_pricing, with the discount when today is inside its days
+function priceBox(pr){
+  const t=L();if(!pr||(pr.month_price==null&&pr.year_price==null))return `<p class="note">${t.noPrice}</p>`;
+  const today=new Date().toISOString().slice(0,10),on=pr.discount_percent>0&&pr.discount_from&&pr.discount_to&&today>=pr.discount_from&&today<=pr.discount_to;
+  const cur=esc(pr.currency||''),fin=v=>Math.round(on?v*(1-pr.discount_percent/100):v);
+  // each plan is a button: picking one puts its amount on the InstaPay card
+  const row=(v,lbl,sel)=>v==null?'':`<button class="price ${sel?'sel':''}" data-amt="${fin(v)}" aria-pressed="${!!sel}"><span>${lbl}</span><b>${on?`<s>${(+v).toLocaleString('en')}</s> `:''}${fin(v).toLocaleString('en')} ${cur}</b></button>`;
+  const first=pr.month_price??pr.year_price;
+  return `${on?`<div class="pdisc">${t.disc(+pr.discount_percent,dateStr(pr.discount_to+'T12:00:00'))}</div>`:''}${row(pr.month_price,t.pMonth,pr.month_price!=null)}${row(pr.year_price,t.pYear,pr.month_price==null)}
+    ${pr.payment_info?`<p class="payinfo">${esc(pr.payment_info)}</p>`:''}
+    <div class="instapay"><div class="ip-via">${t.ipVia}</div><div class="ip-name">InstaPay</div>
+      <div class="ip-amount">${t.ipAmount}: <b id="ipAmt">${fin(first).toLocaleString('en')}</b> ${cur}</div>
+      <div class="ip-qr"><img src="icons/instapay-qr.svg" alt="QR InstaPay"></div>
+      <div class="ip-addr" dir="ltr">${IP_ADDR}</div>
+      <div class="ip-btns"><a class="btn primary" href="${IP_URL}" target="_blank" rel="noopener noreferrer">${t.ipPay} ↗</a><button class="btn" id="ipCopy">${t.ipCopy}</button></div>
+      <small>${t.ipScan}</small></div>
+    <p class="note" style="margin:0">${t.payAfter}</p>`;
+}
+// the same InstaPay account as «ميزانية البيت» and the Mishkat support page
+const IP_ADDR='moshen2026@instapay',IP_URL='https://ipn.eg/C/Q/moshen2026/instapay?ISIGN=23052603MEUCIQCB/caVkAj879K/uDiPj2rXI0mT+feDQupgvva37LHEvgIgfxEdjo/IOCdGlkMOQJPYHdv1MvuhF2Zzip2uxgTTn94=';
+function bindPay(){
+  $$('.dlg.acct .price').forEach(b=>b.onclick=()=>{fx.click();$$('.dlg.acct .price').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b);});$('#ipAmt').textContent=(+b.dataset.amt).toLocaleString('en');});
+  on('#ipCopy',()=>{const t=L(),b=$('#ipCopy'),done=()=>{b.textContent=t.ipCopied;setTimeout(()=>{if(b.isConnected)b.textContent=t.ipCopy;},1800);};
+    (navigator.clipboard?.writeText(IP_ADDR)||Promise.reject()).then(done,()=>{const x=Object.assign(document.createElement('textarea'),{value:IP_ADDR});document.body.append(x);x.select();try{document.execCommand('copy');}catch(e){}x.remove();done();});});
+}
+async function accountScreen(){
+  const t=L(),st=acct.state,pr=await ACCT.pricing();
+  const goGuest=()=>{setAccess(false);guest={id:'guest',name:t.guestName,avatar:'lion',settings:defSettings(),seen:[],games:{}};mainMenu(true);};
+  const head=st==='expired'?t.expiredT:st==='blocked'?t.blockedT:t.acctT;
+  const msg=st==='expired'?`<p style="margin:0">${t.expired(`<b dir="ltr">${esc(acct.email)}</b>`)}</p>${priceBox(pr)}`
+    :st==='blocked'?`<p style="margin:0">${t.blocked(`<b dir="ltr">${esc(acct.email)}</b>`)}</p>`
+    :`<p style="margin:0;font-size:19px">${t.gWhy(pr?.trial_days??7)}</p>${acct.error?`<p class="note" style="color:#b42626;margin:0">${t.signErr}${esc(acct.error)}</p>`:''}`;
+  frame({plates:[t.name,head],body:`<div class="dlg acct"><h3>${head}</h3><div class="pad">${msg}
+    <div class="row" style="justify-content:center">${st==='none'?`<button class="btn primary" id="gIn">${I.user} ${t.gIn}</button>`:`<button class="btn primary" id="gRe">${t.recheck}</button><button class="btn" id="gOther">${t.otherAcct}</button>`}
+      <button class="btn" id="guest">${t.guestLim(D.animals.filter(a=>FREE.has(a.id)).length)}</button></div>
+    <div class="row" style="justify-content:center"><button class="btn" id="lang">${I.globe} ${t.lang}</button><button class="btn" id="exit">${I.exit} ${t.exit}</button></div></div></div>`});
+  bindPay();on('#gIn',ACCT.signIn);on('#gRe',gate);on('#gOther',()=>{ACCT.signOut();ACCT.signIn();});on('#guest',goGuest);
+  on('#lang',()=>{db.device.lang=set().lang==='ar'?'en':'ar';persist();accountScreen();});on('#exit',()=>exitGame(accountScreen));
+}
+
 /* download every picture/sound/clip once so the game works offline */
 async function warmCache(progress){
-  const urls=[...ALL.map(a=>img(a.id)),...ALL.filter(a=>a.face).map(a=>face(a.id)),...Object.keys(D.av||{}).map(ambUrl),...SOUNDED.map(a=>`media/snd/${a.id}.mp3?v=${D.mv[a.id]||1}`),...ALL.filter(a=>a.vid).map(a=>`media/vid/${a.id}.mp4?v=${D.mv[a.id]||1}`)];
+  const A=D.animals,urls=[...A.map(a=>img(a.id)),...A.filter(a=>a.face).map(a=>face(a.id)),...Object.keys(D.av||{}).map(ambUrl),...A.filter(a=>a.snd).map(a=>`media/snd/${a.id}.mp3?v=${D.mv[a.id]||1}`),...A.filter(a=>a.vid).map(a=>`media/vid/${a.id}.mp4?v=${D.mv[a.id]||1}`)];
   if(!('caches' in window)){progress(1);return;}
   let c;try{c=await caches.open('wadi-media');}catch(e){progress(1);return;}
   const have=new Set((await c.keys()).map(r=>new URL(r.url).pathname+new URL(r.url).search));
@@ -224,13 +281,16 @@ async function warmCache(progress){
 
 /* ---------------- sign-in (a classic dialog) ---------------- */
 function signIn(){
+  if(!full)return accountScreen();
   const t=L();let sel=db.current&&db.players.some(p=>p.id===db.current)?db.current:db.players[0]?.id;
   const render=()=>{
     frame({plates:[t.name,t.who],body:`<div class="dlg"><h3><span>${t.who}</span>${I.user.replace('<svg','<svg style="width:22px;height:22px;filter:invert(1)"')}</h3><div class="pad">
       <div style="font-weight:700">${t.players}</div>
       <div class="list" id="plist">${db.players.length?db.players.map(p=>`<button data-id="${p.id}" class="${p.id===sel?'sel':''}"><img src="${face(p.avatar)}" alt=""><span>${esc(p.name)}<small>${starsOf(p)} ★</small></span></button>`).join(''):`<p class="note" style="padding:8px">${t.noPlayers}</p>`}</div>
       <div class="row"><button class="btn primary" id="go" ${sel?'':'disabled'}>${t.enter}</button><button class="btn" id="new">${t.newp}</button><button class="btn" id="guest">${t.guest}</button><button class="btn" id="del" ${sel?'':'disabled'}>${t.del}</button></div>
-      <div class="row"><button class="btn" id="lang">${I.globe} ${t.lang}</button><button class="btn" id="exit">${I.exit} ${t.exit}</button></div></div></div>`});
+      <div class="row"><button class="btn" id="lang">${I.globe} ${t.lang}</button><button class="btn" id="exit">${I.exit} ${t.exit}</button></div>
+      ${acct.email?`<p class="note" style="margin:0">${t.acctAs} <b dir="ltr">${esc(acct.email)}</b> · ${acctNote()}${acct.offline?' '+t.offline:''} <button class="btn" id="gOut">${t.gOut}</button></p>`:''}</div></div>`});
+    on('#gOut',()=>{ACCT.signOut();acct={state:'none'};guest=null;setAccess(false);accountScreen();});
     $$('#plist button').forEach(b=>{b.onclick=()=>{fx.click();sel=b.dataset.id;render();};b.ondblclick=()=>enter(b.dataset.id);});
     on('#go',()=>enter(sel));on('#new',newForm);on('#guest',()=>{guest={id:'guest',name:t.guestName,avatar:'lion',settings:defSettings(),seen:[],games:{}};mainMenu(true);});
     on('#del',()=>{const p=db.players.find(x=>x.id===sel);if(p&&confirm(t.delAsk(p.name))){db.players=db.players.filter(x=>x!==p);if(db.current===p.id)db.current=null;persist();sel=db.players[0]?.id;render();}});
@@ -260,7 +320,8 @@ function mainMenu(greet){
       <button class="big" id="mGames"><span class="art xo"><span>${I.x}</span><span><img src="${img(g[0].id)}" alt=""></span><span>${I.o}</span><span><img src="${img(g[1].id)}" alt=""></span><span>${I.x}</span><span>${I.o}</span><span>${I.o}</span><span><img src="${img(g[2].id)}" alt=""></span><span>${I.x}</span></span>${t.games}</button>
     </div>`,
     tools:tb('tStats','trophy',t.stats)+tb('tSet','gear',t.settings)+tb('tLang','globe',t.lang)+tb('tBg',BG_ICON[bgMode()],bgTip())+'<span class="grow"></span>'+tb('tUser','user',t.switchp)+tb('tExit','exit',t.exit),
-    status:`<span class="who"><img src="${face(p.avatar)}" alt="">${esc(p.name)}</span>`});
+    status:`<span class="who"><img src="${face(p.avatar)}" alt="">${esc(p.name)}</span>${full?(acctNote()?` · <small>${acctNote()}</small>`:''):` · ${t.guestNote} <button class="btn" id="tAll">${t.openAll}</button>`}`});
+  on('#tAll',()=>{stopTalk();accountScreen();});
   on('#mFacts',()=>catalog());on('#mGames',()=>gamesMenu());on('#tSet',settings);on('#tStats',stats);on('#tUser',()=>{stopTalk();signIn();});on('#tExit',()=>exitGame(()=>mainMenu()));
   on('#tLang',()=>{const s=set();s.lang=s.lang==='ar'?'en':'ar';db.device.lang=s.lang;persist();mainMenu();});
   if(greet)say(line('welcome'),line('choose'));
@@ -313,7 +374,7 @@ function gamesMenu(){
     return `<button class="tile" data-g="${g.id}"><span class="mini">${cells}<span class="badge">${badge}</span></span>${t[g.t]}<small>${best?'★'.repeat(best):'&nbsp;'}</small></button>`;};
   frame({plates:[t.gamesT],body:`<div class="tiles">${GAMES.map(mini).join('')}</div>`,
     tools:homeTools()+tb('tFacts','book',t.facts),
-    status:`${lineH([line('gamesIntro')])} ${t.size}: <span class="seg" role="group"><button aria-pressed="${size===9}" data-s="9">${t.easy}</button><button aria-pressed="${size===16}" data-s="16">${t.hard}</button></span>`});
+    status:`${lineH([line('gamesIntro')])} ${full?`${t.size}: <span class="seg" role="group"><button aria-pressed="${size===9}" data-s="9">${t.easy}</button><button aria-pressed="${size===16}" data-s="16">${t.hard}</button></span>`:''}`});
   $$('.tile').forEach(b=>b.onclick=()=>{fx.open();play(b.dataset.g);});
   $$('.seg button').forEach(b=>b.onclick=()=>{fx.click();p.size=+b.dataset.s;if(!guest)persist();gamesMenu();});
   on('#tHome',()=>mainMenu());on('#tFacts',()=>catalog());
@@ -323,7 +384,7 @@ function play(id){if(id[0]==='x')xo(id.slice(1));else solo(id);}
 
 /* ---------------- solo games: names, sounds, memory ---------------- */
 function solo(kind){
-  const t=L(),lang=set().lang,n=me().size||9,cols=n===16?4:3;
+  const t=L(),lang=set().lang,n=full?(me().size||9):9,cols=n===16?4:3;
   const pool=kind==='sounds'?SOUNDED:ALL,pics=shuffle(pool,n),order=shuffle(pics);
   let k=0,tries=0,hints=0,found=new Set(),phase=kind==='memory'?'study':'play',busy=false,promptH='';
   const title={names:'gNames',sounds:'gSounds',memory:'gMemory'}[kind];
@@ -343,7 +404,7 @@ function solo(kind){
     if(kind==='memory'){b.innerHTML=`<img src="${img(a.id)}" alt="">`;setTimeout(()=>{if(!found.has(a.id))b.innerHTML=`<span class="num">${i+1}</span>`;},1200);}}
   function pick(i,b){if(phase!=='play'||busy)return;const a=pics[i];tries++;
     if(a!==target()){fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');const w=anyLine('wrong');status(`<span style="color:var(--found)">${lineH([w])}</span> — ${promptH}`);say(w);return;}
-    found.add(a.id);fx.good();b.classList.add('found');b.disabled=true;if(kind==='memory')b.innerHTML=`<img src="${img(a.id)}" alt="">`;b.classList.remove('cover');
+    found.add(a.id);fx.good();popFace(a,b);b.classList.add('found');b.disabled=true;if(kind==='memory')b.innerHTML=`<img src="${img(a.id)}" alt="">`;b.classList.remove('cover');
     k++;const c=cheer();status(lineH([c]));busy=true;
     if(k===n){finish();return;}
     say(c).then(()=>{busy=false;ask();});}
@@ -395,7 +456,7 @@ function xo(kind){
     if(opts[k].id!==a.id){busy=true;fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');
       turn=turn==='x'?'o':'x';
       talk(head(),anyLine('xoLost')).then(()=>{busy=false;if(!over)prompt();});return;}
-    cells[sel]=turn;fx.good();sel=-1;opts=[];
+    popFace(a,$(`#grid [data-i="${sel}"]`));cells[sel]=turn;fx.good();sel=-1;opts=[];
     const win=LINES.find(l=>l.every(j=>cells[j]===turn));
     if(win||cells.every(Boolean)){over=true;if(win)xoScore[turn]++;draw();if(win)win.forEach(j=>$(`#grid [data-i="${j}"]`).classList.add('win'));
       if(win)celebrate(t.congrats,`${sym(turn)} ${t.xoWin(esc(names[turn]))}`);else fx.win();

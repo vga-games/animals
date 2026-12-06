@@ -244,3 +244,26 @@ button{font:inherit;color:inherit}
 @keyframes partyBounce{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-16px) rotate(6deg)}}
 /* start screen faces on a phone: two rows of three */
 @media (max-width:520px){.parade{max-width:270px;margin-inline:auto}.parade img{width:76px}}
+/* Google account screen: plans and payment */
+.dlg.acct .pad{gap:12px}
+.dlg.acct .price{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;border:2px solid var(--parchLine);border-radius:12px;background:#f8fcef;font-weight:700}
+.dlg.acct .price b{font-size:22px;color:var(--woodLo)}.dlg.acct .price s{color:var(--muted);font-size:16px}
+.dlg.acct .pdisc{align-self:center;background:#b42626;color:#fff;border-radius:999px;padding:3px 14px;font-weight:700}
+.dlg.acct .payinfo{white-space:pre-line;margin:0;padding:10px 12px;border:2px dashed var(--parchLine);border-radius:12px}
+.dlg.acct button.price{font:inherit;font-weight:700;color:inherit;cursor:pointer;width:100%}
+.dlg.acct button.price.sel{border-color:var(--woodLo);box-shadow:0 0 0 2px var(--woodLo) inset;background:#eaf5d6}
+/* InstaPay card, as in «ميزانية البيت» */
+.instapay{display:grid;justify-items:center;gap:8px;text-align:center;padding:16px;border-radius:16px;background:#f7f1e3;color:#0b1d3f;border:1px solid #e7dcc2}
+.ip-via{font-weight:700;color:#8a6a22;font-size:.9rem}.ip-name{font:800 2rem/1 Arial,sans-serif}.ip-amount b{font-size:1.3rem}
+.ip-qr{width:200px;height:200px;max-width:70vw;max-height:70vw;background:#fff;border-radius:16px;padding:10px}.ip-qr img{width:100%;height:100%;display:block}
+.ip-addr{background:#0b1d3f;color:#d9b15c;font:800 1.15rem/1.2 Arial,sans-serif;padding:10px 16px;border-radius:12px;max-width:100%;overflow-wrap:anywhere}
+.ip-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.instapay .btn.primary{background:#d9b15c;color:#0b1d3f;border-color:#d9b15c;text-decoration:none}
+.instapay small{color:#636b80}
+/* the owner's laughing faces: a pop on a right answer, and a row of them when someone wins */
+.popface{position:fixed;z-index:60;border-radius:50%;border:4px solid #fff;box-shadow:0 6px 18px #0006;pointer-events:none;animation:popface 1.3s ease-out forwards}
+@keyframes popface{0%{transform:scale(.2) rotate(-12deg);opacity:0}18%{transform:scale(1.12) rotate(4deg);opacity:1}30%{transform:scale(1) rotate(0)}75%{opacity:1;transform:scale(1) translateY(0)}100%{opacity:0;transform:scale(.9) translateY(-30px)}}
+.party .laughs{display:flex;justify-content:center;gap:10px;margin:6px 0}
+.party .laughs img{width:76px;height:76px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 12px #0005;animation:laugh .7s ease-in-out infinite alternate}
+.party .laughs img:nth-child(2){animation-delay:.23s}.party .laughs img:nth-child(3){animation-delay:.46s}
+@keyframes laugh{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-10px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.popface,.party .laughs img{animation:none}.popface{opacity:1}}
