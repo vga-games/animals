@@ -44,5 +44,23 @@ async function pricing(){
 }
 function signIn(){location.href=SB+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname);}
 function signOut(){const t=ses?.at;if(t)fetch(SB+'/auth/v1/logout',{method:'POST',headers:H(t)}).catch(()=>{});ses=null;put(SK,null);put(CK,null);}
-return {status,pricing,signIn,signOut,signedIn:()=>!!ses};
+// messages to the Mishkat admin, with a photo of the payment receipt (supabase/animals-messages.sql)
+const rpc=async(name,body={})=>{const t=await token();if(!t)throw new Error('signin');
+  const r=await fetch(SB+'/rest/v1/rpc/'+name,{method:'POST',headers:H(t),body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j?.message||String(r.status));return j;};
+const uid=t=>{try{return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub;}catch(e){return null;}};
+// the photo is made smaller first (longest side 1600px, JPEG), so it uploads fast on a phone
+async function shrink(file){const bmp=await createImageBitmap(file).catch(()=>null);if(!bmp)return file;
+  const k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.82));}
+async function sendMessage(body,plan,file){
+  let path=null;
+  if(file){const t=await token();if(!t)throw new Error('signin');const blob=await shrink(file);
+    path=`${uid(t)}/${Date.now()}.jpg`;
+    const r=await fetch(`${SB}/storage/v1/object/animals-receipts/${path}`,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'image/jpeg'},body:blob});
+    if(!r.ok)throw new Error((await r.json().catch(()=>({}))).message||'upload '+r.status);}
+  return rpc('animals_send_message',{p_body:body,p_plan:plan,p_receipt:path});
+}
+const myMessages=()=>rpc('animals_my_messages');
+return {status,pricing,signIn,signOut,signedIn:()=>!!ses,sendMessage,myMessages};
 })();

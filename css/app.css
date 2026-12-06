@@ -280,3 +280,10 @@ button{font:inherit;color:inherit}
 .dlg.acct details.prices{border:2px solid var(--parchLine);border-radius:12px;padding:6px 12px;background:#f8fcef}
 .dlg.acct details.prices summary{cursor:pointer;font-weight:800;color:var(--woodLo);padding:4px 0}
 .dlg.acct details.prices[open]{display:flex;flex-direction:column;gap:10px}
+/* writing to Mishkat */
+.msgbtn{align-self:center}
+.field textarea,.field select{font:inherit;font-weight:400;padding:10px;border:0;border-radius:3px;background:#fff;box-shadow:inset 1px 1px 0 #6f8f5a,inset -1px -1px 0 #fff;user-select:text;-webkit-user-select:text}
+.field input[type=file]{background:none;box-shadow:none;padding:4px 0}
+.rprev{max-width:min(260px,100%);max-height:220px;align-self:center;border-radius:10px;border:2px solid var(--parchLine)}
+#mList h4{margin:8px 0 4px}.mymsg{border:2px solid var(--parchLine);border-radius:10px;padding:6px 10px;margin:6px 0;background:#f8fcef}
+.mymsg p{margin:4px 0;white-space:pre-line}.mymsg .reply{color:var(--woodLo)}
