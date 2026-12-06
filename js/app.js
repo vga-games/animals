@@ -94,7 +94,7 @@ function ttsVoice(lang,kind){const vs=(window.speechSynthesis?.getVoices()||[]).
   const fem=/female|woman|zira|hoda|salma|zariyah|samantha|karen|victoria|susan|hazel|amira|laila|mariam|aria|jenny|sara|fiona|moira|tessa|amina|noura/i,male=/\bmale|david|mark|naayf|hamed|shakir|daniel|alex|fred|george|james|tarik|maged|guy|ryan|bassel|omar/i;
   const want=kind==='man'||kind==='boy'?male:fem;const eg=vs.filter(v=>/eg/i.test(v.lang)),nat=v=>/natural|online|neural/i.test(v.name)&&want.test(v.name);
   return (eg.find(nat)||vs.find(nat)||eg.find(v=>want.test(v.name))||vs.find(v=>want.test(v.name))||eg[0]||vs[0]);}
-function sayPiece(p,my){const s=set(),lang=s.lang,vol=s.vol.voice;if(!vol)return Promise.resolve();
+function sayPiece(p,my){const s={...set(),voice:'girl'},lang=s.lang,vol=s.vol.voice;if(!vol)return Promise.resolve();
   const rv=p.key&&recVoice(s.voice,lang,p.key);
   if(rv)return new Promise(r=>{const au=new Audio(`voices/${rv}/${lang}/${p.key}.mp3?v=${D.vv||1}`);au.volume=vol;talkAudio=au;au.onended=au.onerror=r;au.play().catch(r);});
   if(!window.speechSynthesis||!p.text)return Promise.resolve();
@@ -531,8 +531,6 @@ function settings(){
   const sl=(k,lab)=>`<label class="line">${lab}<input type="range" min="0" max="1" step="0.05" value="${s.vol[k]}" data-v="${k}"></label>`;
   frame({plates:[t.setT],body:`<div class="form">
       <div class="line">${s.lang==='ar'?'اللغة':'Language'}<span class="seg"><button data-l="ar" aria-pressed="${s.lang==='ar'}">العربية</button><button data-l="en" aria-pressed="${s.lang==='en'}">English</button></span></div>
-      <div><div style="font-weight:700;margin-bottom:6px">${t.voice}</div><div class="voices">${['boy','girl','man','woman'].map(v=>`<button data-voice="${v}" aria-pressed="${s.voice===v}">${I[v]}${t['v'+v[0].toUpperCase()+v.slice(1)]}</button>`).join('')}</div>
-        <p class="note">${t.ttsNote}</p></div>
       <div class="line">${t.bgT}<span class="seg">${['nature','music','off'].map(m=>`<button data-bg="${m}" aria-pressed="${bgMode()===m}">${t['bg'+m[0].toUpperCase()+m.slice(1)]}</button>`).join('')}</span></div>
       ${sl('voice',t.vVoice)}${sl('animal',t.vAnimal)}${sl('fx',t.vFx)}${sl('music',t.vMusic)}
       <button class="btn msgbtn" id="gMsg">✉️ ${t.msgBtn}</button>
@@ -541,7 +539,6 @@ function settings(){
     tools:homeTools()});
   const save=()=>{if(!guest)persist();};
   $$('[data-l]').forEach(b=>b.onclick=()=>{fx.click();s.lang=b.dataset.l;db.device.lang=s.lang;save();settings();});
-  $$('[data-voice]').forEach(b=>b.onclick=()=>{s.voice=b.dataset.voice;db.device.voice=s.voice;save();$$('[data-voice]').forEach(x=>x.setAttribute('aria-pressed',x===b));say(line('voiceTest'));});
   $$('[data-v]').forEach(r=>{r.oninput=()=>{s.vol[r.dataset.v]=+r.value;save();if(r.dataset.v==='music')syncMusic();};
     r.onchange=()=>{const k=r.dataset.v;if(k==='fx')fx.good();else if(k==='animal')playAnimal(BY.lion);else if(k==='voice')say(line('voiceTest'));};});
   $$('[data-bg]').forEach(b=>b.onclick=()=>{fx.click();s.bg=b.dataset.bg;db.device.bg=s.bg;save();syncMusic();$$('[data-bg]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
