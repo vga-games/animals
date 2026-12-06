@@ -267,3 +267,13 @@ button{font:inherit;color:inherit}
 .party .laughs img:nth-child(2){animation-delay:.23s}.party .laughs img:nth-child(3){animation-delay:.46s}
 @keyframes laugh{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-10px) rotate(6deg)}}
 @media (prefers-reduced-motion:reduce){.popface,.party .laughs img{animation:none}.popface{opacity:1}}
+/* Mishkat: the game logo, the maker's line and its mail */
+.glogo{width:min(120px,24vw);height:auto;filter:drop-shadow(0 4px 8px #0004);margin-bottom:-6px}
+.mkbrand{display:inline-flex;align-items:center;gap:8px;justify-content:center;color:var(--muted);font-size:14px;font-weight:700;text-decoration:none;margin-top:6px;align-self:center}
+.mkbrand img{width:24px;height:24px}.mkbrand:hover{color:var(--ink)}
+.mailline{margin:0;text-align:center;font-weight:700}.mkmail{color:var(--woodLo);font-weight:800}
+.aboutg{display:flex;gap:16px;align-items:center;border-bottom:2px solid var(--parchLine);padding-bottom:12px;margin-bottom:8px}
+.aboutg img{width:110px;height:110px;flex:none}.aboutg h3{margin:0;font-family:Lalezar,Cairo;font-weight:400;font-size:28px}.aboutg p{margin:4px 0}
+@media (max-width:520px){.aboutg{flex-direction:column;text-align:center}}
+.credits .aboutg{text-align:start;font-size:15px;overflow-wrap:anywhere}.credits .aboutg>div{min-width:0}.credits .mkbrand{flex-wrap:wrap}
+.credits{overflow-x:hidden}

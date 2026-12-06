@@ -199,16 +199,22 @@ function celebrate(title,sub){
   if(P.length)step();
   const close=()=>{cancelAnimationFrame(raf);o.remove();};o.onclick=close;setTimeout(close,5000);
 }
+/* ---------------- Mishkat, who makes the game ---------------- */
+const MK={mail:'mishkatapps@gmail.com',site:'https://mishkatapps.github.io/'};
+const brandH=()=>`<a class="mkbrand" href="${MK.site}" target="_blank" rel="noopener"><img src="icons/mishkat.svg" alt="">${L().brand}</a>`;
+// the payment mail, ready with the account email and the chosen plan
+const mailH=(plan='')=>{const t=L();return `<a class="mkmail" dir="ltr" href="mailto:${MK.mail}?subject=${encodeURIComponent(t.mailSubj)}&body=${encodeURIComponent(t.mailBody(acct.email||'',plan))}">✉️ ${MK.mail}</a>`;};
 /* ---------------- splash ---------------- */
 function splash(){
   const t=L();
   // round smiling faces cut for the start screen (media/face); an animal without one shows its normal picture
   const faced=ALL.filter(a=>a.face),pick=shuffle(faced.length>=6?faced:ALL,6);
   app.innerHTML=`<div class="win"><div class="inner"><div class="board splash" id="board" style="min-height:min(80svh,600px)">
-    <div class="logo">${t.name}<small>${t.tag}</small></div>
+    <img class="glogo" src="icons/logo.svg" alt=""><div class="logo">${t.name}<small>${t.tag}</small></div>
     <div class="parade">${pick.map(a=>`<img src="${a.face?`media/face/${a.id}.jpg?v=${D.mv[a.id]||1}`:img(a.id)}" alt="">`).join('')}</div>
     <div class="bar" aria-hidden="true"><i id="bar"></i></div><div id="msg" style="font-weight:700">${t.loading}</div>
-    <button class="btn" id="lang">${I.globe} ${t.lang}</button></div></div></div>`;
+    <button class="btn" id="lang">${I.globe} ${t.lang}</button>${brandH()}</div></div></div>`;
+  $('.mkbrand').onclick=e=>e.stopPropagation();
   document.documentElement.dir=t.dir;document.documentElement.lang=set().lang;document.title=t.name;
   $('#lang').onclick=e=>{e.stopPropagation();db.device.lang=set().lang==='ar'?'en':'ar';if(me())me().settings.lang=db.device.lang;persist();splash();};
   warmCache(p=>{$('#bar')&&($('#bar').style.width=Math.round(p*100)+'%');}).then(()=>{const m=$('#msg');if(!m)return;m.textContent=t.start;$('#bar').style.width='100%';
@@ -239,26 +245,34 @@ function priceBox(pr){
       <div class="ip-addr" dir="ltr">${IP_ADDR}</div>
       <div class="ip-btns"><a class="btn primary" href="${IP_URL}" target="_blank" rel="noopener noreferrer">${t.ipPay} ↗</a><button class="btn" id="ipCopy">${t.ipCopy}</button></div>
       <small>${t.ipScan}</small></div>
-    <p class="note" style="margin:0">${t.payAfter}</p>`;
+    <p class="note" style="margin:0">${t.payAfter}</p><p class="mailline">${t.mailTo}: <span id="mkMail">${mailH(pr.month_price!=null?t.pMonth:t.pYear)}</span></p>`;
 }
 // the same InstaPay account as «ميزانية البيت» and the Mishkat support page
 const IP_ADDR='moshen2026@instapay',IP_URL='https://ipn.eg/C/Q/moshen2026/instapay?ISIGN=23052603MEUCIQCB/caVkAj879K/uDiPj2rXI0mT+feDQupgvva37LHEvgIgfxEdjo/IOCdGlkMOQJPYHdv1MvuhF2Zzip2uxgTTn94=';
 function bindPay(){
-  $$('.dlg.acct .price').forEach(b=>b.onclick=()=>{fx.click();$$('.dlg.acct .price').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b);});$('#ipAmt').textContent=(+b.dataset.amt).toLocaleString('en');});
+  $$('.dlg.acct .price').forEach(b=>b.onclick=()=>{fx.click();$$('.dlg.acct .price').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b);});$('#ipAmt').textContent=(+b.dataset.amt).toLocaleString('en');const m=$('#mkMail');if(m)m.innerHTML=mailH(b.querySelector('span').textContent);});
   on('#ipCopy',()=>{const t=L(),b=$('#ipCopy'),done=()=>{b.textContent=t.ipCopied;setTimeout(()=>{if(b.isConnected)b.textContent=t.ipCopy;},1800);};
     (navigator.clipboard?.writeText(IP_ADDR)||Promise.reject()).then(done,()=>{const x=Object.assign(document.createElement('textarea'),{value:IP_ADDR});document.body.append(x);x.select();try{document.execCommand('copy');}catch(e){}x.remove();done();});});
 }
+// during the free week (or near the end of a subscription): the prices and the InstaPay card, then back to the game
+async function subscribeScreen(){
+  const t=L(),pr=await ACCT.pricing();
+  frame({plates:[t.name,t.subT],body:`<div class="dlg acct"><h3>${t.subT}</h3><div class="pad"><p style="margin:0">${t.acctAs} <b dir="ltr">${esc(acct.email||'')}</b> · ${acctNote()}</p>${priceBox(pr)}
+    <div class="row" style="justify-content:center"><button class="btn primary" id="gBack">${t.backGame}</button></div>${brandH()}</div></div>`,tools:homeTools()});
+  bindPay();on('#gBack',()=>mainMenu());on('#tHome',()=>mainMenu());
+}
+const subBtn=()=>{const t=L();if(acct.state==='trial')return t.subNow;if(acct.state==='paid'&&acct.paid_until&&daysLeft(acct.paid_until)<=14)return t.renew;return '';};
 async function accountScreen(){
   const t=L(),st=acct.state,pr=await ACCT.pricing();
   const goGuest=()=>{setAccess(false);guest={id:'guest',name:t.guestName,avatar:'lion',settings:defSettings(),seen:[],games:{}};mainMenu(true);};
   const head=st==='expired'?t.expiredT:st==='blocked'?t.blockedT:t.acctT;
   const msg=st==='expired'?`<p style="margin:0">${t.expired(`<b dir="ltr">${esc(acct.email)}</b>`)}</p>${priceBox(pr)}`
-    :st==='blocked'?`<p style="margin:0">${t.blocked(`<b dir="ltr">${esc(acct.email)}</b>`)}</p>`
+    :st==='blocked'?`<p style="margin:0">${t.blocked(`<b dir="ltr">${esc(acct.email)}</b>`)}</p><p class="mailline">${t.contact}: ${mailH()}</p>`
     :`<p style="margin:0;font-size:19px">${t.gWhy(pr?.trial_days??7)}</p>${acct.error?`<p class="note" style="color:#b42626;margin:0">${t.signErr}${esc(acct.error)}</p>`:''}`;
   frame({plates:[t.name,head],body:`<div class="dlg acct"><h3>${head}</h3><div class="pad">${msg}
     <div class="row" style="justify-content:center">${st==='none'?`<button class="btn primary" id="gIn">${I.user} ${t.gIn}</button>`:`<button class="btn primary" id="gRe">${t.recheck}</button><button class="btn" id="gOther">${t.otherAcct}</button>`}
       <button class="btn" id="guest">${t.guestLim(D.animals.filter(a=>FREE.has(a.id)).length)}</button></div>
-    <div class="row" style="justify-content:center"><button class="btn" id="lang">${I.globe} ${t.lang}</button><button class="btn" id="exit">${I.exit} ${t.exit}</button></div></div></div>`});
+    <div class="row" style="justify-content:center"><button class="btn" id="lang">${I.globe} ${t.lang}</button><button class="btn" id="exit">${I.exit} ${t.exit}</button></div>${brandH()}</div></div>`});
   bindPay();on('#gIn',ACCT.signIn);on('#gRe',gate);on('#gOther',()=>{ACCT.signOut();ACCT.signIn();});on('#guest',goGuest);
   on('#lang',()=>{db.device.lang=set().lang==='ar'?'en':'ar';persist();accountScreen();});on('#exit',()=>exitGame(accountScreen));
 }
@@ -320,8 +334,8 @@ function mainMenu(greet){
       <button class="big" id="mGames"><span class="art xo"><span>${I.x}</span><span><img src="${img(g[0].id)}" alt=""></span><span>${I.o}</span><span><img src="${img(g[1].id)}" alt=""></span><span>${I.x}</span><span>${I.o}</span><span>${I.o}</span><span><img src="${img(g[2].id)}" alt=""></span><span>${I.x}</span></span>${t.games}</button>
     </div>`,
     tools:tb('tStats','trophy',t.stats)+tb('tSet','gear',t.settings)+tb('tLang','globe',t.lang)+tb('tBg',BG_ICON[bgMode()],bgTip())+'<span class="grow"></span>'+tb('tUser','user',t.switchp)+tb('tExit','exit',t.exit),
-    status:`<span class="who"><img src="${face(p.avatar)}" alt="">${esc(p.name)}</span>${full?(acctNote()?` · <small>${acctNote()}</small>`:''):` · ${t.guestNote} <button class="btn" id="tAll">${t.openAll}</button>`}`});
-  on('#tAll',()=>{stopTalk();accountScreen();});
+    status:`<span class="who"><img src="${face(p.avatar)}" alt="">${esc(p.name)}</span>${full?(acctNote()?` · <small>${acctNote()}</small>`:'')+(subBtn()?` <button class="btn" id="tSub">${subBtn()}</button>`:''):` · ${t.guestNote} <button class="btn" id="tAll">${t.openAll}</button>`}`});
+  on('#tAll',()=>{stopTalk();accountScreen();});on('#tSub',()=>{stopTalk();subscribeScreen();});
   on('#mFacts',()=>catalog());on('#mGames',()=>gamesMenu());on('#tSet',settings);on('#tStats',stats);on('#tUser',()=>{stopTalk();signIn();});on('#tExit',()=>exitGame(()=>mainMenu()));
   on('#tLang',()=>{const s=set();s.lang=s.lang==='ar'?'en':'ar';db.device.lang=s.lang;persist();mainMenu();});
   if(greet)say(line('welcome'),line('choose'));
@@ -478,8 +492,9 @@ function settings(){
         <p class="note">${t.ttsNote}</p></div>
       <div class="line">${t.bgT}<span class="seg">${['nature','music','off'].map(m=>`<button data-bg="${m}" aria-pressed="${bgMode()===m}">${t['bg'+m[0].toUpperCase()+m.slice(1)]}</button>`).join('')}</span></div>
       ${sl('voice',t.vVoice)}${sl('animal',t.vAnimal)}${sl('fx',t.vFx)}${sl('music',t.vMusic)}
-      <div class="row"><button class="btn" id="cr">${t.credits}</button><button class="btn" id="upd">${I.renew} ${t.checkUpd}</button></div>
-      <p class="note" style="text-align:center">${t.version} ${D.version}</p></div>`,
+      <p class="mailline">${t.contact}: ${mailH()}</p>
+      <div class="row"><button class="btn" id="cr">${t.about}</button><button class="btn" id="upd">${I.renew} ${t.checkUpd}</button></div>
+      <p class="note" style="text-align:center">${t.version} ${D.version}</p>${brandH()}</div>`,
     tools:homeTools()});
   const save=()=>{if(!guest)persist();};
   $$('[data-l]').forEach(b=>b.onclick=()=>{fx.click();s.lang=b.dataset.l;db.device.lang=s.lang;save();settings();});
@@ -497,7 +512,9 @@ function stats(){
   on('#tHome',()=>mainMenu());
 }
 function credits(){
-  const t=L();frame({plates:[t.credits],body:`<div class="credits">${ALL.map(a=>`<p><b>${esc(a.en)}</b> — ${['img','face','snd','vid'].filter(k=>a.src[k]).map(k=>`${({img:'Photo',face:'Face photo',snd:'Sound',vid:'Video'})[k]}: ${a.src[k].page?`<a href="${a.src[k].page}" target="_blank" rel="noopener">${esc(a.src[k].by)}</a>, ${esc(a.src[k].lic)}`:esc(a.src[k].by)}`).join(' · ')}</p>`).join('')}
+  const t=L();frame({plates:[t.about],body:`<div class="credits"><div class="aboutg" dir="${t.dir}"><img src="icons/logo.svg" alt=""><div><h3>${t.name}</h3><p>${t.aboutTxt}</p>
+      <p>${brandH()}</p><p><a href="${MK.site}" target="_blank" rel="noopener">🌐 ${t.mkSite}</a> · ${t.contact}: ${mailH()}</p></div></div>
+    <h3>${t.creditsH}</h3>${D.animals.map(a=>`<p><b>${esc(a.en)}</b> — ${['img','face','snd','vid'].filter(k=>a.src[k]).map(k=>`${({img:'Photo',face:'Face photo',snd:'Sound',vid:'Video'})[k]}: ${a.src[k].page?`<a href="${a.src[k].page}" target="_blank" rel="noopener">${esc(a.src[k].by)}</a>, ${esc(a.src[k].lic)}`:esc(a.src[k].by)}`).join(' · ')}</p>`).join('')}
     <p>Media from Wikimedia Commons, Freesound and YouTube (Creative Commons and public-domain works). Pictures, sounds and clips were resized and trimmed for the game.</p></div>`,tools:homeTools()+tb('tSet','gear',t.settings)});
   on('#tHome',()=>mainMenu());on('#tSet',settings);
 }
