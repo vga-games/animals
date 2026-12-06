@@ -215,7 +215,7 @@ async function messageScreen(back){
     on('#gIn',ACCT.signIn);on('#mBack',back);return;}
   frame({plates:[t.name,t.msgT],body:`<div class="dlg acct"><h3>${t.msgT}</h3><div class="pad">
     <p style="margin:0">${t.acctAs} <b dir="ltr">${esc(acct.email)}</b></p>
-    <label class="field">${t.msgPlan}<select id="mPlan"><option>${t.pMonth}</option><option>${t.pYear}</option><option value="">${t.msgOther}</option></select></label>
+    <label class="field">${t.msgPlan}<select id="mPlan">${Array.from({length:12},(_,i)=>`<option value="${S.ar.months(i+1)}"${i+1===payN?' selected':''}>${t.months(i+1)}</option>`).join('')}<option value="">${t.msgOther}</option></select></label>
     <label class="field">${t.msgBody}<textarea id="mBody" rows="4" maxlength="2000" placeholder="${t.msgPh}"></textarea></label>
     <label class="field">${t.receipt}<input type="file" id="mFile" accept="image/*"></label><img id="mPrev" class="rprev" alt="" hidden>
     <div class="row" style="justify-content:center"><button class="btn primary" id="mSend">${t.send}</button>${backBtn}</div>
@@ -267,9 +267,9 @@ function priceBox(pr){
   const today=new Date().toISOString().slice(0,10),on=pr.discount_percent>0&&pr.discount_from&&pr.discount_to&&today>=pr.discount_from&&today<=pr.discount_to;
   const cur=esc(pr.currency||''),fin=v=>Math.round(on?v*(1-pr.discount_percent/100):v);
   // each plan is a button: picking one puts its amount on the InstaPay card
-  const row=(v,lbl,sel)=>v==null?'':`<button class="price ${sel?'sel':''}" data-amt="${fin(v)}" aria-pressed="${!!sel}"><span>${lbl}</span><b>${on?`<s>${(+v).toLocaleString('en')}</s> `:''}${fin(v).toLocaleString('en')} ${cur}</b></button>`;
+  const row=(v,lbl,sel,k)=>v==null?'':`<button class="price ${sel?'sel':''}" data-k="${k}" data-amt="${fin(v)}" aria-pressed="${!!sel}"><span>${lbl}</span><b>${on?`<s>${(+v).toLocaleString('en')}</s> `:''}${fin(v).toLocaleString('en')} ${cur}</b></button>`;
   const first=pr.month_price??pr.year_price;
-  return `${on?`<div class="pdisc">${t.disc(+pr.discount_percent,dateStr(pr.discount_to+'T12:00:00'))}</div>`:''}${row(pr.month_price,t.pMonth,pr.month_price!=null)}${row(pr.year_price,t.pYear,pr.month_price==null)}
+  return `${on?`<div class="pdisc">${t.disc(+pr.discount_percent,dateStr(pr.discount_to+'T12:00:00'))}</div>`:''}${row(pr.month_price,t.pMonth,pr.month_price!=null,'m')}${pr.month_price!=null?`<div class="mcount"><span>${t.mCount}</span><button class="btn" id="mMinus" aria-label="-">−</button><b id="mN">${t.months(1)}</b><button class="btn" id="mPlus" aria-label="+">+</button></div>`:''}${row(pr.year_price,t.pYear,pr.month_price==null,'y')}
     ${pr.payment_info?`<p class="payinfo">${esc(pr.payment_info)}</p>`:''}
     <div class="instapay"><div class="ip-via">${t.ipVia}</div><div class="ip-name">InstaPay</div>
       <div class="ip-amount">${t.ipAmount}: <b id="ipAmt">${fin(first).toLocaleString('en')}</b> ${cur}</div>
@@ -282,9 +282,18 @@ function priceBox(pr){
 }
 // the same InstaPay account as «ميزانية البيت» and the Mishkat support page
 const IP_ADDR='moshen2026@instapay',IP_URL='https://ipn.eg/C/Q/moshen2026/instapay?ISIGN=23052603MEUCIQCB/caVkAj879K/uDiPj2rXI0mT+feDQupgvva37LHEvgIgfxEdjo/IOCdGlkMOQJPYHdv1MvuhF2Zzip2uxgTTn94=';
+// how many months the player is paying for (12 = the yearly plan); the message form starts from it
+let payN=1;
 function bindPay(back){
+  const t=L(),mb=$('.dlg.acct .price[data-k="m"]'),yb=$('.dlg.acct .price[data-k="y"]');payN=mb?1:12;
   on('#gMsg',()=>messageScreen(back));
-  $$('.dlg.acct .price').forEach(b=>b.onclick=()=>{fx.click();$$('.dlg.acct .price').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b);});$('#ipAmt').textContent=(+b.dataset.amt).toLocaleString('en');const m=$('#mkMail');if(m)m.innerHTML=mailH(b.querySelector('span').textContent);});
+  const pick=b=>{$$('.dlg.acct .price').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b);});
+    const y=b.dataset.k==='y',n=y?12:payN,amt=y?+b.dataset.amt:+b.dataset.amt*n;if(y)payN=12;
+    $('#ipAmt').textContent=amt.toLocaleString('en');const m=$('#mkMail');if(m)m.innerHTML=mailH(y?t.pYear:t.months(n));};
+  $$('.dlg.acct .price').forEach(b=>b.onclick=()=>{fx.click();if(b===mb&&payN>=12)payN=1;if(b===mb)$('#mN').textContent=t.months(payN);pick(b);});
+  // the month stepper: up to 11 months, or 12 when there is no yearly price
+  const step=d=>{fx.click();const top=yb?11:12;payN=Math.max(1,Math.min(top,(payN>=12&&yb?1:payN)+d));$('#mN').textContent=t.months(payN);pick(mb);};
+  on('#mMinus',()=>step(-1));on('#mPlus',()=>step(1));
   on('#ipCopy',()=>{const t=L(),b=$('#ipCopy'),done=()=>{b.textContent=t.ipCopied;setTimeout(()=>{if(b.isConnected)b.textContent=t.ipCopy;},1800);};
     (navigator.clipboard?.writeText(IP_ADDR)||Promise.reject()).then(done,()=>{const x=Object.assign(document.createElement('textarea'),{value:IP_ADDR});document.body.append(x);x.select();try{document.execCommand('copy');}catch(e){}x.remove();done();});});
 }
