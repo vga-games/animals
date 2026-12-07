@@ -13,7 +13,7 @@ ${bg?`<rect x="${v}" y="${v}" width="${s}" height="${s}" fill="${bg}"/>`:''}<cli
 <circle cx="500" cy="500" r="262" fill="none" stroke="#D9B15C" stroke-width="16"/></svg>`;};
 fs.writeFileSync('icons/logo.svg',svg(''));
 const b=await browser();
-for(const [file,size,bg,pad] of[['icon-512.png',512,'',0],['icon-192.png',192,'',0],['icon-180.png',180,'#eef5d9',40],['icon-maskable-512.png',512,'#0a4a50',230]]){
+for(const [file,size,bg,pad] of[['icon-512.png',512,'#eef5d9',40],['icon-192.png',192,'#eef5d9',40],['icon-180.png',180,'#eef5d9',40],['icon-maskable-512.png',512,'#eef5d9',100]]){
   await b.size(size,size,!bg);
   await b.go('data:text/html;base64,'+Buffer.from(`<body style="margin:0">${svg(bg,pad).replace('<svg ',`<svg width="${size}" height="${size}" `)}</body>`).toString('base64'),600);
   await b.shot('icons/'+file);console.log('icons/'+file);}
