@@ -341,3 +341,43 @@ button{font:inherit;color:inherit}
 .tile .mini.chessmini{grid-template-columns:repeat(3,1fr);gap:0}
 .tile .mini.chessmini span{border-radius:0}.tile .mini.chessmini span.d{background:#b98a52}.tile .mini.chessmini span.l{background:#f1dfb4}
 .tile .mini.chessmini span img{object-fit:contain;padding:6%}
+.pc{transform-origin:50% 88%;animation:breathe 2.6s ease-in-out infinite alternate}
+@keyframes breathe{to{scale:1.03 1.06}}
+.pc.selp{animation:selhop .5s ease-in-out infinite alternate;z-index:4}
+@keyframes selhop{from{translate:0 0;scale:1}to{translate:0 -14%;scale:1.12}}
+.pc.worried{animation:tremble .18s linear infinite alternate}
+@keyframes tremble{from{rotate:-5deg}to{rotate:5deg}}
+.pcs{z-index:2}
+.cbw::before,.cbw::after{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;z-index:1;opacity:0;transition:opacity .9s}
+.cbw::before{background:radial-gradient(circle at 12% 8%,#fff6c8aa,#ffe28a33 35%,transparent 70%)}
+.cbw::after{background:#6f86e6;mix-blend-mode:multiply}
+.stars{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s;background:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(2.5px 2.5px at 40% 60%,#fff,transparent),radial-gradient(2px 2px at 85% 75%,#fff,transparent),radial-gradient(2.5px 2.5px at 10% 85%,#fff,transparent),radial-gradient(2px 2px at 55% 40%,#fff,transparent),radial-gradient(2px 2px at 30% 8%,#fff,transparent),radial-gradient(2px 2px at 92% 45%,#fff,transparent);animation:twinkle 1.8s ease-in-out infinite alternate}
+.cbw.night .stars{opacity:1}
+.cbw.day::before{opacity:1}.cbw.night::after{opacity:.32}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+.bub{position:absolute;z-index:9;background:#fff;border-radius:16px;padding:2px 9px;font:700 clamp(16px,2.6vw,26px)/1.3 Cairo,sans-serif;box-shadow:0 3px 8px #0005;pointer-events:none;white-space:nowrap}
+.bub::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
+.bub.chkb{background:#d8342c;color:#fff;font:400 clamp(24px,4vw,40px)/1.2 Lalezar,Cairo,sans-serif;padding:2px 16px}.bub.chkb::after{border-top-color:#d8342c}
+.burst{position:absolute;width:20%;aspect-ratio:1;z-index:8;pointer-events:none;display:grid;place-items:center}
+.burst svg{position:absolute;inset:0;width:100%;height:100%}
+.burst b{position:relative;font:400 clamp(14px,2.4vw,24px)/1 Lalezar,Cairo,sans-serif;color:#c0392b;text-shadow:0 1px 0 #fff}
+.print{position:absolute;z-index:1;pointer-events:none;font-size:clamp(9px,1.7vw,17px);color:#6b4423;filter:grayscale(1) brightness(.5)}
+.print.b,.print.r{font-size:clamp(11px,2.2vw,22px);opacity:.5}
+.bfly{position:absolute;left:0;top:0;z-index:7;font-size:clamp(18px,3vw,30px);pointer-events:none;font-style:normal}
+.chwin .conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.chwin .cup{position:relative}
+@media (prefers-reduced-motion:reduce){.pc,.pc.selp,.pc.worried,.stars{animation:none}}
+/* the royal inspection before a chess game */
+.royal{position:fixed;inset:0;z-index:66;overflow:hidden;cursor:pointer;background:#3d6b25}
+.royal .band{position:absolute;left:0;right:0;overflow:hidden}
+.royal .band::before{content:"";position:absolute;inset:0 0 calc(100% - var(--g,66%)) 0}
+.royal .band::after{content:"";position:absolute;inset:var(--g,66%) 0 0 0;background:url(../media/grass.jpg) center/cover;box-shadow:inset 0 14px 20px -8px #0005}
+.royal .band.day::before{background:radial-gradient(circle at 85% 30%,#fff7c2 0 5%,#ffe58a55 9%,transparent 22%),linear-gradient(#8fd0ff,#dff3ff 80%,#fff3c4)}
+.royal .band.night::before{background:radial-gradient(circle at 15% 30%,#fffbe0 0 3.5%,#fffbe044 6%,transparent 14%),radial-gradient(2px 2px at 30% 20%,#fff,transparent),radial-gradient(2px 2px at 60% 35%,#fff,transparent),radial-gradient(2px 2px at 80% 15%,#fff,transparent),radial-gradient(2px 2px at 45% 10%,#fff,transparent),linear-gradient(#0e1a46,#2d3f86 85%,#4a5a9c)}
+.royal .band.night::after{filter:brightness(.55) saturate(.8)}
+.royal .actor{position:absolute;width:0;height:0}
+.royal .actor img{position:absolute;left:0;bottom:0;transform:translateX(-50%);transform-origin:50% 100%;filter:drop-shadow(0 6px 4px #0006);max-width:none}
+.royal .rtitle{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:9;font:400 clamp(24px,4.5vw,44px)/1.2 Lalezar,Cairo,sans-serif;color:#f2c14e;text-shadow:0 3px 0 #10290e,0 0 12px #0008;white-space:nowrap}
+.royal .skiphint{bottom:12px;position:absolute}
+.royal .rring{position:absolute;width:24vmin;height:24vmin;border-radius:50%;border:8px solid #f2c14e;z-index:8;pointer-events:none}
+.royal .rshout{position:absolute;left:50%;top:22%;z-index:9;font:400 clamp(34px,8vw,80px)/1.2 Lalezar,Cairo,sans-serif;color:#fff;background:#d8342c;padding:4px 28px;border-radius:20px;box-shadow:0 6px 0 #8f1f18,0 10px 30px #0008;white-space:nowrap}
