@@ -596,7 +596,8 @@ function puzzle(level){
     const pw=bw/N,ph=bh/N;
     // the free area for loose pieces: right of the board (landscape) or below it (portrait)
     const fx0=port?0:bx+bw+12,fy0=port?by+bh+12:0,fw=port?R.width:R.width-fx0,fh=port?R.height-fy0:R.height;
-    const m=Math.min(pw,ph)*.24;
+    // room around each piece for its knobs: a knob is 20% of its edge, and the long edge sets the size
+    const m=Math.ceil(Math.max(pw,ph)*.22)+2;
     pieces.forEach((q,k)=>{Object.assign(q.el.style,{width:pw+2*m+'px',height:ph+2*m+'px'});
       Object.assign(q.in.style,{backgroundSize:`${N*pw}px ${N*ph}px`,backgroundPosition:`${-(q.c*pw-m)}px ${-(q.r*ph-m)}px`,clipPath:`path('${shape(q,pw,ph,m)}')`});
       q.tx=bx+q.c*pw;q.ty=by+q.r*ph;
