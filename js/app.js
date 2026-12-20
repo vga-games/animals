@@ -422,11 +422,12 @@ function detail(id,list){
 }
 
 /* ---------------- games menu ---------------- */
-const GAMES=[{id:'chess',t:'gChess'},{id:'match',t:'gMatch'},{id:'mnames',t:'gMatchN'},{id:'puzzle',t:'gPuzzle'},{id:'homes',t:'gHomes'},{id:'memory',t:'gMemory'},{id:'sounds',t:'gSounds'},{id:'names',t:'gNames'},{id:'xmemory',t:'xMemory'},{id:'xsounds',t:'xSounds'},{id:'xnames',t:'xNames'}];
+const GAMES=[{id:'chess',t:'gChess'},{id:'match',t:'gMatch'},{id:'mnames',t:'gMatchN'},{id:'puzzle',t:'gPuzzle'},{id:'homes',t:'gHomes'},{id:'catch',t:'gCatch'},{id:'memory',t:'gMemory'},{id:'sounds',t:'gSounds'},{id:'names',t:'gNames'},{id:'xmemory',t:'xMemory'},{id:'xsounds',t:'xSounds'},{id:'xnames',t:'xNames'}];
 function gamesMenu(){
   const t=L(),p=me(),size=p.size||9;
   const mini=(g)=>{if(g.id==='chess'){const pc=['br','bk','bq','bp','','bp','wp','wn','wk'];
       return `<button class="tile" data-g="chess"><span class="mini chessmini">${pc.map((x,i)=>`<span class="${i%2?'d':'l'}">${x?`<img src="media/chess/${x}_n.webp?v=${D.cv||1}" alt="">`:''}</span>`).join('')}${full?'':'<span class="badge">🔒</span>'}</span>${t[g.t]}<small>${p.games.chess?.best?'★'.repeat(p.games.chess.best):'&nbsp;'}</small></button>`;}
+    if(g.id==='catch'){const fs=shuffle(ALL.filter(a=>a.face),3);return `<button class="tile" data-g="catch"><span class="mini catchmini">${[0,1,2,3,4,5].map(i=>`<span class="${[1,3,5].includes(i)?'pop':''}">${[1,3,5].includes(i)?`<img src="${face(fs[(i-1)/2].id)}" alt="">`:''}</span>`).join('')}<span class="badge">🎯</span></span>${t[g.t]}<small>${p.games.catch?.best?'★'.repeat(p.games.catch.best):'&nbsp;'}</small></button>`;}
     if(g.id==='homes'){const hs=['farm','ocean','desert'],an=hs.map(h=>shuffle(ALL.filter(a=>a.hab===h),1)[0]).filter(Boolean);return `<button class="tile" data-g="homes"><span class="mini homesmini">${hs.map(h=>`<span class="z-${h}"><i>${HOMES[h]}</i></span>`).join('')}${an.map(a=>`<span><img src="${img(a.id)}" alt=""></span>`).join('')}<span class="badge">🏡</span></span>${t[g.t]}<small>${p.games.homes?.best?'★'.repeat(p.games.homes.best):'&nbsp;'}</small></button>`;}
     if(g.id==='puzzle'){const a=shuffle(ALL,1)[0];return `<button class="tile" data-g="puzzle"><span class="mini pzmini">${[0,1,2,3,4,5,6,7,8].map(i=>`<span style="background-image:url('${img(a.id)}');background-position:${(i%3)*50}% ${(i/3|0)*50}%" class="${i===4?'out':''}"></span>`).join('')}<span class="badge">🧩</span></span>${t[g.t]}<small>${p.games.puzzle?.best?'★'.repeat(p.games.puzzle.best):'&nbsp;'}</small></button>`;}
     if(g.id==='mnames'){const ps=shuffle(ALL,3),ln=set().lang;return `<button class="tile" data-g="mnames"><span class="mini matchmini"><span class="r">${ps.map(a=>`<img src="${img(a.id)}" alt="">`).join('')}</span><svg viewBox="0 0 90 30" preserveAspectRatio="none"><path d="M15,0 C15,15 45,15 45,30" stroke="#8e44ad"/><path d="M75,0 C75,15 15,15 15,30" stroke="#1f6fb2"/></svg><span class="r s">${shuffle(ps).map(a=>`<i class="w">${esc(a[ln])}</i>`).join('')}</span><span class="badge">${I.book}</span></span>${t[g.t]}<small>${p.games.mnames?.best?'★'.repeat(p.games.mnames.best):'&nbsp;'}</small></button>`;}
@@ -445,7 +446,7 @@ function gamesMenu(){
   on('#tHome',()=>mainMenu());on('#tFacts',()=>catalog());
   say(line('gamesIntro'));
 }
-function play(id){if(id==='chess')return window.WadiChess(KIT);if(id==='match')return match();if(id==='mnames')return match('names');if(id==='puzzle')return puzzle();if(id==='homes')return homes();if(id[0]==='x')xo(id.slice(1));else solo(id);}
+function play(id){if(id==='chess')return window.WadiChess(KIT);if(id==='match')return match();if(id==='mnames')return match('names');if(id==='puzzle')return puzzle();if(id==='homes')return homes();if(id==='catch')return catcher();if(id[0]==='x')xo(id.slice(1));else solo(id);}
 
 /* ---------------- solo games: names, sounds, memory ---------------- */
 function solo(kind){
@@ -680,6 +681,45 @@ function homes(){
       const r=document.createElement('div');r.className='result';r.innerHTML=`<div class="card"><h4>${t.done}</h4><div class="stars">${[1,2,3].map(s=>s<=stars?I.star:I.starOff).join('')}</div><p style="font-weight:700;margin:0">${t.tries(n+miss,n)}</p>
         <div class="row"><button class="btn primary" id="rAgain">${I.renew} ${t.again}</button><button class="btn" id="rGames">${I.grid} ${t.gamesMenu}</button></div></div>`;
       $('#board').append(r);on('#rAgain',()=>homes());on('#rGames',()=>gamesMenu());talk('',anyLine('done'));},1500);}
+}
+
+/* ---------------- catch the animal: animals pop up from the bushes; catch the one on the "wanted" sign ---------------- */
+function catcher(){
+  const t=L(),lang=set().lang,hard=full&&(me().size||9)===16,H=hard?9:6,GOAL=10;
+  const pool=(hard?SOUNDED:ALL).filter(a=>a.face).length>=8?(hard?SOUNDED:ALL).filter(a=>a.face):(hard?SOUNDED:ALL);
+  let target=null,caught=0,miss=0,since=0,over=false,timer=0;const up=new Map();
+  frame({scene:'savanna',plates:[t.gamesT,t.gCatch],body:`<div class="ct ${hard?'h9':'h6'}" id="ct"><div class="wanted" id="wanted"></div><div class="field">${[...Array(H)].map((_,i)=>`<div class="hole" data-h="${i}"><div class="pit"><img class="popa" alt=""></div><span class="bush"></span></div>`).join('')}</div><div class="score" id="score"></div></div>`,
+    tools:tb('tRepeat','ear',t.repeat)+tb('tHelp','help',t.help)+'<span class="grow"></span>'+tb('tNew','renew',t.newGame)+tb('tGames','grid',t.gamesMenu)+homeTools(),status:''});
+  const score=()=>{$('#score').innerHTML=[...Array(GOAL)].map((_,i)=>`<i class="${i<caught?'on':''}">⭐</i>`).join('');};
+  function announce(){const a=target;
+    $('#wanted').innerHTML=`<b>${t.catchWanted}</b>${hard?`<button class="btn wsnd" id="wsnd">${I.ear}</button>`:`<img src="${face(a.id)}" alt=""><span>${esc(a[lang])}</span>`}`;
+    on('#wsnd',()=>playAnimal(a));
+    if(hard){status(esc(t.catchBySound));playAnimal(a);}else{status(`${esc(t.catchThis)} <b>${esc(a[lang])}</b>!`);say(nameLine(a));}}
+  function newTarget(){let a;do{a=shuffle(pool,1)[0];}while(pool.length>1&&a===target);target=a;since=0;announce();}
+  function pop(){if(over||!$('#ct'))return;
+    const free=[...Array(H).keys()].filter(i=>!up.has(i));if(free.length){const i=shuffle(free,1)[0];
+      const showing=[...up.values()].map(u=>u.a.id),wantT=since>=2||Math.random()<.35;
+      let a=wantT&&!showing.includes(target.id)?target:shuffle(pool.filter(x=>x.id!==target.id&&!showing.includes(x.id)),1)[0];
+      if(a===target)since=0;else since++;
+      const h=$(`.hole[data-h="${i}"]`),im=h.querySelector('.popa');im.src=face(a.id);h.classList.add('up');
+      const stay=Math.max(1100,2100-caught*90),u={a,tm:setTimeout(()=>{h.classList.remove('up');up.delete(i);},stay)};up.set(i,u);}
+    timer=setTimeout(pop,Math.max(450,950-caught*45)+Math.random()*250);}
+  $$('.hole').forEach(h=>h.addEventListener('pointerdown',e=>{if(over)return;const i=+h.dataset.h,u=up.get(i);if(!u)return;e.preventDefault();
+    if(u.a.id===target.id){clearTimeout(u.tm);up.delete(i);caught++;fx.good();h.classList.add('got');popFace(u.a,h);
+      const s=document.createElement('i');s.className='boom';s.textContent=['⭐','✨','🎉'][caught%3];h.append(s);setTimeout(()=>s.remove(),700);
+      setTimeout(()=>{h.classList.remove('up','got');},450);score();
+      if(caught>=GOAL)return finish();newTarget();}
+    else{miss++;fx.bad();h.classList.remove('nope');void h.offsetWidth;h.classList.add('nope');status(`<span style="color:var(--found)">${esc(t.catchNo(u.a[lang]))}</span>`);}}));
+  on('#tRepeat',announce);on('#tHelp',()=>talk('',{text:hard?t.helpCatchHard:t.helpCatch}));on('#tNew',()=>{over=true;clearTimeout(timer);catcher();});
+  on('#tGames',()=>{over=true;stopTalk();gamesMenu();});on('#tHome',()=>{over=true;stopTalk();mainMenu();});
+  cleanup.push(()=>{over=true;clearTimeout(timer);up.forEach(u=>clearTimeout(u.tm));});
+  function finish(){over=true;clearTimeout(timer);up.forEach(u=>clearTimeout(u.tm));$$('.hole').forEach(h=>h.classList.remove('up'));
+    const stars=miss===0?3:miss<=3?2:1;record('catch',stars);
+    setTimeout(()=>{celebrate(t.congrats,`${esc(me()?.name||'')} ${'⭐'.repeat(stars)}`);
+      const r=document.createElement('div');r.className='result';r.innerHTML=`<div class="card"><h4>${t.done}</h4><div class="stars">${[1,2,3].map(s=>s<=stars?I.star:I.starOff).join('')}</div><p style="font-weight:700;margin:0">${t.catchScore(GOAL,miss)}</p>
+        <div class="row"><button class="btn primary" id="rAgain">${I.renew} ${t.again}</button><button class="btn" id="rGames">${I.grid} ${t.gamesMenu}</button></div></div>`;
+      $('#board').append(r);on('#rAgain',()=>catcher());on('#rGames',()=>gamesMenu());talk('',anyLine('done'));},700);}
+  score();newTarget();timer=setTimeout(pop,1200);
 }
 
 /* ---------------- settings, results, credits ---------------- */

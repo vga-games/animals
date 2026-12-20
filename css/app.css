@@ -465,3 +465,27 @@ button{font:inherit;color:inherit}
 .tile .mini.homesmini span{border-radius:4px}.homesmini span i{font-style:normal;font-size:clamp(16px,2.6vw,26px)}
 .homesmini span img{object-fit:cover}
 .tile .mini.homesmini .z-farm{background:linear-gradient(#bfe6ff,#e9f6d0 55%,#9ccc65 56%,#7cb342)}.tile .mini.homesmini .z-ocean{background:linear-gradient(#81d4fa,#0277bd)}.tile .mini.homesmini .z-desert{background:linear-gradient(#ffd9a0,#f4b860 60%,#e09a3c)}
+/* ---------------- catch the animal ---------------- */
+.ct{display:grid;grid-template-rows:auto 1fr auto;gap:8px;height:100%;min-height:min(60svh,520px);border-radius:12px;padding:8px;background:linear-gradient(#bfe6ff,#e8f5c8 38%,#9ccc65 39%,#689f38)}
+.wanted{justify-self:center;display:flex;align-items:center;gap:10px;background:#f7e2b0;border:3px solid #8b5a2b;border-radius:8px;padding:4px 14px;box-shadow:0 4px 0 #5d3a1a;transform:rotate(-2deg);font:400 clamp(18px,2.6vw,26px) Lalezar,Cairo,sans-serif;color:#7a2e12}
+.wanted img{width:clamp(44px,7vw,64px);height:clamp(44px,7vw,64px);border-radius:50%;border:3px solid #fff;box-shadow:0 2px 4px #0005;animation:wbob 1s ease-in-out infinite alternate}
+.wanted .wsnd{min-height:44px}
+@keyframes wbob{to{transform:translateY(-4px) rotate(4deg)}}
+.field{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,2vw,22px);align-content:center;padding:0 4%}
+.hole{position:relative;aspect-ratio:1.25;cursor:pointer;touch-action:manipulation;user-select:none}
+.pit{position:absolute;left:12%;right:12%;top:0;bottom:22%;overflow:hidden;border-radius:0 0 40% 40%}
+.popa{position:absolute;left:5%;width:90%;aspect-ratio:1;bottom:0;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 8px #0006;transform:translateY(105%);transition:transform .22s cubic-bezier(.3,1.5,.6,1);object-fit:cover}
+.hole.up .popa{transform:translateY(8%)}
+.hole.got .popa{transform:translateY(0) scale(1.15);border-color:#ffd23f;transition:transform .15s}
+.hole.nope .popa{animation:shakeX .35s}
+.bush{position:absolute;left:0;right:0;bottom:0;height:38%;border-radius:50% 50% 30% 30%;background:radial-gradient(circle at 25% 40%,#7cb342 0 30%,transparent 31%),radial-gradient(circle at 55% 30%,#8bc34a 0 32%,transparent 33%),radial-gradient(circle at 80% 45%,#689f38 0 28%,transparent 29%),linear-gradient(#558b2f,#33691e);box-shadow:0 4px 0 #1b5e20}
+.boom{position:absolute;left:50%;top:10%;font-size:clamp(26px,5vw,44px);font-style:normal;pointer-events:none;animation:boom .7s ease-out forwards}
+@keyframes boom{from{transform:translate(-50%,0) scale(.3);opacity:1}to{transform:translate(-50%,-80%) scale(1.4);opacity:0}}
+.score{display:flex;justify-content:center;gap:2px;font-size:clamp(16px,2.6vw,24px)}.score i{font-style:normal;filter:grayscale(1) opacity(.35)}.score i.on{filter:none;animation:popin .3s}
+.ct.h9 .hole{aspect-ratio:1.5}
+@media (max-width:620px){.field{padding:0}}
+.tile .mini.catchmini{background:linear-gradient(#bfe6ff,#9ccc65 50%,#558b2f)}
+.catchmini span{background:radial-gradient(ellipse at 50% 100%,#33691e 0 45%,transparent 46%)!important;display:grid;place-items:center}
+.catchmini span.pop img{width:70%;height:70%;border-radius:50%;border:2px solid #fff;object-fit:cover}
+@media (prefers-reduced-motion:reduce){.wanted img{animation:none}}
+@media (max-width:620px){.ct .field{gap:10px 6px;align-content:space-evenly}.ct .hole,.ct.h9 .hole{aspect-ratio:.95}.ct .pit{left:4%;right:4%}.ct .bush{height:32%}}
