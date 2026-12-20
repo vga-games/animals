@@ -416,3 +416,26 @@ button{font:inherit;color:inherit}
 .mts.nm{font:400 clamp(17px,2.4vw,26px)/1.15 Lalezar,Cairo,sans-serif;padding:4px 6px;text-align:center}
 .mt.n6 .mts.nm{font-size:clamp(14px,2vw,22px)}
 .matchmini .r.s i.w{font:400 clamp(9px,1.4vw,13px)/1.1 Lalezar,Cairo,sans-serif;color:#fff;font-style:normal;text-align:center;overflow:hidden;padding:0 2px}
+/* ---------------- animal puzzle ---------------- */
+.pzset{display:grid;gap:14px;justify-items:center;text-align:center}.pzset h3{margin:4px 0;font:400 clamp(22px,3.4vw,34px) Lalezar,Cairo,sans-serif;color:var(--plate)}
+.pzlv{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.pzlv .btn{display:grid;justify-items:center;gap:6px;padding:12px 14px;min-width:120px}
+.pzlv b{font:400 22px Lalezar,Cairo,sans-serif}.pzlv small{font:600 13px Cairo;opacity:.85}
+.pzico{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:64px;height:48px;padding:3px;border-radius:6px;background:var(--wood)}.pzico i{background:#f2c14e;border-radius:1px}
+.pz{position:relative;height:100%;min-height:min(60svh,520px);touch-action:none;user-select:none}
+.pzb{position:absolute;border-radius:6px;background:#fff8;box-shadow:0 0 0 4px var(--wood),inset 0 0 0 2px var(--woodLo)}
+.pzg{position:absolute;inset:0;background-size:100% 100%;opacity:0;transition:opacity .4s;border-radius:4px}
+.pzb.ghost .pzg{opacity:.28}
+.pzgrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr)}
+.pzgrid i{border:1px dashed #2e6a2840}
+.pzb.whole .pzg{opacity:1}.pzb.whole{animation:pzwin .9s ease-out}
+@keyframes pzwin{50%{transform:scale(1.04)}}
+.pzp{position:absolute;border-radius:4px;cursor:grab;box-shadow:0 3px 6px #0006,inset 0 0 0 1px #fff8;touch-action:none;transition:box-shadow .15s}
+.pzp.drag{cursor:grabbing;box-shadow:0 10px 18px #0007,inset 0 0 0 2px #fff;transform:scale(1.06)}
+.pzp.done{cursor:default;box-shadow:none;border-radius:0;transition:left .15s,top .15s;animation:pzsnap .35s}
+@keyframes pzsnap{50%{filter:brightness(1.35)}}
+.pzb.whole~.pzp{opacity:0;transition:opacity .4s}
+.tile .mini.pzmini{gap:2px}
+.pzmini span{background-size:300% 300%!important;border-radius:2px}
+.pzmini span.out{transform:translate(18%,22%) rotate(12deg);box-shadow:0 3px 6px #0007;z-index:2}
+@media (prefers-reduced-motion:reduce){.pzb.whole,.pzp.done{animation:none}}

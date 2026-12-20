@@ -422,11 +422,12 @@ function detail(id,list){
 }
 
 /* ---------------- games menu ---------------- */
-const GAMES=[{id:'chess',t:'gChess'},{id:'match',t:'gMatch'},{id:'mnames',t:'gMatchN'},{id:'memory',t:'gMemory'},{id:'sounds',t:'gSounds'},{id:'names',t:'gNames'},{id:'xmemory',t:'xMemory'},{id:'xsounds',t:'xSounds'},{id:'xnames',t:'xNames'}];
+const GAMES=[{id:'chess',t:'gChess'},{id:'match',t:'gMatch'},{id:'mnames',t:'gMatchN'},{id:'puzzle',t:'gPuzzle'},{id:'memory',t:'gMemory'},{id:'sounds',t:'gSounds'},{id:'names',t:'gNames'},{id:'xmemory',t:'xMemory'},{id:'xsounds',t:'xSounds'},{id:'xnames',t:'xNames'}];
 function gamesMenu(){
   const t=L(),p=me(),size=p.size||9;
   const mini=(g)=>{if(g.id==='chess'){const pc=['br','bk','bq','bp','','bp','wp','wn','wk'];
       return `<button class="tile" data-g="chess"><span class="mini chessmini">${pc.map((x,i)=>`<span class="${i%2?'d':'l'}">${x?`<img src="media/chess/${x}_n.webp?v=${D.cv||1}" alt="">`:''}</span>`).join('')}${full?'':'<span class="badge">🔒</span>'}</span>${t[g.t]}<small>${p.games.chess?.best?'★'.repeat(p.games.chess.best):'&nbsp;'}</small></button>`;}
+    if(g.id==='puzzle'){const a=shuffle(ALL,1)[0];return `<button class="tile" data-g="puzzle"><span class="mini pzmini">${[0,1,2,3,4,5,6,7,8].map(i=>`<span style="background-image:url('${img(a.id)}');background-position:${(i%3)*50}% ${(i/3|0)*50}%" class="${i===4?'out':''}"></span>`).join('')}<span class="badge">🧩</span></span>${t[g.t]}<small>${p.games.puzzle?.best?'★'.repeat(p.games.puzzle.best):'&nbsp;'}</small></button>`;}
     if(g.id==='mnames'){const ps=shuffle(ALL,3),ln=set().lang;return `<button class="tile" data-g="mnames"><span class="mini matchmini"><span class="r">${ps.map(a=>`<img src="${img(a.id)}" alt="">`).join('')}</span><svg viewBox="0 0 90 30" preserveAspectRatio="none"><path d="M15,0 C15,15 45,15 45,30" stroke="#8e44ad"/><path d="M75,0 C75,15 15,15 15,30" stroke="#1f6fb2"/></svg><span class="r s">${shuffle(ps).map(a=>`<i class="w">${esc(a[ln])}</i>`).join('')}</span><span class="badge">${I.book}</span></span>${t[g.t]}<small>${p.games.mnames?.best?'★'.repeat(p.games.mnames.best):'&nbsp;'}</small></button>`;}
     if(g.id==='match'){const ps=shuffle(SOUNDED,3);return `<button class="tile" data-g="match"><span class="mini matchmini"><span class="r">${ps.map(a=>`<img src="${img(a.id)}" alt="">`).join('')}</span><svg viewBox="0 0 90 30" preserveAspectRatio="none"><path d="M15,0 C15,15 75,15 75,30" stroke="#e76f51"/><path d="M45,0 C45,15 15,15 15,30" stroke="#2a9d8f"/></svg><span class="r s">${[1,2,3].map(()=>`<i>${I.ear}</i>`).join('')}</span><span class="badge">${I.ear}</span></span>${t[g.t]}<small>${p.games.match?.best?'★'.repeat(p.games.match.best):'&nbsp;'}</small></button>`;}
     const xo=g.id[0]==='x',kind=xo?g.id.slice(1):g.id,pics=shuffle(ALL,9);
@@ -443,7 +444,7 @@ function gamesMenu(){
   on('#tHome',()=>mainMenu());on('#tFacts',()=>catalog());
   say(line('gamesIntro'));
 }
-function play(id){if(id==='chess')return window.WadiChess(KIT);if(id==='match')return match();if(id==='mnames')return match('names');if(id[0]==='x')xo(id.slice(1));else solo(id);}
+function play(id){if(id==='chess')return window.WadiChess(KIT);if(id==='match')return match();if(id==='mnames')return match('names');if(id==='puzzle')return puzzle();if(id[0]==='x')xo(id.slice(1));else solo(id);}
 
 /* ---------------- solo games: names, sounds, memory ---------------- */
 function solo(kind){
@@ -573,6 +574,56 @@ function match(kind='sounds'){
         <div class="row"><button class="btn primary" id="rAgain">${I.renew} ${t.again}</button><button class="btn" id="rGames">${I.grid} ${t.gamesMenu}</button></div></div>`;
       $('#board').append(r);on('#rAgain',()=>match(kind));on('#rGames',()=>gamesMenu());talk('',anyLine('done'));},900);}
   status(esc(nm?t.matchIntroN:t.matchIntro));
+}
+
+/* ---------------- puzzle: an animal photo cut into 4, 9, 16, 25 or 49 pieces; drag each piece to its place ---------------- */
+const PZ=[2,3,4,5,7];
+function puzzle(level){
+  const t=L(),lang=set().lang,p=me();
+  if(level===undefined){const cur=p.puzzle??1;
+    frame({plates:[t.gamesT,t.gPuzzle],body:`<div class="pzset"><h3>${t.pzChoose}</h3><div class="pzlv">${PZ.map((n,i)=>`<button class="btn ${i===cur?'primary':''}" data-l="${i}"><span class="pzico" style="--n:${n}">${'<i></i>'.repeat(n*n)}</span><b>${n*n} ${t.pzPieces}</b><small>${t.pzAge[i]}</small></button>`).join('')}</div></div>`,
+      tools:tb('tHelp','help',t.help)+'<span class="grow"></span>'+tb('tGames','grid',t.gamesMenu)+homeTools(),status:esc(t.pzIntro)});
+    $$('[data-l]').forEach(b=>b.onclick=()=>{fx.open();p.puzzle=+b.dataset.l;if(!guest)persist();puzzle(+b.dataset.l);});
+    on('#tHelp',()=>talk('',{text:t.helpPuzzle}));on('#tGames',()=>gamesMenu());on('#tHome',()=>mainMenu());return;}
+  const N=PZ[level],a=shuffle(ALL,1)[0],src=img(a.id);let placed=0,hints=0,ghost=false,t0=Date.now();
+  frame({scene:'mix',plates:[t.gamesT,`${t.gPuzzle} · ${N*N}`],body:`<div class="pz" id="pz"><div class="pzb" id="pzb"><div class="pzg" style="background-image:url('${src}')"></div><div class="pzgrid" style="--n:${N}">${'<i></i>'.repeat(N*N)}</div></div></div>`,
+    tools:tb('tHint','bulb',t.pzGhost)+tb('tHelp','help',t.help)+'<span class="grow"></span>'+tb('tNew','renew',t.pzNext)+tb('tLevel','grid',t.pzLevel)+homeTools(),status:esc(t.pzDrag)});
+  const pz=$('#pz'),bd=$('#pzb');const pieces=[];
+  // lay the board and scatter the pieces around it; called again when the screen changes size
+  function layout(first){const R=pz.getBoundingClientRect(),port=R.height>R.width*1.05;
+    let bw=port?R.width*.94:Math.min(R.width*.58,R.height*.92*4/3),bh=bw*3/4;if(port&&bh>R.height*.5){bh=R.height*.5;bw=bh*4/3;}
+    const bx=port?(R.width-bw)/2:R.width*.02,by=port?R.height*.02:(R.height-bh)/2;Object.assign(bd.style,{left:bx+'px',top:by+'px',width:bw+'px',height:bh+'px'});
+    const pw=bw/N,ph=bh/N;
+    // the free area for loose pieces: right of the board (landscape) or below it (portrait)
+    const fx0=port?0:bx+bw+12,fy0=port?by+bh+12:0,fw=port?R.width:R.width-fx0,fh=port?R.height-fy0:R.height;
+    pieces.forEach((q,k)=>{Object.assign(q.el.style,{width:pw+'px',height:ph+'px',backgroundSize:`${N*100}% ${N*100}%`});
+      q.tx=bx+q.c*pw;q.ty=by+q.r*ph;
+      if(q.done){q.el.style.left=q.tx+'px';q.el.style.top=q.ty+'px';return;}
+      if(first||q.x==null||q.x+pw>R.width||q.y+ph>R.height){q.x=fx0+Math.random()*Math.max(4,fw-pw-4);q.y=fy0+Math.random()*Math.max(4,fh-ph-4);}
+      q.el.style.left=q.x+'px';q.el.style.top=q.y+'px';});
+    return {pw,ph};}
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const el=document.createElement('div');el.className='pzp';el.style.backgroundImage=`url('${src}')`;
+    el.style.backgroundPosition=`${c/(N-1)*100}% ${r/(N-1)*100}%`;pz.append(el);pieces.push({el,r,c,done:false});}
+  shuffle(pieces).forEach((q,k)=>q.el.style.zIndex=10+k);
+  let geo=layout(true),zTop=200;
+  const ro=new ResizeObserver(()=>{geo=layout(false);});ro.observe(pz);cleanup.push(()=>ro.disconnect());
+  pieces.forEach(q=>{const el=q.el;
+    el.addEventListener('pointerdown',e=>{if(q.done)return;e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('drag');el.style.zIndex=++zTop;fx.click();
+      const R=pz.getBoundingClientRect(),ox=e.clientX-R.left-q.x,oy=e.clientY-R.top-q.y;
+      const move=ev=>{q.x=Math.max(-geo.pw*.3,Math.min(R.width-geo.pw*.7,ev.clientX-R.left-ox));q.y=Math.max(-geo.ph*.3,Math.min(R.height-geo.ph*.7,ev.clientY-R.top-oy));el.style.left=q.x+'px';el.style.top=q.y+'px';};
+      const up=()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.classList.remove('drag');
+        // close enough to its own place: it snaps in
+        if(Math.abs(q.x-q.tx)<geo.pw*.38&&Math.abs(q.y-q.ty)<geo.ph*.38){q.done=true;q.x=q.tx;q.y=q.ty;el.classList.add('done');el.style.left=q.tx+'px';el.style.top=q.ty+'px';el.style.zIndex=5;placed++;fx.good();
+          if(placed===N*N)finish();else if(placed%Math.max(2,Math.ceil(N*N/4))===0)status(`${esc(t.pzGood)} ${placed} / ${N*N}`);}};
+      el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);});});
+  on('#tHint',()=>{ghost=!ghost;if(ghost)hints++;bd.classList.toggle('ghost',ghost);$('#tHint').classList.toggle('on',ghost);});
+  on('#tHelp',()=>talk('',{text:t.helpPuzzle}));on('#tNew',()=>puzzle(level));on('#tLevel',()=>puzzle());on('#tHome',()=>{stopTalk();mainMenu();});
+  function finish(){bd.classList.add('whole');const secs=Math.round((Date.now()-t0)/1000),stars=hints?2:3;record('puzzle',stars,{['lv'+N*N]:Math.min(p.games.puzzle?.['lv'+N*N]||1e9,secs)});
+    setTimeout(()=>{playAnimal(a);popFace(a,bd);},300);
+    setTimeout(()=>{celebrate(t.congrats,`${esc(a[lang])} ${'⭐'.repeat(stars)}`);
+      const r=document.createElement('div');r.className='result';r.innerHTML=`<div class="card"><h4>${t.done}</h4><div class="stars">${[1,2,3].map(s=>s<=stars?I.star:I.starOff).join('')}</div><p style="font-weight:700;margin:0">${t.pzTime(secs)}</p>
+        <div class="row"><button class="btn primary" id="rAgain">${I.renew} ${t.pzNext}</button><button class="btn" id="rLv">${t.pzLevel}</button><button class="btn" id="rGames">${I.grid} ${t.gamesMenu}</button></div></div>`;
+      $('#board').append(r);on('#rAgain',()=>puzzle(level));on('#rLv',()=>puzzle());on('#rGames',()=>gamesMenu());talk('',nameLine(a));},1800);}
 }
 
 /* ---------------- settings, results, credits ---------------- */
