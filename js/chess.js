@@ -125,7 +125,7 @@ window.WadiChess=function(K){
     $$('[data-mode]').forEach(b=>b.onclick=()=>{K.fx.click();cfg.mode=b.dataset.mode;save();setup();});
     $$('[data-lv]').forEach(b=>b.onclick=()=>{K.fx.click();cfg.level=+b.dataset.lv;save();setup();});
     $$('[data-sd]').forEach(b=>b.onclick=()=>{K.fx.click();cfg.side=b.dataset.sd;save();setup();});
-    K.on('#cGo',()=>{save();reset();draw();royal().then(()=>opening(true));});K.on('#tHelp',()=>K.status(T.help));
+    K.on('#cGo',()=>{save();reset();draw();introVideo().then(fb=>fb?royal():null).then(()=>opening(true));});K.on('#tHelp',()=>K.status(T.help));
     K.on('#tGames',()=>K.gamesMenu());K.on('#tHome',()=>K.mainMenu());}
 
   /* board drawing */
@@ -280,6 +280,18 @@ window.WadiChess=function(K){
       await el.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1.2) rotate(-4deg)'},{transform:'scale(1.3) rotate(4deg)'},{transform:'none'}],{duration:900}).finished;}
     await wait(300);face(el,'n');}
 
+
+  /* ---------------- the opening film (made with CapCut AI); if it cannot play, the drawn inspection below runs instead ---------------- */
+  function introVideo(){if(still)return Promise.resolve(false);return new Promise(res=>{
+    const o=document.createElement('div');o.className='intro';
+    o.innerHTML=`<video playsinline preload="auto" src="media/chess/intro.mp4?v=${cv}"></video><div class="ailabel">${lang==='ar'?'مشهد معمول بالذكاء الاصطناعي':'AI-generated scene'}</div><button class="btn skipb">${lang==='ar'?'تخطّي ⏭':'Skip ⏭'}</button>`;
+    document.body.append(o);const v=o.querySelector('video');v.volume=Math.min(1,Math.max(.2,K.set().vol.animal));
+    let ok=false,fin=false;
+    const end=fb=>{if(fin)return;fin=true;clearTimeout(to);v.pause();o.animate([{opacity:1},{opacity:0}],{duration:450}).onfinish=()=>{o.remove();res(fb);};};
+    const to=setTimeout(()=>{if(!ok)end(true);},5000);
+    v.addEventListener('playing',()=>{ok=true;},{once:true});v.addEventListener('ended',()=>end(false));v.addEventListener('error',()=>end(true));
+    o.querySelector('.skipb').onclick=e=>{e.stopPropagation();K.fx.click();end(false);};
+    v.play().catch(()=>{v.muted=true;v.play().catch(()=>end(true));});});}
 
   /* ---------------- the royal inspection: the army lines up, the lion and the lioness walk past, the lion roars, everyone runs to the board ---------------- */
   function royal(){if(still)return Promise.resolve();
