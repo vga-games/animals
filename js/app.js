@@ -422,11 +422,12 @@ function detail(id,list){
 }
 
 /* ---------------- games menu ---------------- */
-const GAMES=[{id:'chess',t:'gChess'},{id:'match',t:'gMatch'},{id:'memory',t:'gMemory'},{id:'sounds',t:'gSounds'},{id:'names',t:'gNames'},{id:'xmemory',t:'xMemory'},{id:'xsounds',t:'xSounds'},{id:'xnames',t:'xNames'}];
+const GAMES=[{id:'chess',t:'gChess'},{id:'match',t:'gMatch'},{id:'mnames',t:'gMatchN'},{id:'memory',t:'gMemory'},{id:'sounds',t:'gSounds'},{id:'names',t:'gNames'},{id:'xmemory',t:'xMemory'},{id:'xsounds',t:'xSounds'},{id:'xnames',t:'xNames'}];
 function gamesMenu(){
   const t=L(),p=me(),size=p.size||9;
   const mini=(g)=>{if(g.id==='chess'){const pc=['br','bk','bq','bp','','bp','wp','wn','wk'];
       return `<button class="tile" data-g="chess"><span class="mini chessmini">${pc.map((x,i)=>`<span class="${i%2?'d':'l'}">${x?`<img src="media/chess/${x}_n.webp?v=${D.cv||1}" alt="">`:''}</span>`).join('')}${full?'':'<span class="badge">🔒</span>'}</span>${t[g.t]}<small>${p.games.chess?.best?'★'.repeat(p.games.chess.best):'&nbsp;'}</small></button>`;}
+    if(g.id==='mnames'){const ps=shuffle(ALL,3),ln=set().lang;return `<button class="tile" data-g="mnames"><span class="mini matchmini"><span class="r">${ps.map(a=>`<img src="${img(a.id)}" alt="">`).join('')}</span><svg viewBox="0 0 90 30" preserveAspectRatio="none"><path d="M15,0 C15,15 45,15 45,30" stroke="#8e44ad"/><path d="M75,0 C75,15 15,15 15,30" stroke="#1f6fb2"/></svg><span class="r s">${shuffle(ps).map(a=>`<i class="w">${esc(a[ln])}</i>`).join('')}</span><span class="badge">${I.book}</span></span>${t[g.t]}<small>${p.games.mnames?.best?'★'.repeat(p.games.mnames.best):'&nbsp;'}</small></button>`;}
     if(g.id==='match'){const ps=shuffle(SOUNDED,3);return `<button class="tile" data-g="match"><span class="mini matchmini"><span class="r">${ps.map(a=>`<img src="${img(a.id)}" alt="">`).join('')}</span><svg viewBox="0 0 90 30" preserveAspectRatio="none"><path d="M15,0 C15,15 75,15 75,30" stroke="#e76f51"/><path d="M45,0 C45,15 15,15 15,30" stroke="#2a9d8f"/></svg><span class="r s">${[1,2,3].map(()=>`<i>${I.ear}</i>`).join('')}</span><span class="badge">${I.ear}</span></span>${t[g.t]}<small>${p.games.match?.best?'★'.repeat(p.games.match.best):'&nbsp;'}</small></button>`;}
     const xo=g.id[0]==='x',kind=xo?g.id.slice(1):g.id,pics=shuffle(ALL,9);
     const cells=pics.map((a,i)=>{if(xo&&[0,4,8].includes(i))return `<span>${I.x}</span>`;if(xo&&[2,6].includes(i))return `<span>${I.o}</span>`;
@@ -442,7 +443,7 @@ function gamesMenu(){
   on('#tHome',()=>mainMenu());on('#tFacts',()=>catalog());
   say(line('gamesIntro'));
 }
-function play(id){if(id==='chess')return window.WadiChess(KIT);if(id==='match')return match();if(id[0]==='x')xo(id.slice(1));else solo(id);}
+function play(id){if(id==='chess')return window.WadiChess(KIT);if(id==='match')return match();if(id==='mnames')return match('names');if(id[0]==='x')xo(id.slice(1));else solo(id);}
 
 /* ---------------- solo games: names, sounds, memory ---------------- */
 function solo(kind){
@@ -531,13 +532,13 @@ function xo(kind){
 }
 
 /* ---------------- match the sound: pictures in one row, sounds in the other; tap a sound, then its animal ---------------- */
-function match(){
-  const t=L(),lang=set().lang,n=full&&(me().size||9)===16?6:4;
-  const pics=shuffle(SOUNDED,n),snds=shuffle(pics),done=[];let sel=-1,miss=0,busy=false;
+function match(kind='sounds'){
+  const t=L(),lang=set().lang,n=full&&(me().size||9)===16?6:4,nm=kind==='names',gid=nm?'mnames':'match';
+  const pics=shuffle(nm?ALL:SOUNDED,n),snds=shuffle(pics),done=[];let sel=-1,miss=0,busy=false;
   const COL=['#e76f51','#2a9d8f','#d4a017','#8e44ad','#1f6fb2','#d6336c'];
-  frame({scene:null,plates:[t.gamesT,t.gMatch],body:`<div class="mt n${n}" id="mt"><svg class="mtl" id="mtl" aria-hidden="true"></svg>
+  frame({scene:nm?'mix':null,plates:[t.gamesT,nm?t.gMatchN:t.gMatch],body:`<div class="mt n${n} ${nm?'names':''}" id="mt"><svg class="mtl" id="mtl" aria-hidden="true"></svg>
       <div class="mtrow pics">${pics.map((a,i)=>`<button class="mtp" data-i="${i}" aria-label="${esc(a[lang])}"><img src="${img(a.id)}" alt=""></button>`).join('')}</div>
-      <div class="mtrow snds">${snds.map((a,k)=>`<button class="mts" data-k="${k}" aria-label="${t.matchSound(k+1)}"><span class="ico">${I.ear}</span><b>${k+1}</b></button>`).join('')}</div></div>`,
+      <div class="mtrow snds">${snds.map((a,k)=>nm?`<button class="mts nm" data-k="${k}">${esc(a[lang])}</button>`:`<button class="mts" data-k="${k}" aria-label="${t.matchSound(k+1)}"><span class="ico">${I.ear}</span><b>${k+1}</b></button>`).join('')}</div></div>`,
     tools:tb('tHelp','help',t.help)+'<span class="grow"></span>'+tb('tNew','renew',t.newGame)+tb('tGames','grid',t.gamesMenu)+homeTools(),status:esc(t.matchIntro)});
   const mt=$('#mt'),svg=$('#mtl');
   // the lines between each sound and its animal, redrawn whenever the screen changes size
@@ -552,25 +553,26 @@ function match(){
   const ro=new ResizeObserver(()=>lines());ro.observe(mt);cleanup.push(()=>ro.disconnect());
   $$('.mts').forEach(b=>b.onclick=()=>{if(busy)return;const k=+b.dataset.k;fx.click();
     $$('.mts.on').forEach(x=>x.classList.remove('on'));
-    if(done.some(d=>d[1]===k)){playAnimal(snds[k]);return;}
-    sel=k;b.classList.add('on');stopTalk();playAnimal(snds[k]);status(esc(t.matchNow));});
+    const hear=()=>nm?say(nameLine(snds[k])):(stopTalk(),playAnimal(snds[k]));
+    if(done.some(d=>d[1]===k)){hear();return;}
+    sel=k;b.classList.add('on');hear();status(esc(nm?t.matchNowN:t.matchNow));});
   $$('.mtp').forEach(b=>b.onclick=()=>{if(busy)return;const i=+b.dataset.i;
     if(done.some(d=>d[0]===i))return;
-    if(sel<0){fx.bad();status(`<span style="color:var(--found)">${esc(t.matchFirst)}</span>`);$$('.mts').forEach(x=>{if(!done.some(d=>d[1]===+x.dataset.k)){x.classList.remove('nudge');void x.offsetWidth;x.classList.add('nudge');}});return;}
+    if(sel<0){fx.bad();status(`<span style="color:var(--found)">${esc(nm?t.matchFirstN:t.matchFirst)}</span>`);$$('.mts').forEach(x=>{if(!done.some(d=>d[1]===+x.dataset.k)){x.classList.remove('nudge');void x.offsetWidth;x.classList.add('nudge');}});return;}
     const a=pics[i];
-    if(a.id!==snds[sel].id){miss++;fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');const w=anyLine('wrong');status(`<span style="color:var(--found)">${lineH([w])}</span> — ${esc(t.matchNow)}`);say(w);return;}
+    if(a.id!==snds[sel].id){miss++;fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');const w=anyLine('wrong');status(`<span style="color:var(--found)">${lineH([w])}</span> — ${esc(nm?t.matchNowN:t.matchNow)}`);say(w);return;}
     const c=COL[done.length%COL.length];done.push([i,sel,c]);
     const sb=$(`.mts[data-k="${sel}"]`);sb.classList.remove('on');sb.classList.add('ok');b.classList.add('ok');sb.style.setProperty('--c',c);b.style.setProperty('--c',c);
     sel=-1;fx.good();popFace(a,b);lines(true);busy=true;
     if(done.length===n){finish();return;}
-    talk('',nameLine(a)).then(()=>{busy=false;status(esc(t.matchIntro));});});
-  on('#tHelp',()=>talk('',{text:t.helpMatch}));on('#tNew',()=>match());on('#tGames',()=>{stopTalk();gamesMenu();});on('#tHome',()=>{stopTalk();mainMenu();});
-  function finish(){const stars=miss===0?3:miss<=Math.ceil(n/2)?2:1;record('match',stars);
+    (nm?say(cheer()):talk('',nameLine(a))).then(()=>{busy=false;status(esc(nm?t.matchIntroN:t.matchIntro));});});
+  on('#tHelp',()=>talk('',{text:nm?t.helpMatchN:t.helpMatch}));on('#tNew',()=>match(kind));on('#tGames',()=>{stopTalk();gamesMenu();});on('#tHome',()=>{stopTalk();mainMenu();});
+  function finish(){const stars=miss===0?3:miss<=Math.ceil(n/2)?2:1;record(gid,stars);
     setTimeout(()=>{celebrate(t.congrats,`${esc(me()?.name||'')} ${'⭐'.repeat(stars)}`);
       const r=document.createElement('div');r.className='result';r.innerHTML=`<div class="card"><h4>${t.done}</h4><div class="stars">${[1,2,3].map(s=>s<=stars?I.star:I.starOff).join('')}</div><p style="font-weight:700;margin:0">${t.tries(n+miss,n)}</p>
         <div class="row"><button class="btn primary" id="rAgain">${I.renew} ${t.again}</button><button class="btn" id="rGames">${I.grid} ${t.gamesMenu}</button></div></div>`;
-      $('#board').append(r);on('#rAgain',()=>match());on('#rGames',()=>gamesMenu());talk('',anyLine('done'));},900);}
-  status(esc(t.matchIntro));
+      $('#board').append(r);on('#rAgain',()=>match(kind));on('#rGames',()=>gamesMenu());talk('',anyLine('done'));},900);}
+  status(esc(nm?t.matchIntroN:t.matchIntro));
 }
 
 /* ---------------- settings, results, credits ---------------- */
