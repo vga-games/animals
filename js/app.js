@@ -596,26 +596,35 @@ function puzzle(level){
     const pw=bw/N,ph=bh/N;
     // the free area for loose pieces: right of the board (landscape) or below it (portrait)
     const fx0=port?0:bx+bw+12,fy0=port?by+bh+12:0,fw=port?R.width:R.width-fx0,fh=port?R.height-fy0:R.height;
-    pieces.forEach((q,k)=>{Object.assign(q.el.style,{width:pw+'px',height:ph+'px',backgroundSize:`${N*100}% ${N*100}%`});
+    const m=Math.min(pw,ph)*.24;
+    pieces.forEach((q,k)=>{Object.assign(q.el.style,{width:pw+2*m+'px',height:ph+2*m+'px'});
+      Object.assign(q.in.style,{backgroundSize:`${N*pw}px ${N*ph}px`,backgroundPosition:`${-(q.c*pw-m)}px ${-(q.r*ph-m)}px`,clipPath:`path('${shape(q,pw,ph,m)}')`});
       q.tx=bx+q.c*pw;q.ty=by+q.r*ph;
-      if(q.done){q.el.style.left=q.tx+'px';q.el.style.top=q.ty+'px';return;}
-      if(first||q.x==null||q.x+pw>R.width||q.y+ph>R.height){q.x=fx0+Math.random()*Math.max(4,fw-pw-4);q.y=fy0+Math.random()*Math.max(4,fh-ph-4);}
-      q.el.style.left=q.x+'px';q.el.style.top=q.y+'px';});
-    return {pw,ph};}
-  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const el=document.createElement('div');el.className='pzp';el.style.backgroundImage=`url('${src}')`;
-    el.style.backgroundPosition=`${c/(N-1)*100}% ${r/(N-1)*100}%`;pz.append(el);pieces.push({el,r,c,done:false});}
+      if(q.done){q.x=q.tx;q.y=q.ty;}
+      else if(first||q.x==null||q.x+pw>R.width||q.y+ph>R.height){q.x=fx0+m+Math.random()*Math.max(4,fw-pw-2*m-4);q.y=fy0+m+Math.random()*Math.max(4,fh-ph-2*m-4);}
+      q.el.style.left=q.x-m+'px';q.el.style.top=q.y-m+'px';});
+    return {pw,ph,m};}
+  // jigsaw edges: each inner edge gets a knob on one side and a matching hole on the other
+  const H=[...Array(N+1)].map(()=>[...Array(N)].map(()=>Math.random()<.5?1:-1)),V=[...Array(N)].map(()=>[...Array(N+1)].map(()=>Math.random()<.5?1:-1));
+  const CUR=[[.34,0],[.40,0,.31,.20,.5,.20],[.69,.20,.60,0,.66,0],[1,0]];
+  function edge(ax,ay,bx2,by2,nx,ny,sg){const dx=bx2-ax,dy=by2-ay,L2=Math.hypot(dx,dy),P=(u,v)=>`${(ax+dx*u+nx*v*L2*sg).toFixed(1)} ${(ay+dy*u+ny*v*L2*sg).toFixed(1)}`;
+    if(!sg)return ` L${P(1,0)}`;return ` L${P(.34,0)} C${P(.40,0)} ${P(.31,.20)} ${P(.5,.20)} C${P(.69,.20)} ${P(.60,0)} ${P(.66,0)} L${P(1,0)}`;}
+  function shape(q,pw,ph,m){const {r,c}=q,t=r?-H[r][c]:0,b=r<N-1?H[r+1][c]:0,l=c?-V[r][c]:0,rt=c<N-1?V[r][c+1]:0;
+    return `M${m} ${m}`+edge(m,m,m+pw,m,0,-1,t)+edge(m+pw,m,m+pw,m+ph,1,0,rt)+edge(m+pw,m+ph,m,m+ph,0,1,b)+edge(m,m+ph,m,m,-1,0,l)+' Z';}
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const el=document.createElement('div');el.className='pzp';el.dataset.r=r;el.dataset.c=c;const inn=document.createElement('div');inn.className='pzi';inn.style.backgroundImage=`url('${src}')`;
+    el.append(inn);pz.append(el);pieces.push({el,in:inn,r,c,done:false});}
   shuffle(pieces).forEach((q,k)=>q.el.style.zIndex=10+k);
   let geo=layout(true),zTop=200;
   const ro=new ResizeObserver(()=>{geo=layout(false);});ro.observe(pz);cleanup.push(()=>ro.disconnect());
-  pieces.forEach(q=>{const el=q.el;
-    el.addEventListener('pointerdown',e=>{if(q.done)return;e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('drag');el.style.zIndex=++zTop;fx.click();
+  pieces.forEach(q=>{const el=q.el,hit=q.in;
+    hit.addEventListener('pointerdown',e=>{if(q.done)return;e.preventDefault();hit.setPointerCapture(e.pointerId);el.classList.add('drag');el.style.zIndex=++zTop;fx.click();
       const R=pz.getBoundingClientRect(),ox=e.clientX-R.left-q.x,oy=e.clientY-R.top-q.y;
-      const move=ev=>{q.x=Math.max(-geo.pw*.3,Math.min(R.width-geo.pw*.7,ev.clientX-R.left-ox));q.y=Math.max(-geo.ph*.3,Math.min(R.height-geo.ph*.7,ev.clientY-R.top-oy));el.style.left=q.x+'px';el.style.top=q.y+'px';};
-      const up=()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.classList.remove('drag');
+      const move=ev=>{q.x=Math.max(-geo.pw*.3,Math.min(R.width-geo.pw*.7,ev.clientX-R.left-ox));q.y=Math.max(-geo.ph*.3,Math.min(R.height-geo.ph*.7,ev.clientY-R.top-oy));el.style.left=q.x-geo.m+'px';el.style.top=q.y-geo.m+'px';};
+      const up=()=>{hit.removeEventListener('pointermove',move);hit.removeEventListener('pointerup',up);hit.removeEventListener('pointercancel',up);el.classList.remove('drag');
         // close enough to its own place: it snaps in
-        if(Math.abs(q.x-q.tx)<geo.pw*.38&&Math.abs(q.y-q.ty)<geo.ph*.38){q.done=true;q.x=q.tx;q.y=q.ty;el.classList.add('done');el.style.left=q.tx+'px';el.style.top=q.ty+'px';el.style.zIndex=5;placed++;fx.good();
+        if(Math.abs(q.x-q.tx)<geo.pw*.38&&Math.abs(q.y-q.ty)<geo.ph*.38){q.done=true;q.x=q.tx;q.y=q.ty;el.classList.add('done');el.style.left=q.tx-geo.m+'px';el.style.top=q.ty-geo.m+'px';el.style.zIndex=5;placed++;fx.good();
           if(placed===N*N)finish();else if(placed%Math.max(2,Math.ceil(N*N/4))===0)status(`${esc(t.pzGood)} ${placed} / ${N*N}`);}};
-      el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);});});
+      hit.addEventListener('pointermove',move);hit.addEventListener('pointerup',up);hit.addEventListener('pointercancel',up);});});
   on('#tHint',()=>{ghost=!ghost;if(ghost)hints++;bd.classList.toggle('ghost',ghost);$('#tHint').classList.toggle('on',ghost);});
   on('#tHelp',()=>talk('',{text:t.helpPuzzle}));on('#tNew',()=>puzzle(level));on('#tLevel',()=>puzzle());on('#tHome',()=>{stopTalk();mainMenu();});
   function finish(){bd.classList.add('whole');const secs=Math.round((Date.now()-t0)/1000),stars=hints?2:3;record('puzzle',stars,{['lv'+N*N]:Math.min(p.games.puzzle?.['lv'+N*N]||1e9,secs)});

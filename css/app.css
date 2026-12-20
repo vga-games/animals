@@ -430,9 +430,10 @@ button{font:inherit;color:inherit}
 .pzgrid i{border:1px dashed #2e6a2840}
 .pzb.whole .pzg{opacity:1}.pzb.whole{animation:pzwin .9s ease-out}
 @keyframes pzwin{50%{transform:scale(1.04)}}
-.pzp{position:absolute;border-radius:4px;cursor:grab;box-shadow:0 3px 6px #0006,inset 0 0 0 1px #fff8;touch-action:none;transition:box-shadow .15s}
-.pzp.drag{cursor:grabbing;box-shadow:0 10px 18px #0007,inset 0 0 0 2px #fff;transform:scale(1.06)}
-.pzp.done{cursor:default;box-shadow:none;border-radius:0;transition:left .15s,top .15s;animation:pzsnap .35s}
+.pzp{position:absolute;pointer-events:none;filter:drop-shadow(0 0 1px #fffc) drop-shadow(0 3px 3px #0007);touch-action:none}
+.pzi{position:absolute;inset:0;pointer-events:auto;cursor:grab;background-repeat:no-repeat;touch-action:none}
+.pzp.drag{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 10px 10px #0007);transform:scale(1.06)}.pzp.drag .pzi{cursor:grabbing}
+.pzp.done{filter:drop-shadow(0 0 .6px #0005);transition:left .15s,top .15s;animation:pzsnap .35s}.pzp.done .pzi{cursor:default}
 @keyframes pzsnap{50%{filter:brightness(1.35)}}
 .pzb.whole~.pzp{opacity:0;transition:opacity .4s}
 .tile .mini.pzmini{gap:2px}
