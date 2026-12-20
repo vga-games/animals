@@ -1,4 +1,4 @@
-/* حيوانات فرحة — the Google account: sign-in through Supabase Auth, the free week, and the paid access set from the Mishkat admin panel.
+/* وادي — the Google account: sign-in through Supabase Auth, the free week, and the paid access set from the Mishkat admin panel.
    Plain fetch calls (no library), so the game stays small and works offline with the last known state. Tables: supabase/animals.sql */
 window.ACCT=(()=>{
 'use strict';

@@ -26,7 +26,7 @@ let body='',cur=0;
 for(const l of L){if(l.sec!==cur){cur=l.sec;body+=`<h2>${SEC[cur][0]}</h2><p class=hint>${SEC[cur][1]}</p>`;}
   body+=`<div class="row s${l.sec}"><div class=n>${l.n}</div>${l.img?`<img src="${imgSrc(l.img)}" alt="">`:''}<div class=t>${l.name?`<b>${e(l.name)}</b><br>`:''}${e(l.ar)}</div></div>`;}
 const html=`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نصوص التسجيل - حيوانات فرحة</title><style>
+<title>نصوص التسجيل - وادي</title><style>
 body{margin:0;background:#fbf7ef;color:#2a1d14;font:26px/2.1 "Traditional Arabic","Segoe UI",Tahoma,sans-serif}
 main{max-width:980px;margin:auto;padding:16px 20px 60px}
 h1{font-size:34px;margin:10px 0}h2{font-size:30px;margin:40px 0 0;padding:8px 14px;background:#0f6e6a;color:#fff;border-radius:10px;page-break-before:always}
@@ -38,7 +38,7 @@ h2:first-of-type{page-break-before:auto}.hint{font-size:20px;color:#6a5a4a;margi
 .row img{flex:none;width:110px;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
 .s2 .t{font-size:34px;font-weight:700}.s3 .t{font-size:25px}.s3 .t b{font-size:27px;color:#0f6e6a}
 </style></head><body><main>
-<h1>نُصُوصُ التَّسْجِيلِ: حَيَوَانَاتُ فَرِحَة</h1>
+<h1>نُصُوصُ التَّسْجِيلِ: وَادِي</h1>
 <div class=box><b>طريقة التسجيل وإرسال الملفات:</b><ol>
 <li>كل رقم يتسجّل في ملف صوت لوحده، واسم الملف يكون <b>الرقم بس</b>. مثلًا الجملة رقم 5 اسمها <code>5</code>، والامتداد اللي الموبايل بيحطه لوحده يفضل زي ما هو (<code>5.m4a</code> أو <code>5.mp3</code> أو غيرهم).</li>
 <li>أي برنامج تسجيل على الموبايل ينفع، وأي نوع ملف ينفع. أنا هحوّلهم وأظبط علوّ الصوت وأشيل السكوت اللي في الأول والآخر.</li>

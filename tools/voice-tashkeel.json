@@ -1,7 +1,7 @@
 {
  "_note": "Arabic narration lines with full diacritics, all in Standard Arabic, for whoever records the girl's voice. Game lines were written in the spirit of the original game's prompts. Facts come from facts.json.",
  "say": {
-  "welcome": "أَهْلًا وَسَهْلًا بِكَ فِي حَيَوَانَاتِ فَرِحَة! هَيَّا نَتَعَرَّفُ عَلَى الْحَيَوَانَاتِ وَنَلْعَبُ مَعًا.",
+  "welcome": "أَهْلًا وَسَهْلًا بِكَ فِي وَادِي الْحَيَوَانَات! هَيَّا نَتَعَرَّفُ عَلَى الْحَيَوَانَاتِ وَنَلْعَبُ مَعًا.",
   "choose": "اِضْغَطْ عَلَى زِرِّ «حَقَائِق» لِتَتَعَرَّفَ عَلَى الْحَيَوَانَاتِ، أَوِ اضْغَطْ عَلَى زِرِّ «أَلْعَاب» لِتَلْعَبَ.",
   "factsIntro": "اِضْغَطْ عَلَى الْحَيَوَانِ الَّذِي تُرِيدُ أَنْ تَتَعَرَّفَ عَلَيْهِ.",
   "gamesIntro": "اِخْتَرِ اللُّعْبَةَ الَّتِي تُرِيدُهَا.",

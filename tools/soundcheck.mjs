@@ -13,7 +13,7 @@ const A=cat.animals.map(a=>{const s=src[a.id]||{},loud=`extras/old/vid/${a.id}--
     snd:!a.silent&&has(`media/snd/${a.id}.mp3`)?`media/snd/${a.id}.mp3`:'',fromClip:!s.snd,
     crop:CROP[a.id]||null,vid:has(`media/vid/${a.id}.mp4`)?`media/vid/${a.id}.mp4`:'',mute:!!s.vid?.mute,loud:s.vid?.mute&&has(loud)?loud:''};});
 const html=`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مراجعة الأصوات - حيوانات فرحة</title><style>
+<title>مراجعة الأصوات - وادي</title><style>
 :root{--bg:#f4efe6;--card:#fff;--ink:#2a1d14;--mute:#7a6a5a;--line:#e2d8c8;--sel:#0f6e6a;--acc:#e9c46a;--bad:#b3261e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",Tahoma,sans-serif}
 header{position:sticky;top:0;z-index:5;background:#2a1d14;color:#f6e7c8;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -42,7 +42,7 @@ h3 .z{font-weight:400}.ed{display:none;flex-direction:column;gap:6px;background:
 #out{position:fixed;inset:12% 12%;background:#fff;border:2px solid #2a1d14;border-radius:12px;padding:14px;display:none;z-index:9;flex-direction:column;gap:8px}
 #out textarea{flex:1;font-family:Consolas,monospace;direction:ltr;text-align:left}
 </style></head><body>
-<header><h1>مراجعة الأصوات · حيوانات فرحة</h1><span id="count"></span>
+<header><h1>مراجعة الأصوات · وادي</h1><span id="count"></span>
 <button class="f on" data-f="all">الكل</button><button class="f" data-f="todo">لسه ما اتراجعش</button><button class="f" data-f="sil">الصامتين</button><button class="f" data-f="chg">اللي هيتغير</button>
 <button id="copy">انسخ مراجعتي</button></header>
 <div class="help">لكل حيوان: اسمع <b>الصوت</b> اللي في لعبة الأصوات، واتفرج على <b>الفيديو</b> زي ما هيظهر في اللعبة، واختار. الحيوانات المكتوب عليها «صامت» مالهاش صوت ومش داخلة لعبة الأصوات، قول لو موافق.

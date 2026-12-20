@@ -1,4 +1,4 @@
-# نص التعليق الصوتي — حيوانات فرحة
+# نص التعليق الصوتي — وادي
 
 سجّل كل سطر في ملف mp3 لوحده، واحفظه باسم الملف المكتوب جنبه بالظبط، في الفولدر ده:
 
@@ -14,7 +14,7 @@
 
 | اسم الملف | عربي | English |
 |---|---|---|
-| `welcome` | أَهْلًا وَسَهْلًا بِكَ فِي حَيَوَانَاتِ فَرِحَة! هَيَّا نَتَعَرَّفُ عَلَى الْحَيَوَانَاتِ وَنَلْعَبُ مَعًا. | Hello, hello! I am your friend in Happy Animals. Let us meet the animals and play together |
+| `welcome` | أَهْلًا وَسَهْلًا بِكَ فِي وَادِي الْحَيَوَانَات! هَيَّا نَتَعَرَّفُ عَلَى الْحَيَوَانَاتِ وَنَلْعَبُ مَعًا. | Hello, hello! I am your friend in Wadi. Let us meet the animals and play together |
 | `choose` | اِضْغَطْ عَلَى زِرِّ «حَقَائِق» لِتَتَعَرَّفَ عَلَى الْحَيَوَانَاتِ، أَوِ اضْغَطْ عَلَى زِرِّ «أَلْعَاب» لِتَلْعَبَ. | Shall we look at the animals and hear their stories, or shall we play? |
 | `factsIntro` | اِضْغَطْ عَلَى الْحَيَوَانِ الَّذِي تُرِيدُ أَنْ تَتَعَرَّفَ عَلَيْهِ. | Pick any animal, and I will tell you all about it |
 | `gamesIntro` | اِخْتَرِ اللُّعْبَةَ الَّتِي تُرِيدُهَا. | We have lots of fun games! Pick the one you like |
