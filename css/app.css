@@ -440,3 +440,28 @@ button{font:inherit;color:inherit}
 .pzmini span{background-size:300% 300%!important;border-radius:2px}
 .pzmini span.out{transform:translate(18%,22%) rotate(12deg);box-shadow:0 3px 6px #0007;z-index:2}
 @media (prefers-reduced-motion:reduce){.pzb.whole,.pzp.done{animation:none}}
+/* ---------------- animal homes ---------------- */
+.hm{display:grid;grid-template-rows:1fr auto;gap:12px;height:100%;min-height:min(60svh,520px)}
+.hmz{display:grid;gap:10px}.hmz.k3{grid-template-columns:repeat(3,1fr)}.hmz.k4{grid-template-columns:repeat(4,1fr)}
+.zone{position:relative;border-radius:14px;padding:8px;display:grid;grid-template-rows:auto 1fr;gap:6px;cursor:pointer;min-height:150px;box-shadow:inset 0 0 0 3px #0002,0 3px 0 var(--woodLo);transition:transform .15s,box-shadow .15s;overflow:hidden}
+.zone.over{transform:scale(1.04);box-shadow:inset 0 0 0 4px var(--gold),0 6px 12px #0004}
+.zone.yes{animation:zyes .6s}.zone.no{animation:shakeX .4s}
+@keyframes zyes{40%{transform:scale(1.06);box-shadow:inset 0 0 0 5px #4caf50,0 0 18px #4caf50}}
+.zh{display:flex;align-items:center;gap:6px;justify-content:center;background:#fffd;border-radius:20px;padding:3px 8px;font:400 clamp(16px,2.2vw,22px) Lalezar,Cairo,sans-serif;color:var(--ink)}
+.ze{font-size:1.1em}.zs{border:0;background:var(--plate);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;flex:none}.zs svg{width:20px;height:20px;stroke:#fff}
+.zl{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;justify-content:center}
+.zin{width:clamp(48px,7vw,76px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 6px #0005;animation:popin .4s ease-out}
+.z-farm{background:linear-gradient(#bfe6ff,#e9f6d0 55%,#9ccc65 56%,#7cb342)}.z-home{background:linear-gradient(#f7e7cf,#e8cfa8)}.z-garden{background:linear-gradient(#c8ecff,#e6f7c9 60%,#8bc34a)}
+.z-forest{background:linear-gradient(#a5d6a7,#2e7d32)}.z-jungle{background:linear-gradient(#81c784,#1b5e20)}.z-savanna{background:linear-gradient(#ffe8a3,#e9c46a 60%,#c9a227)}
+.z-desert{background:linear-gradient(#ffd9a0,#f4b860 60%,#e09a3c)}.z-polar{background:linear-gradient(#e3f2fd,#bbdefb 60%,#ffffff)}.z-ocean{background:linear-gradient(#81d4fa,#0277bd)}.z-water{background:linear-gradient(#b3e5fc,#4fc3f7 60%,#81c784)}
+.hmt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px;border-radius:12px;background:var(--parch2);box-shadow:inset 0 0 0 2px var(--parchLine)}
+.hc{border:0;padding:0;background:#fff;border-radius:12px;width:clamp(76px,11vw,120px);display:grid;cursor:grab;touch-action:none;box-shadow:0 0 0 3px var(--wood),0 4px 0 var(--woodLo);overflow:hidden;font:700 clamp(12px,1.5vw,15px) Cairo,sans-serif;color:var(--ink)}
+.hc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;pointer-events:none}.hc span{padding:2px 4px}
+.hc.on{box-shadow:0 0 0 4px var(--gold),0 6px 0 var(--woodLo);transform:translateY(-4px)}
+.hc.lift{opacity:.35}.hc.gone{visibility:hidden;width:0;margin:0 -4px;box-shadow:none;transition:width .3s}
+.hc.wrong{animation:shakeX .4s}
+.hc.ghost{position:fixed;z-index:80;pointer-events:none;transform:scale(1.08) rotate(-4deg);box-shadow:0 0 0 3px var(--gold),0 12px 20px #0006}
+@media (max-width:620px){.hmz.k3,.hmz.k4{grid-template-columns:repeat(2,1fr)}.zone{min-height:110px}}
+.tile .mini.homesmini span{border-radius:4px}.homesmini span i{font-style:normal;font-size:clamp(16px,2.6vw,26px)}
+.homesmini span img{object-fit:cover}
+.tile .mini.homesmini .z-farm{background:linear-gradient(#bfe6ff,#e9f6d0 55%,#9ccc65 56%,#7cb342)}.tile .mini.homesmini .z-ocean{background:linear-gradient(#81d4fa,#0277bd)}.tile .mini.homesmini .z-desert{background:linear-gradient(#ffd9a0,#f4b860 60%,#e09a3c)}

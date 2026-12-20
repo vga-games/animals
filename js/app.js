@@ -422,11 +422,12 @@ function detail(id,list){
 }
 
 /* ---------------- games menu ---------------- */
-const GAMES=[{id:'chess',t:'gChess'},{id:'match',t:'gMatch'},{id:'mnames',t:'gMatchN'},{id:'puzzle',t:'gPuzzle'},{id:'memory',t:'gMemory'},{id:'sounds',t:'gSounds'},{id:'names',t:'gNames'},{id:'xmemory',t:'xMemory'},{id:'xsounds',t:'xSounds'},{id:'xnames',t:'xNames'}];
+const GAMES=[{id:'chess',t:'gChess'},{id:'match',t:'gMatch'},{id:'mnames',t:'gMatchN'},{id:'puzzle',t:'gPuzzle'},{id:'homes',t:'gHomes'},{id:'memory',t:'gMemory'},{id:'sounds',t:'gSounds'},{id:'names',t:'gNames'},{id:'xmemory',t:'xMemory'},{id:'xsounds',t:'xSounds'},{id:'xnames',t:'xNames'}];
 function gamesMenu(){
   const t=L(),p=me(),size=p.size||9;
   const mini=(g)=>{if(g.id==='chess'){const pc=['br','bk','bq','bp','','bp','wp','wn','wk'];
       return `<button class="tile" data-g="chess"><span class="mini chessmini">${pc.map((x,i)=>`<span class="${i%2?'d':'l'}">${x?`<img src="media/chess/${x}_n.webp?v=${D.cv||1}" alt="">`:''}</span>`).join('')}${full?'':'<span class="badge">🔒</span>'}</span>${t[g.t]}<small>${p.games.chess?.best?'★'.repeat(p.games.chess.best):'&nbsp;'}</small></button>`;}
+    if(g.id==='homes'){const hs=['farm','ocean','desert'],an=hs.map(h=>shuffle(ALL.filter(a=>a.hab===h),1)[0]).filter(Boolean);return `<button class="tile" data-g="homes"><span class="mini homesmini">${hs.map(h=>`<span class="z-${h}"><i>${HOMES[h]}</i></span>`).join('')}${an.map(a=>`<span><img src="${img(a.id)}" alt=""></span>`).join('')}<span class="badge">🏡</span></span>${t[g.t]}<small>${p.games.homes?.best?'★'.repeat(p.games.homes.best):'&nbsp;'}</small></button>`;}
     if(g.id==='puzzle'){const a=shuffle(ALL,1)[0];return `<button class="tile" data-g="puzzle"><span class="mini pzmini">${[0,1,2,3,4,5,6,7,8].map(i=>`<span style="background-image:url('${img(a.id)}');background-position:${(i%3)*50}% ${(i/3|0)*50}%" class="${i===4?'out':''}"></span>`).join('')}<span class="badge">🧩</span></span>${t[g.t]}<small>${p.games.puzzle?.best?'★'.repeat(p.games.puzzle.best):'&nbsp;'}</small></button>`;}
     if(g.id==='mnames'){const ps=shuffle(ALL,3),ln=set().lang;return `<button class="tile" data-g="mnames"><span class="mini matchmini"><span class="r">${ps.map(a=>`<img src="${img(a.id)}" alt="">`).join('')}</span><svg viewBox="0 0 90 30" preserveAspectRatio="none"><path d="M15,0 C15,15 45,15 45,30" stroke="#8e44ad"/><path d="M75,0 C75,15 15,15 15,30" stroke="#1f6fb2"/></svg><span class="r s">${shuffle(ps).map(a=>`<i class="w">${esc(a[ln])}</i>`).join('')}</span><span class="badge">${I.book}</span></span>${t[g.t]}<small>${p.games.mnames?.best?'★'.repeat(p.games.mnames.best):'&nbsp;'}</small></button>`;}
     if(g.id==='match'){const ps=shuffle(SOUNDED,3);return `<button class="tile" data-g="match"><span class="mini matchmini"><span class="r">${ps.map(a=>`<img src="${img(a.id)}" alt="">`).join('')}</span><svg viewBox="0 0 90 30" preserveAspectRatio="none"><path d="M15,0 C15,15 75,15 75,30" stroke="#e76f51"/><path d="M45,0 C45,15 15,15 15,30" stroke="#2a9d8f"/></svg><span class="r s">${[1,2,3].map(()=>`<i>${I.ear}</i>`).join('')}</span><span class="badge">${I.ear}</span></span>${t[g.t]}<small>${p.games.match?.best?'★'.repeat(p.games.match.best):'&nbsp;'}</small></button>`;}
@@ -444,7 +445,7 @@ function gamesMenu(){
   on('#tHome',()=>mainMenu());on('#tFacts',()=>catalog());
   say(line('gamesIntro'));
 }
-function play(id){if(id==='chess')return window.WadiChess(KIT);if(id==='match')return match();if(id==='mnames')return match('names');if(id==='puzzle')return puzzle();if(id[0]==='x')xo(id.slice(1));else solo(id);}
+function play(id){if(id==='chess')return window.WadiChess(KIT);if(id==='match')return match();if(id==='mnames')return match('names');if(id==='puzzle')return puzzle();if(id==='homes')return homes();if(id[0]==='x')xo(id.slice(1));else solo(id);}
 
 /* ---------------- solo games: names, sounds, memory ---------------- */
 function solo(kind){
@@ -634,6 +635,51 @@ function puzzle(level){
       const r=document.createElement('div');r.className='result';r.innerHTML=`<div class="card"><h4>${t.done}</h4><div class="stars">${[1,2,3].map(s=>s<=stars?I.star:I.starOff).join('')}</div><p style="font-weight:700;margin:0">${t.pzTime(secs)}</p>
         <div class="row"><button class="btn primary" id="rAgain">${I.renew} ${t.pzNext}</button><button class="btn" id="rLv">${t.pzLevel}</button><button class="btn" id="rGames">${I.grid} ${t.gamesMenu}</button></div></div>`;
       $('#board').append(r);on('#rAgain',()=>puzzle(level));on('#rLv',()=>puzzle());on('#rGames',()=>gamesMenu());talk('',nameLine(a));},1800);}
+}
+
+/* ---------------- every animal home: drag (or tap, then tap) each animal into the place where it lives ---------------- */
+const HOMES={farm:'🐄🌾',home:'🛋️',garden:'🌻',forest:'🌲🍄',jungle:'🌴🌺',savanna:'🌳☀️',desert:'🏜️🌵',polar:'❄️🧊',ocean:'🌊🐚',water:'🏞️🪷'};
+const HOMEGROUPS=[['farm','home','garden'],['forest','jungle'],['savanna','desert'],['ocean','water'],['polar']];
+function homes(){
+  const t=L(),lang=set().lang,hard=full&&(me().size||9)===16,k=hard?4:3,per=hard?3:2;
+  // places from different groups, so two homes on screen are never easy to mix up
+  const pick=shuffle(HOMEGROUPS).map(g=>shuffle(g.filter(h=>ALL.filter(a=>a.hab===h).length>=per))[0]).filter(Boolean).slice(0,k);
+  const cards=shuffle(pick.flatMap(h=>shuffle(ALL.filter(a=>a.hab===h),per)));
+  let sel=-1,miss=0,left=cards.length,busy=false;const done=new Set();
+  frame({scene:'mix',plates:[t.gamesT,t.gHomes],body:`<div class="hm" id="hm"><div class="hmz k${k}">${pick.map(h=>`<div class="zone z-${h}" data-h="${h}"><div class="zh"><span class="ze">${HOMES[h]}</span><b>${esc(D.habitats[h][lang])}</b><button class="zs" data-h="${h}" aria-label="${esc(t.homesHear)}">${I.ear}</button></div><div class="zl"></div></div>`).join('')}</div>
+      <div class="hmt">${cards.map((a,i)=>`<button class="hc" data-i="${i}" aria-label="${esc(a[lang])}"><img src="${img(a.id)}" alt="" draggable="false"><span>${esc(a[lang])}</span></button>`).join('')}</div></div>`,
+    tools:tb('tHelp','help',t.help)+'<span class="grow"></span>'+tb('tNew','renew',t.newGame)+tb('tGames','grid',t.gamesMenu)+homeTools(),status:esc(t.homesIntro)});
+  // a few seconds of each place's sounds
+  let ambA=null;const hearHome=h=>{if(ambA){ambA.pause();ambA=null;}if(!D.av?.[h])return;const au=new Audio(ambUrl(h));au.volume=Math.min(1,set().vol.music*2+.3);ambA=au;au.play().catch(()=>{});
+    setTimeout(()=>{if(ambA===au){const f=setInterval(()=>{au.volume=Math.max(0,au.volume-.08);if(au.volume<=0){clearInterval(f);au.pause();}},80);}},2600);};
+  cleanup.push(()=>{if(ambA)ambA.pause();});
+  const choose=i=>{if(done.has(i)||busy)return;sel=i;$$('.hc').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));fx.click();const a=cards[i];stopTalk();if(a.snd)playAnimal(a);status(esc(t.homesWhere(a[lang])));};
+  function drop(i,h){const a=cards[i],b=$(`.hc[data-i="${i}"]`),z=$(`.zone[data-h="${h}"]`);if(!a||!z)return;
+    if(a.hab!==h){miss++;fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');z.classList.remove('no');void z.offsetWidth;z.classList.add('no');
+      status(`<span style="color:var(--found)">${esc(t.homesNo(a[lang],D.habitats[h][lang]))}</span>`);return;}
+    done.add(i);left--;sel=-1;fx.good();popFace(a,z);
+    const s=document.createElement('img');s.src=img(a.id);s.alt=a[lang];s.className='zin';z.querySelector('.zl').append(s);
+    b.classList.add('gone');b.classList.remove('on');z.classList.remove('yes');void z.offsetWidth;z.classList.add('yes');hearHome(h);
+    busy=true;talk('',nameLine(a)).then(()=>{busy=false;if(left)status(esc(t.homesIntro));});
+    if(!left)finish();}
+  $$('.zs').forEach(b=>b.onclick=e=>{e.stopPropagation();fx.click();hearHome(b.dataset.h);});
+  $$('.zone').forEach(z=>z.onclick=()=>{if(sel>=0&&!busy)drop(sel,z.dataset.h);else if(sel<0)status(esc(t.homesFirst));});
+  // drag a card with a finger or the mouse; a short tap just selects it
+  $$('.hc').forEach(b=>{b.addEventListener('pointerdown',e=>{const i=+b.dataset.i;if(done.has(i)||busy)return;e.preventDefault();b.setPointerCapture(e.pointerId);
+    const r=b.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;let ghost=null,moved=false;
+    const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<8)return;
+      if(!moved){moved=true;choose(i);ghost=b.cloneNode(true);ghost.className='hc ghost';Object.assign(ghost.style,{width:r.width+'px',height:r.height+'px'});document.body.append(ghost);b.classList.add('lift');}
+      ghost.style.left=ev.clientX-r.width/2+'px';ghost.style.top=ev.clientY-r.height/2+'px';
+      const z=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.zone');$$('.zone').forEach(x=>x.classList.toggle('over',x===z));};
+    const up=ev=>{b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',up);b.classList.remove('lift');$$('.zone').forEach(x=>x.classList.remove('over'));
+      if(ghost){ghost.remove();const z=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.zone');if(z)drop(i,z.dataset.h);}else choose(i);};
+    b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);});});
+  on('#tHelp',()=>talk('',{text:t.helpHomes}));on('#tNew',()=>homes());on('#tGames',()=>{stopTalk();gamesMenu();});on('#tHome',()=>{stopTalk();mainMenu();});
+  function finish(){const n=cards.length,stars=miss===0?3:miss<=Math.ceil(n/3)?2:1;record('homes',stars);
+    setTimeout(()=>{celebrate(t.congrats,`${esc(me()?.name||'')} ${'⭐'.repeat(stars)}`);
+      const r=document.createElement('div');r.className='result';r.innerHTML=`<div class="card"><h4>${t.done}</h4><div class="stars">${[1,2,3].map(s=>s<=stars?I.star:I.starOff).join('')}</div><p style="font-weight:700;margin:0">${t.tries(n+miss,n)}</p>
+        <div class="row"><button class="btn primary" id="rAgain">${I.renew} ${t.again}</button><button class="btn" id="rGames">${I.grid} ${t.gamesMenu}</button></div></div>`;
+      $('#board').append(r);on('#rAgain',()=>homes());on('#rGames',()=>gamesMenu());talk('',anyLine('done'));},1500);}
 }
 
 /* ---------------- settings, results, credits ---------------- */
