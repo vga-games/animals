@@ -125,7 +125,7 @@ window.WadiChess=function(K){
     $$('[data-mode]').forEach(b=>b.onclick=()=>{K.fx.click();cfg.mode=b.dataset.mode;save();setup();});
     $$('[data-lv]').forEach(b=>b.onclick=()=>{K.fx.click();cfg.level=+b.dataset.lv;save();setup();});
     $$('[data-sd]').forEach(b=>b.onclick=()=>{K.fx.click();cfg.side=b.dataset.sd;save();setup();});
-    K.on('#cGo',()=>{save();reset();draw();opening();});K.on('#tHelp',()=>K.status(T.help));
+    K.on('#cGo',()=>{save();reset();draw();royal().then(()=>opening(true));});K.on('#tHelp',()=>K.status(T.help));
     K.on('#tGames',()=>K.gamesMenu());K.on('#tHome',()=>K.mainMenu());}
 
   /* board drawing */
@@ -280,16 +280,58 @@ window.WadiChess=function(K){
       await el.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1.2) rotate(-4deg)'},{transform:'scale(1.3) rotate(4deg)'},{transform:'none'}],{duration:900}).finished;}
     await wait(300);face(el,'n');}
 
+
+  /* ---------------- the royal inspection: the army lines up, the lion and the lioness walk past, the lion roars, everyone runs to the board ---------------- */
+  function royal(){if(still)return Promise.resolve();
+    const armies=cfg.mode==='cpu'?[cfg.side]:['b','w'],W=innerWidth,H=innerHeight,o=document.createElement('div');o.className='royal';
+    o.innerHTML=`<div class="rtitle">${lang==='ar'?'الاستعراض الملكي':'The Royal Inspection'}</div><div class="skiphint">${T.skip}</div>`;document.body.append(o);
+    let skip=false;o.addEventListener('click',()=>{skip=true;});
+    const bandH=H/armies.length,u=Math.min(bandH*.9,W*(W<H?.85:.62)),actors=[],kings=[],timers=[],later=(ms,f)=>timers.push(setTimeout(()=>{if(!skip)f();},ms));
+    const put=(c,t,x,base,h,z)=>{const d=document.createElement('div');d.className='actor';Object.assign(d.style,{left:x+'px',top:base+'px',zIndex:z});
+      const im=document.createElement('img');im.src=art(c,t,'body');im.alt='';im.style.height=h+'px';d.append(im);o.append(d);const a={d,im,c,t,x,base,h};actors.push(a);return a;};
+    armies.forEach((c,bi)=>{const top=bi*bandH,band=document.createElement('div');band.className='band '+(c==='w'?'day':'night');Object.assign(band.style,{top:top+'px',height:bandH+'px'});o.append(band);
+      const slot=i=>W*(.08+.84*(i+.5)/8),back=top+bandH-u*.40,front=top+bandH-u*.03,mid=top+bandH-u*.19;band.style.setProperty('--g',((back-top)/bandH*100).toFixed(1)+'%');
+      ['r','n','b','','','b','n','r'].forEach((t,i)=>{if(t)put(c,t,slot(i),back,u*{r:.30,n:.36,b:.38}[t],2);});
+      for(let i=0;i<8;i++)put(c,'p',slot(i),front,u*.27,5);
+      const kx=W+u*.3;kings.push({k:put(c,'k',kx,mid,u*.46,4),q:put(c,'q',kx+u*.34,mid,u*.40,3),end:slot(4),endq:slot(3),slot});});
+    return new Promise(done=>{
+      // 1. the lion and the lioness walk slowly past the line, right to left
+      const walk=5200;
+      kings.forEach(K2=>{for(const [a,to,dl] of[[K2.k,K2.end,0],[K2.q,K2.endq,250]]){const dx=to-a.x,steps=14,kf=[];
+          for(let k=0;k<=steps;k++)kf.push({transform:`translate(${dx*k/steps}px,${k%2?-a.h*.025:0}px) rotate(${k%2?-1.5:1.5}deg)`});
+          a.d.animate(kf,{duration:walk,delay:dl,easing:'linear',fill:'forwards'});}
+        // as the lion passes each animal, it salutes: the meerkats hop and lean, the big ones nod
+        const speed=(K2.end-K2.k.x)/walk;actors.filter(a=>a.c===K2.k.c&&a.t!=='k'&&a.t!=='q').forEach(a=>{const at=(a.x-K2.k.x)/speed;if(at<0||at>walk)return;
+          later(at,()=>{if(a.t==='p'){a.im.animate([{translate:'0 0',rotate:'0deg'},{translate:'0 -22%',rotate:'-12deg'},{translate:'0 -10%',rotate:'-12deg',offset:.6},{translate:'0 0',rotate:'0deg'}],{duration:700});if(Math.random()<.5)K.blip(2400,.05,'sine',1,0,500);}
+            else{a.im.animate([{rotate:'0deg',scale:'1'},{rotate:'-6deg',scale:'1.06'},{rotate:'0deg',scale:'1'}],{duration:800});voice({c:a.c,t:a.t},{dur:.7,loud:.6});}});});});
+      // 2. the lion steps forward and roars
+      later(walk+400,()=>{kings.forEach(K2=>{K2.k.im.animate([{scale:'1'},{scale:'1.35'},{scale:'1.25'}],{duration:700,fill:'forwards'});
+          const r=document.createElement('i');r.className='rring';Object.assign(r.style,{left:(K2.end-K2.k.h*.18)+'px',top:(K2.k.base-K2.k.h*.95)+'px'});o.append(r);r.animate([{transform:'translate(-50%,-50%) scale(.2)',opacity:1},{transform:'translate(-50%,-50%) scale(4)',opacity:0}],{duration:1100}).onfinish=()=>r.remove();});
+        voice({c:armies[0],t:'k'},{dur:2,loud:1.4});o.animate([0,1,2,3,4,5,6,7].map(j=>({transform:`translate(${(j%2?1:-1)*6}px,${(j%3-1)*4}px)`})).concat([{transform:'none'}]),{duration:600});
+        const sh=document.createElement('div');sh.className='rshout';sh.style.top=armies.length>1?'50%':'22%';sh.textContent=lang==='ar'?'إلى المعركة!':'To battle!';o.append(sh);
+        sh.animate([{transform:'translate(-50%,-50%) scale(0)'},{transform:'translate(-50%,-50%) scale(1.2)',offset:.4},{transform:'translate(-50%,-50%) scale(1)'}],{duration:600,fill:'forwards'});});
+      // 3. everyone runs to the board (off to the left); the rhinos make the ground shake
+      later(walk+2300,()=>{actors.forEach(a=>{const far=-(a.x+a.h*1.2+40),dl=(a.t==='p'?500:a.t==='r'?250:0)+Math.random()*250,dur=a.t==='r'?900:a.t==='p'?1100:1000,kf=[];
+          for(let k=0;k<=8;k++)kf.push({transform:`translate(${far*k/8}px,${k%2?-a.h*.07:0}px)`});
+          a.d.getAnimations().forEach(x=>x.commitStyles?.());a.d.getAnimations().forEach(x=>x.cancel());
+          a.d.animate(kf,{duration:dur,delay:dl,easing:'ease-in',fill:'forwards'});
+          if(a.t==='r')setTimeout(()=>{if(!o.isConnected)return;o.animate([0,1,2,3,4,5].map(j=>({transform:`translate(${(j%2?1:-1)*5}px,${(j%3-1)*5}px)`})).concat([{transform:'none'}]),{duration:500});thud();},dl+200);});
+        o.querySelector('.rshout')?.remove();});
+      const end=()=>{timers.forEach(clearTimeout);o.animate([{opacity:1},{opacity:0}],{duration:450}).onfinish=()=>{o.remove();done();};};
+      const t=setTimeout(end,walk+3900);o.addEventListener('click',()=>{clearTimeout(t);end();},{once:true});});}
+
   /* the opening: the two armies run onto the board, then both lions roar */
-  async function opening(){busy=true;say();let skip=false;const tapSkip=()=>{skip=true;};
+  async function opening(after){busy=true;say();let skip=false;const tapSkip=()=>{skip=true;};
     const hint=document.createElement('div');hint.className='skiphint';hint.textContent=T.skip;$('#cbw').append(hint);$('#cbw').addEventListener('click',tapSkip,{once:true,capture:true});
     if(!still){const s=sz(),list=[];st.b.forEach((p,i)=>{if(p)list.push([p,i]);});
       const anims=list.map(([p,i],n)=>{const el=els[p.id],[x,y]=xy(i),fromY=(y<4?-(y+2):(10-y))*s,fromX=(3.5-x)*s*.6;face(el,'h');
-        const delay=(p.t==='p'?0:500)+(Math.abs(3.5-x)*80)+(Math.random()*120);
+        const delay=after?(p.t==='p'?750:0)+(Math.abs(3.5-x)*60)+(Math.random()*100):(p.t==='p'?0:500)+(Math.abs(3.5-x)*80)+(Math.random()*120);
         return el.animate([{transform:`translate(${fromX}px,${fromY}px)`,opacity:0},{transform:`translate(${fromX*.5}px,${fromY*.5-s*.3}px)`,opacity:1,offset:.45},{transform:`translate(${fromX*.2}px,${fromY*.2}px)`,offset:.7},{transform:'translateY(-12%)',offset:.85},{transform:'none'}],{duration:900,delay,easing:'ease-out',fill:'backwards'});});
       await Promise.race([Promise.all(anims.map(a=>a.finished)),new Promise(r=>{const t=setInterval(()=>{if(skip){clearInterval(t);r();}},50);})]);
+      if(after&&!skip)list.forEach(([p,i],n)=>{if(p.t==='r')anims[n].finished.then(()=>{shake(1.3);dust(i,7,1.1);thud();});});
+      await Promise.race([Promise.all(anims.map(a=>a.finished)),new Promise(r=>{const t=setInterval(()=>{if(skip){clearInterval(t);r();}},50);})]);
       anims.forEach(a=>a.finish());
-      if(!skip){const wave=[];st.b.forEach((p,i)=>{if(p&&p.t==='p'){const [x]=xy(i);wave.push(els[p.id].animate([{translate:'0 0',rotate:'0deg'},{translate:'0 -25%',rotate:'-10deg'},{translate:'0 0',rotate:'0deg'}],{duration:420,delay:x*70}));}});K.fx.good();await Promise.all(wave.map(a=>a.finished));
+      if(!skip&&!after){const wave=[];st.b.forEach((p,i)=>{if(p&&p.t==='p'){const [x]=xy(i);wave.push(els[p.id].animate([{translate:'0 0',rotate:'0deg'},{translate:'0 -25%',rotate:'-10deg'},{translate:'0 0',rotate:'0deg'}],{duration:420,delay:x*70}));}});K.fx.good();await Promise.all(wave.map(a=>a.finished));
         for(const c of['w','b']){const k=st.b[kingSq(st.b,c)];face(els[k.id],'a');voice(k,{dur:1.4});els[k.id].animate([{transform:'scale(1)'},{transform:'scale(1.4)'},{transform:'none'}],{duration:700});shake(1);await wait(650);}}
       Object.values(els).forEach(e=>face(e,'n'));}
     hint.remove();busy=false;say();if(!human(st.turn))timer=setTimeout(cpu,300);}
