@@ -1,4 +1,4 @@
-/* حيوانات فرحة / Happy Animals — game logic */
+/* وادي / Wadi — game logic */
 (()=>{
 'use strict';
 const D=window.WADI,S=window.STR,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];

@@ -17,7 +17,7 @@ for(const a of cat.animals){
   const s=src[a.id]||{};if(!exists(`media/img/${a.id}.jpg`)){console.warn('skip (no image)',a.id);continue;}
   const snd=!a.silent&&exists(`media/snd/${a.id}.mp3`),vid=exists(`media/vid/${a.id}.mp4`),face=exists(`media/face/${a.id}.jpg`);
   const h=crypto.createHash('sha1');for(const f of[`media/img/${a.id}.jpg`,`media/face/${a.id}.jpg`,`media/snd/${a.id}.mp3`,`media/vid/${a.id}.mp4`])if(exists(f))h.update(fs.readFileSync(P(f)));mv[a.id]=h.digest('hex').slice(0,8);
-  const cr=k=>s[k]&&(s[k].own?{page:'',by:s[k].artist||'Happy Animals',lic:s[k].license||'game photo'}:{page:s[k].page,by:(s[k].artist||s[k].credit||'Wikimedia Commons').replace(/\s*\(talk\)/i,'').slice(0,80),lic:s[k].license});
+  const cr=k=>s[k]&&(s[k].own?{page:'',by:s[k].artist||'Wadi',lic:s[k].license||'game photo'}:{page:s[k].page,by:(s[k].artist||s[k].credit||'Wikimedia Commons').replace(/\s*\(talk\)/i,'').slice(0,80),lic:s[k].license});
   animals.push({id:a.id,ar:a.ar,sar:TK[a.id]||a.ar,en:a.en,far:facts[a.id]?.ar||a.far,fen:facts[a.id]?.en||a.fen,hab:a.hab,snd,vid,face,silent:!!a.silent,
     src:{img:cr('img'),snd:snd&&(cr('snd')||cr('vid')),vid:vid&&cr('vid'),face:face&&cr('face')},cr:{img:s.img?.own?'':`${cr('img').by} · ${cr('img').lic} · Wikimedia Commons`}});
 }
@@ -57,7 +57,7 @@ self.addEventListener('fetch',e=>{
 
 /* the script for whoever records the four narrator voices */
 globalThis.window={};await import('file://'+P('js/strings.js').replace(/\\/g,'/'));const S=globalThis.window.STR;
-let md=`# نص التعليق الصوتي — حيوانات فرحة\n\nسجّل كل سطر في ملف mp3 لوحده، واحفظه باسم الملف المكتوب جنبه بالظبط، في الفولدر ده:\n\n\`voices/<الصوت>/<اللغة>/<اسم الملف>.mp3\`\n\n- الصوت: \`boy\` (ولد) · \`girl\` (بنت) · \`man\` (راجل) · \`woman\` (ست)\n- اللغة: \`ar\` · \`en\`\n- مثال: \`voices/girl/ar/animal.lion.mp3\`\n\nنصايح: سيب نص ثانية سكوت قبل وبعد كل جملة بالكتير، وخلّي الصوت فرحان وواضح. أي ملف مش موجود اللعبة هتقوله بصوت الجهاز لحد ما تضيفه. بعد ما تضيف الملفات شغّل \`node tools/build.mjs\` وارفع.\n\n## 1. جمل اللعبة\n\n| اسم الملف | عربي | English |\n|---|---|---|\n`;
+let md=`# نص التعليق الصوتي — وادي\n\nسجّل كل سطر في ملف mp3 لوحده، واحفظه باسم الملف المكتوب جنبه بالظبط، في الفولدر ده:\n\n\`voices/<الصوت>/<اللغة>/<اسم الملف>.mp3\`\n\n- الصوت: \`boy\` (ولد) · \`girl\` (بنت) · \`man\` (راجل) · \`woman\` (ست)\n- اللغة: \`ar\` · \`en\`\n- مثال: \`voices/girl/ar/animal.lion.mp3\`\n\nنصايح: سيب نص ثانية سكوت قبل وبعد كل جملة بالكتير، وخلّي الصوت فرحان وواضح. أي ملف مش موجود اللعبة هتقوله بصوت الجهاز لحد ما تضيفه. بعد ما تضيف الملفات شغّل \`node tools/build.mjs\` وارفع.\n\n## 1. جمل اللعبة\n\n| اسم الملف | عربي | English |\n|---|---|---|\n`;
 for(const k of Object.keys(S.ar.say))md+=`| \`${k}\` | ${S.ar.say[k]} | ${S.en.say[k]} |\n`;
 md+=`\n## 2. أسماء الحيوانات\n\nفي جملة «اضغط على صورة …» الاسم بيتقال لوحده بعد الجملة، فسجّله كلمة لوحدها.\n\n| اسم الملف | عربي | English |\n|---|---|---|\n`;
 for(const a of animals)md+=`| \`animal.${a.id}\` | ${a.ar} | ${a.en} |\n`;
