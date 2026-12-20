@@ -293,3 +293,51 @@ button{font:inherit;color:inherit}
 .dlg.acct .mcount>span{flex-basis:100%;text-align:center;font-size:16px}
 .dlg.acct .mcount .btn{min-width:46px;padding:4px 0;font-size:24px;line-height:1}
 .dlg.acct .mcount b{min-width:92px;text-align:center;font-size:20px;color:var(--woodLo)}
+/* ---------------- شطرنج الوادي / Wadi Chess ---------------- */
+.chess{display:grid;justify-items:center;gap:6px;height:100%;align-content:center}
+.chess{--bw:min(100%,calc(62svh - 70px),560px)}
+.cbw{position:relative;width:var(--bw);aspect-ratio:1;border-radius:6px;box-shadow:0 0 0 5px #6b4423,0 0 0 8px #3e2612,0 8px 18px #0006}
+.cb{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%;border-radius:4px;overflow:hidden}
+.cb .sq{border:0;padding:0;margin:0;position:relative;cursor:pointer;touch-action:manipulation}
+.cb .sq.l{background:#f1dfb4}.cb .sq.d{background:#b98a52}
+.cb .sq.last{box-shadow:inset 0 0 0 100px #f2c14e55}
+.cb .sq.sel{box-shadow:inset 0 0 0 4px #2f8a3e,inset 0 0 0 100px #8fd07f66}
+.cb .sq.dot::after{content:"";position:absolute;inset:38%;border-radius:50%;background:#2f8a3ecc}
+.cb .sq.cap::after{content:"";position:absolute;inset:5%;border-radius:50%;box-shadow:inset 0 0 0 5px #d8342ccc}
+.cb .sq.chk{background:radial-gradient(#ff5a4a,#d8342c 55%,transparent 75%)!important;animation:chk 1s ease-in-out infinite alternate}
+@keyframes chk{to{filter:brightness(1.25)}}
+.pcs{position:absolute;inset:0;pointer-events:none}
+.pc{position:absolute;width:12.5%;height:12.5%;padding:.4%;box-sizing:border-box;object-fit:contain;filter:drop-shadow(0 3px 2px #0007);will-change:transform}
+.pc.moving{z-index:5}
+.files{position:absolute;left:0;right:0;bottom:-22px;display:grid;grid-template-columns:repeat(8,1fr);font:700 12px Cairo;color:var(--muted);text-align:center;pointer-events:none}
+.tray{display:flex;align-items:center;gap:2px;min-height:34px;width:var(--bw);flex-wrap:wrap}
+.tray img{width:30px;height:30px;object-fit:contain;animation:popin .35s ease-out}
+.tray .tw{font:700 14px Cairo;padding:2px 10px;border-radius:12px;margin-inline-end:6px}
+.tw.w,.tdot.w{background:#f2c14e;color:#5a3a00}.tw.b,.tdot.b{background:#2d3550;color:#fff}
+.tdot{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:middle;box-shadow:0 0 0 2px #fff}
+@keyframes popin{from{transform:scale(0)}}
+.dust{position:absolute;border-radius:50%;background:radial-gradient(#e8d6b0,#c9a777 60%,transparent 70%);pointer-events:none;z-index:6}
+.ring{position:absolute;width:12.5%;height:12.5%;border-radius:50%;border:5px solid #d8342c;pointer-events:none;z-index:6}
+.skiphint{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:#0008;color:#fff;font:700 14px Cairo;padding:4px 12px;border-radius:12px;z-index:7;pointer-events:none}
+.chset{display:grid;gap:14px;justify-items:center;text-align:center}
+.chset .armies{display:flex;align-items:flex-end;justify-content:center;gap:6px;width:100%;height:min(26svh,200px)}
+.chset .armies img{min-width:0;max-width:23%;height:auto;max-height:100%;object-fit:contain;filter:drop-shadow(0 4px 3px #0005)}
+.chset .armies img:nth-child(2),.chset .armies img:nth-child(4){max-height:88%}
+.chset .armies span{font-size:40px;align-self:center}
+.chset .modes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chset .opts{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-weight:700}
+.chset .big1{font-size:22px;padding:10px 34px}
+.chset .legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font:600 14px Cairo;color:var(--muted)}
+.chset .legend span{display:flex;align-items:center;gap:4px}.chset .legend img{width:34px;height:34px;object-fit:contain}
+.promo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.promo .btn{display:grid;justify-items:center;gap:4px;padding:8px}.promo img{width:70px;height:70px;object-fit:contain}
+.chwin{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(42,29,20,.45)}
+.chwin .cup{background:var(--parch);padding:18px 26px 22px;border-radius:18px;box-shadow:inset 0 0 0 4px var(--parchLine),0 0 0 4px var(--plate),0 12px 40px #0008;text-align:center;max-width:94vw}
+.chwin h3{margin:.2em 0 0;font:400 clamp(26px,5vw,44px)/1.2 Lalezar,Cairo,sans-serif;color:var(--plate)}
+.chwin .chparade{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:min(24svh,170px)}
+.chwin .chparade img{height:62%;object-fit:contain;animation:jump .6s ease-in-out infinite alternate;filter:drop-shadow(0 5px 3px #0005)}
+.chwin .chparade img.king{height:100%}
+@keyframes jump{to{transform:translateY(-14%)}}
+@media (prefers-reduced-motion:reduce){.chwin .chparade img,.tray img,.cb .sq.chk{animation:none}}
+.tile .mini.chessmini{grid-template-columns:repeat(3,1fr);gap:0}
+.tile .mini.chessmini span{border-radius:0}.tile .mini.chessmini span.d{background:#b98a52}.tile .mini.chessmini span.l{background:#f1dfb4}
+.tile .mini.chessmini span img{object-fit:contain;padding:6%}

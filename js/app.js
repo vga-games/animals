@@ -324,7 +324,7 @@ async function accountScreen(){
 
 /* download every picture/sound/clip once so the game works offline */
 async function warmCache(progress){
-  const A=D.animals,urls=[...A.map(a=>img(a.id)),...A.filter(a=>a.face).map(a=>face(a.id)),...Object.keys(D.av||{}).map(ambUrl),...A.filter(a=>a.snd).map(a=>`media/snd/${a.id}.mp3?v=${D.mv[a.id]||1}`),...A.filter(a=>a.vid).map(a=>`media/vid/${a.id}.mp4?v=${D.mv[a.id]||1}`)];
+  const A=D.animals,urls=[...(D.cf||[]).map(f=>`media/chess/${f}?v=${D.cv||1}`),...A.map(a=>img(a.id)),...A.filter(a=>a.face).map(a=>face(a.id)),...Object.keys(D.av||{}).map(ambUrl),...A.filter(a=>a.snd).map(a=>`media/snd/${a.id}.mp3?v=${D.mv[a.id]||1}`),...A.filter(a=>a.vid).map(a=>`media/vid/${a.id}.mp4?v=${D.mv[a.id]||1}`)];
   if(!('caches' in window)){progress(1);return;}
   let c;try{c=await caches.open('wadi-media');}catch(e){progress(1);return;}
   const have=new Set((await c.keys()).map(r=>new URL(r.url).pathname+new URL(r.url).search));
@@ -422,10 +422,12 @@ function detail(id,list){
 }
 
 /* ---------------- games menu ---------------- */
-const GAMES=[{id:'memory',t:'gMemory'},{id:'sounds',t:'gSounds'},{id:'names',t:'gNames'},{id:'xmemory',t:'xMemory'},{id:'xsounds',t:'xSounds'},{id:'xnames',t:'xNames'}];
+const GAMES=[{id:'chess',t:'gChess'},{id:'memory',t:'gMemory'},{id:'sounds',t:'gSounds'},{id:'names',t:'gNames'},{id:'xmemory',t:'xMemory'},{id:'xsounds',t:'xSounds'},{id:'xnames',t:'xNames'}];
 function gamesMenu(){
   const t=L(),p=me(),size=p.size||9;
-  const mini=(g)=>{const xo=g.id[0]==='x',kind=xo?g.id.slice(1):g.id,pics=shuffle(ALL,9);
+  const mini=(g)=>{if(g.id==='chess'){const pc=['br','bk','bq','bp','','bp','wp','wn','wk'];
+      return `<button class="tile" data-g="chess"><span class="mini chessmini">${pc.map((x,i)=>`<span class="${i%2?'d':'l'}">${x?`<img src="media/chess/${x}_n.webp?v=${D.cv||1}" alt="">`:''}</span>`).join('')}${full?'':'<span class="badge">🔒</span>'}</span>${t[g.t]}<small>${p.games.chess?.best?'★'.repeat(p.games.chess.best):'&nbsp;'}</small></button>`;}
+    const xo=g.id[0]==='x',kind=xo?g.id.slice(1):g.id,pics=shuffle(ALL,9);
     const cells=pics.map((a,i)=>{if(xo&&[0,4,8].includes(i))return `<span>${I.x}</span>`;if(xo&&[2,6].includes(i))return `<span>${I.o}</span>`;
       if(kind==='memory'&&![0,4,7].includes(i))return '<span></span>';return `<span class="${[1,5].includes(i)?'f':''}"><img src="${img(a.id)}" alt=""></span>`;}).join('');
     const badge={memory:I.light,sounds:I.ear,names:I.book}[kind];
@@ -439,7 +441,7 @@ function gamesMenu(){
   on('#tHome',()=>mainMenu());on('#tFacts',()=>catalog());
   say(line('gamesIntro'));
 }
-function play(id){if(id[0]==='x')xo(id.slice(1));else solo(id);}
+function play(id){if(id==='chess')return window.WadiChess(KIT);if(id[0]==='x')xo(id.slice(1));else solo(id);}
 
 /* ---------------- solo games: names, sounds, memory ---------------- */
 function solo(kind){
@@ -577,6 +579,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMusic();stopTalk();stopAnimal();}else{syncMusic();checkUpdate();}});
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
 
-window.__wadi={db,me,solo,xo,detail,catalog,mainMenu,gamesMenu,signIn,settings};
+const KIT={D,frame,tb,on,status,L,set,me,fx,ac,blip,record,persist,gamesMenu,mainMenu,homeTools,accountScreen,isFull:()=>full};
+window.__wadi={db,me,solo,xo,detail,catalog,mainMenu,gamesMenu,signIn,settings,KIT};
 splash();
 })();
