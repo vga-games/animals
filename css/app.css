@@ -489,3 +489,65 @@ button{font:inherit;color:inherit}
 .catchmini span.pop img{width:70%;height:70%;border-radius:50%;border:2px solid #fff;object-fit:cover}
 @media (prefers-reduced-motion:reduce){.wanted img{animation:none}}
 @media (max-width:620px){.ct .field{gap:10px 6px;align-content:space-evenly}.ct .hole,.ct.h9 .hole{aspect-ratio:.95}.ct .pit{left:4%;right:4%}.ct .bush{height:32%}}
+/* ---------------- shared bits of the newer games ---------------- */
+.gbar{display:flex;justify-content:center;gap:6px;margin-bottom:6px}.gbar i{width:clamp(18px,3vw,30px);height:8px;border-radius:4px;background:var(--parchLine)}.gbar i.on{background:var(--plate)}.gbar i.cur{background:var(--gold)}
+.right{box-shadow:0 0 0 4px #4caf50,0 4px 0 var(--woodLo)!important}.wrong{animation:shakeX .4s}
+/* spell my name */
+.sp{display:grid;gap:12px;justify-items:center}
+.spimg{position:relative}.spimg img{width:clamp(150px,26vw,260px);aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 0 0 4px var(--wood)}
+.spimg .btn{position:absolute;bottom:-12px;min-height:40px}.spimg #spSay{inset-inline-start:-12px}.spimg #spSnd{inset-inline-end:-12px}
+.spslots,.sptiles{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.slot,.tile2{width:clamp(44px,7vw,64px);height:clamp(50px,8vw,72px);border-radius:10px;font:400 clamp(26px,4.4vw,42px)/1 Lalezar,Cairo,sans-serif;cursor:pointer;touch-action:manipulation}
+.slot{border:3px dashed var(--wood);background:#fff8;color:var(--ink)}.slot.full{border-style:solid;background:#fff}.slot.good{background:#c8e6c9;border-color:#4caf50}
+.tile2{border:0;background:linear-gradient(#f7d36b,var(--gold));color:var(--ink);box-shadow:0 4px 0 #b8860b}.tile2.used{visibility:hidden}
+.spword{font:400 clamp(30px,5vw,48px) Lalezar,Cairo,sans-serif;color:var(--plate);min-height:1.2em}
+/* who is hiding */
+.rv{display:grid;gap:14px;justify-items:center}
+.rvpic{position:relative;width:clamp(220px,40vw,420px);aspect-ratio:4/3;border-radius:12px;overflow:hidden;box-shadow:0 0 0 4px var(--wood)}.rvpic img{width:100%;height:100%;object-fit:cover}
+.rvcov{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--g),1fr)}
+.rvcov i{background:hsl(var(--h) 60% 62%);box-shadow:inset 0 0 0 2px #fff6;transition:transform .4s,opacity .4s}.rvcov i.off{transform:scale(0) rotate(90deg);opacity:0}
+.rvopts{display:grid;grid-template-columns:repeat(2,minmax(130px,1fr));gap:8px}.rvo{display:flex;gap:4px}.rva{flex:1;font-size:clamp(16px,2.2vw,22px)}.rvs{min-width:44px;padding:0}
+/* odd one out */
+.od{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,18px);align-items:center}.od.n6{grid-template-columns:repeat(3,1fr)}
+.odc{border:0;padding:0;background:#fff;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 0 0 3px var(--wood),0 4px 0 var(--woodLo);display:grid;font:700 clamp(13px,1.8vw,17px) Cairo,sans-serif;color:var(--ink)}
+.odc img{width:100%;aspect-ratio:4/3;object-fit:cover}.odc span{padding:4px}.odc.same{opacity:.55}
+.odwhy{text-align:center;font:700 clamp(16px,2.2vw,21px) Cairo,sans-serif;color:var(--plate);min-height:1.5em;margin-top:10px}
+@media (max-width:620px){.od{grid-template-columns:repeat(2,1fr)}}
+/* repeat the sounds */
+.sm{display:grid;gap:12px;justify-items:center}.smhead{display:flex;gap:20px;font:400 clamp(20px,3vw,28px) Lalezar,Cairo,sans-serif;color:var(--plate)}
+.smgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,2.4vw,22px)}.sm.n6 .smgrid{grid-template-columns:repeat(3,1fr)}
+.smb{border:0;cursor:pointer;border-radius:20px;padding:10px;display:grid;justify-items:center;gap:4px;background:hsl(var(--h) 55% 80%);box-shadow:0 6px 0 hsl(var(--h) 45% 50%);font:700 clamp(14px,1.8vw,18px) Cairo,sans-serif;color:var(--ink);transition:transform .1s,filter .1s;touch-action:manipulation}
+.smb img{width:clamp(80px,13vw,130px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff}
+.smb.lit{transform:scale(1.1);filter:brightness(1.25) saturate(1.3);box-shadow:0 0 0 6px #fff,0 0 30px hsl(var(--h) 90% 60%)}
+.smb.wrong{filter:grayscale(1)}
+/* count the animals */
+.cn{display:grid;gap:10px}.cnq{display:flex;align-items:center;justify-content:center;gap:10px;font:400 clamp(22px,3.4vw,34px) Lalezar,Cairo,sans-serif;color:var(--plate)}
+.cnq img{width:clamp(48px,7vw,70px);border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px #0004}
+.cnfield{position:relative;height:clamp(220px,40svh,360px);border-radius:14px;background:linear-gradient(#cdeaff,#e6f5c6 40%,#9ccc65)}
+.cni{position:absolute;border:0;padding:0;background:none;width:clamp(48px,9vw,86px);aspect-ratio:1;cursor:pointer;animation:wbob 1.4s ease-in-out infinite alternate}
+.cni img{width:100%;height:100%;border-radius:50%;border:3px solid #fff;object-fit:cover;box-shadow:0 3px 6px #0005}
+.cni.counted::after{content:attr(data-n);position:absolute;top:-8px;inset-inline-end:-8px;width:28px;height:28px;border-radius:50%;background:var(--found);color:#fff;font:700 16px/28px Cairo;text-align:center;box-shadow:0 2px 4px #0005}
+.cni.glow img{border-color:#4caf50;box-shadow:0 0 0 4px #4caf50}.cni.dim{opacity:.3}
+.cnn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.cnb{min-width:clamp(44px,7vw,60px);font:400 clamp(22px,3.2vw,30px) Lalezar,Cairo,sans-serif}
+/* true or false */
+.tf{display:grid;gap:12px;justify-items:center;text-align:center}
+.tfpic{position:relative}.tfpic img{width:clamp(200px,34vw,340px);aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 0 0 4px var(--wood)}.tfsnd{position:absolute;bottom:-12px;inset-inline-end:-12px}
+.tfq{font:400 clamp(22px,3.4vw,34px)/1.3 Lalezar,Cairo,sans-serif;color:var(--ink)}
+.tfbtns{display:flex;gap:16px}.tfbtns .btn{min-width:130px;font:400 clamp(20px,3vw,28px) Lalezar,Cairo,sans-serif}.tfy{background:linear-gradient(#a5d6a7,#66bb6a)!important}.tfn{background:linear-gradient(#ef9a9a,#e57373)!important}
+.tffact{max-width:640px;font:600 clamp(14px,1.9vw,17px)/1.7 Cairo,sans-serif;color:var(--muted)}
+.tfnext{min-height:46px}
+/* tiles of the newer games */
+.tile .mini.newmini{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;padding:8px}
+.newmini>span{background:#fff;border-radius:4px;overflow:hidden;width:30%;aspect-ratio:1;display:grid;place-items:center}
+.newmini>span img{width:100%;height:100%;object-fit:cover}
+.newmini .big1{width:62%!important;aspect-ratio:4/3!important}
+.m-spell .ltr{width:15%!important;aspect-ratio:.8!important;background:linear-gradient(#f7d36b,var(--gold))!important;font:400 clamp(12px,2vw,20px) Lalezar,Cairo;color:var(--ink)}
+.m-reveal .cov{position:relative;width:80%!important}.m-reveal .cov i{position:absolute;inset:0;background:conic-gradient(#e57373 0 25%,transparent 0 50%,#64b5f6 0 75%,#ffd54f 0)}
+.m-odd>span{width:44%}.m-odd .oddx{box-shadow:0 0 0 3px var(--gold)}
+.m-simon>span{width:44%;border-radius:50%}.m-simon>span.lit{box-shadow:0 0 0 3px #fff,0 0 12px var(--gold)}
+.m-count .cnt{position:relative;display:flex!important;gap:2px;align-items:center;justify-content:center;background:#cdeaff!important;width:86%!important}.m-count .cnt img{width:30%;height:auto;aspect-ratio:1;border-radius:50%}.m-count .cnt b{position:absolute;bottom:2px;inset-inline-end:4px;font:400 22px Lalezar;color:var(--found)}
+.m-tf .tfm{width:24%;font:700 20px Cairo}.m-tf .y{background:#a5d6a7!important}.m-tf .n{background:#ef9a9a!important}
+.m-spell .big1{width:80%!important}.m-spell .ltr{width:17%!important;aspect-ratio:1!important;font-size:clamp(11px,1.8vw,18px)!important}
+.m-count .cnt img{width:30%!important;height:auto!important;aspect-ratio:1;object-fit:cover}
+.m-reveal .cov{width:84%!important}
+.m-spell .big1{width:96%!important;aspect-ratio:2/1!important}

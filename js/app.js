@@ -422,11 +422,19 @@ function detail(id,list){
 }
 
 /* ---------------- games menu ---------------- */
-const GAMES=[{id:'chess',t:'gChess'},{id:'match',t:'gMatch'},{id:'mnames',t:'gMatchN'},{id:'puzzle',t:'gPuzzle'},{id:'homes',t:'gHomes'},{id:'catch',t:'gCatch'},{id:'memory',t:'gMemory'},{id:'sounds',t:'gSounds'},{id:'names',t:'gNames'},{id:'xmemory',t:'xMemory'},{id:'xsounds',t:'xSounds'},{id:'xnames',t:'xNames'}];
+const GAMES=[{id:'chess',t:'gChess'},{id:'match',t:'gMatch'},{id:'mnames',t:'gMatchN'},{id:'puzzle',t:'gPuzzle'},{id:'homes',t:'gHomes'},{id:'catch',t:'gCatch'},{id:'spell',t:'gSpell'},{id:'reveal',t:'gReveal'},{id:'odd',t:'gOdd'},{id:'simon',t:'gSimon'},{id:'count',t:'gCount'},{id:'tf',t:'gTF'},{id:'memory',t:'gMemory'},{id:'sounds',t:'gSounds'},{id:'names',t:'gNames'},{id:'xmemory',t:'xMemory'},{id:'xsounds',t:'xSounds'},{id:'xnames',t:'xNames'}];
 function gamesMenu(){
   const t=L(),p=me(),size=p.size||9;
   const mini=(g)=>{if(g.id==='chess'){const pc=['br','bk','bq','bp','','bp','wp','wn','wk'];
       return `<button class="tile" data-g="chess"><span class="mini chessmini">${pc.map((x,i)=>`<span class="${i%2?'d':'l'}">${x?`<img src="media/chess/${x}_n.webp?v=${D.cv||1}" alt="">`:''}</span>`).join('')}${full?'':'<span class="badge">🔒</span>'}</span>${t[g.t]}<small>${p.games.chess?.best?'★'.repeat(p.games.chess.best):'&nbsp;'}</small></button>`;}
+    if(['spell','reveal','odd','simon','count','tf'].includes(g.id)){const ps=shuffle(ALL.filter(a=>a.face),3),ln=set().lang,B={spell:'✏️',reveal:'🔍',odd:'🤔',simon:'🎵',count:'🔢',tf:'✅'}[g.id];
+      const body={spell:()=>`<span class="big1"><img src="${img(ps[0].id)}" alt=""></span>${[...(ln==='ar'?ps[0].ar.replace(/^ال/,''):ps[0].en.toUpperCase())].slice(0,4).map(c=>`<span class="ltr">${c}</span>`).join('')}`,
+        reveal:()=>`<span class="big1 cov"><img src="${img(ps[0].id)}" alt=""><i></i></span>`,
+        odd:()=>[0,1,2,3].map(i=>`<span class="${i===2?'oddx':''}"><img src="${img(i===2?ps[1].id:ps[0].id)}" alt=""></span>`).join(''),
+        simon:()=>ps.concat(ps[0]).map((a,i)=>`<span class="${i===1?'lit':''}"><img src="${face(a.id)}" alt=""></span>`).join(''),
+        count:()=>`<span class="big1 cnt">${[0,1,2].map(()=>`<img src="${face(ps[0].id)}" alt="">`).join('')}<b>${ln==='ar'?'٣':'3'}</b></span>`,
+        tf:()=>`<span class="big1"><img src="${img(ps[0].id)}" alt=""></span><span class="tfm y">✔</span><span class="tfm n">✘</span>`}[g.id]();
+      return `<button class="tile" data-g="${g.id}"><span class="mini newmini m-${g.id}">${body}<span class="badge">${B}</span></span>${t[g.t]}<small>${p.games[g.id]?.best?'★'.repeat(p.games[g.id].best):'&nbsp;'}</small></button>`;}
     if(g.id==='catch'){const fs=shuffle(ALL.filter(a=>a.face),3);return `<button class="tile" data-g="catch"><span class="mini catchmini">${[0,1,2,3,4,5].map(i=>`<span class="${[1,3,5].includes(i)?'pop':''}">${[1,3,5].includes(i)?`<img src="${face(fs[(i-1)/2].id)}" alt="">`:''}</span>`).join('')}<span class="badge">🎯</span></span>${t[g.t]}<small>${p.games.catch?.best?'★'.repeat(p.games.catch.best):'&nbsp;'}</small></button>`;}
     if(g.id==='homes'){const hs=['farm','ocean','desert'],an=hs.map(h=>shuffle(ALL.filter(a=>a.hab===h),1)[0]).filter(Boolean);return `<button class="tile" data-g="homes"><span class="mini homesmini">${hs.map(h=>`<span class="z-${h}"><i>${HOMES[h]}</i></span>`).join('')}${an.map(a=>`<span><img src="${img(a.id)}" alt=""></span>`).join('')}<span class="badge">🏡</span></span>${t[g.t]}<small>${p.games.homes?.best?'★'.repeat(p.games.homes.best):'&nbsp;'}</small></button>`;}
     if(g.id==='puzzle'){const a=shuffle(ALL,1)[0];return `<button class="tile" data-g="puzzle"><span class="mini pzmini">${[0,1,2,3,4,5,6,7,8].map(i=>`<span style="background-image:url('${img(a.id)}');background-position:${(i%3)*50}% ${(i/3|0)*50}%" class="${i===4?'out':''}"></span>`).join('')}<span class="badge">🧩</span></span>${t[g.t]}<small>${p.games.puzzle?.best?'★'.repeat(p.games.puzzle.best):'&nbsp;'}</small></button>`;}
@@ -446,7 +454,7 @@ function gamesMenu(){
   on('#tHome',()=>mainMenu());on('#tFacts',()=>catalog());
   say(line('gamesIntro'));
 }
-function play(id){if(id==='chess')return window.WadiChess(KIT);if(id==='match')return match();if(id==='mnames')return match('names');if(id==='puzzle')return puzzle();if(id==='homes')return homes();if(id==='catch')return catcher();if(id[0]==='x')xo(id.slice(1));else solo(id);}
+function play(id){if(id==='chess')return window.WadiChess(KIT);if(id==='match')return match();if(id==='mnames')return match('names');if(id==='puzzle')return puzzle();if(id==='homes')return homes();if(id==='catch')return catcher();const NG={spell,reveal,odd:oddOne,simon,count:counting,tf:trueFalse};if(NG[id])return NG[id]();if(id[0]==='x')xo(id.slice(1));else solo(id);}
 
 /* ---------------- solo games: names, sounds, memory ---------------- */
 function solo(kind){
@@ -720,6 +728,156 @@ function catcher(){
         <div class="row"><button class="btn primary" id="rAgain">${I.renew} ${t.again}</button><button class="btn" id="rGames">${I.grid} ${t.gamesMenu}</button></div></div>`;
       $('#board').append(r);on('#rAgain',()=>catcher());on('#rGames',()=>gamesMenu());talk('',anyLine('done'));},700);}
   score();newTarget();timer=setTimeout(pop,1200);
+}
+
+/* ---------------- shared end of a round of the newer games ---------------- */
+function endCard(gid,stars,msg,again){record(gid,stars);
+  setTimeout(()=>{const t=L();celebrate(t.congrats,`${esc(me()?.name||'')} ${'⭐'.repeat(stars)}`);
+    const r=document.createElement('div');r.className='result';r.innerHTML=`<div class="card"><h4>${t.done}</h4><div class="stars">${[1,2,3].map(s=>s<=stars?I.star:I.starOff).join('')}</div><p style="font-weight:700;margin:0">${msg}</p>
+      <div class="row"><button class="btn primary" id="rAgain">${I.renew} ${t.again}</button><button class="btn" id="rGames">${I.grid} ${t.gamesMenu}</button></div></div>`;
+    $('#board').append(r);on('#rAgain',again);on('#rGames',()=>gamesMenu());talk('',anyLine('done'));},900);}
+const bar=(i,n)=>`<div class="gbar">${[...Array(n)].map((_,k)=>`<i class="${k<i?'on':k===i?'cur':''}"></i>`).join('')}</div>`;
+const hard=()=>full&&(me().size||9)===16;
+const toolsStd=(extra='')=>extra+tb('tHelp','help',L().help)+'<span class="grow"></span>'+tb('tNew','renew',L().newGame)+tb('tGames','grid',L().gamesMenu)+homeTools();
+function bindStd(help,again){on('#tHelp',()=>talk('',{text:help}));on('#tNew',again);on('#tGames',()=>{stopTalk();gamesMenu();});on('#tHome',()=>{stopTalk();mainMenu();});}
+// a short bite of an animal's sound, for games that play many in a row
+let biteAu=null;
+function bite(a,sec=1.1){if(biteAu){biteAu.pause();biteAu=null;}if(!a.snd)return Promise.resolve();const au=new Audio(`media/snd/${a.id}.mp3?v=${D.mv[a.id]||1}`);au.volume=set().vol.animal;biteAu=au;
+  return new Promise(res=>{let done=false;const end=()=>{if(done)return;done=true;try{au.pause();}catch(e){}res();};au.play().catch(end);setTimeout(end,sec*1000);au.onended=end;});}
+const AR_DIG='٠١٢٣٤٥٦٧٨٩',num=n=>set().lang==='ar'?String(n).replace(/\d/g,d=>AR_DIG[d]):String(n);
+
+/* ---------------- spell my name: put the letters of the animal's name in order ---------------- */
+function spell(){
+  const t=L(),lang=set().lang,ROUNDS=5,H=hard();
+  const word=a=>lang==='ar'?a.ar.replace(/^ال/,''):a.en.toUpperCase();
+  const ok=a=>{const w=word(a);return lang==='ar'?/^[\u0621-\u064A]+$/.test(w)&&w.length>=2&&w.length<=(H?7:5):/^[A-Z]+$/.test(w)&&w.length<=(H?8:5);};
+  const list=shuffle(ALL.filter(ok),ROUNDS);let r=0,miss=0;
+  const ABC=lang==='ar'?'ابتثجحخدذرزسشصضطظعغفقكلمنهوي':'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  function round(){const a=list[r],w=[...word(a)],extra=H?shuffle([...ABC].filter(c=>!w.includes(c)),2):[];
+    const tiles=shuffle([...w,...extra].map((c,i)=>({c,i})));const slots=Array(w.length).fill(null);
+    frame({scene:'mix',plates:[t.gamesT,t.gSpell],body:`${bar(r,ROUNDS)}<div class="sp"><div class="spimg"><img src="${img(a.id)}" alt=""><button class="btn" id="spSay">${I.speak}</button>${a.snd?`<button class="btn" id="spSnd">${I.ear}</button>`:''}</div>
+        <div class="spslots" dir="${t.dir}">${w.map((_,k)=>`<button class="slot" data-k="${k}"></button>`).join('')}</div><div class="sptiles" dir="${t.dir}">${tiles.map((x,k)=>`<button class="tile2" data-k="${k}">${x.c}</button>`).join('')}</div><div class="spword" id="spWord"></div></div>`,
+      tools:toolsStd(),status:esc(t.spellIntro)});
+    on('#spSay',()=>say(nameLine(a)));on('#spSnd',()=>playAnimal(a));bindStd(t.helpSpell,spell);
+    const draw=()=>{$$('.slot').forEach((s,k)=>{const x=slots[k];s.textContent=x===null?'':tiles[x].c;s.classList.toggle('full',x!==null);});
+      $$('.tile2').forEach((b,k)=>b.classList.toggle('used',slots.includes(k)));};
+    $$('.tile2').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(slots.includes(k))return;const e=slots.indexOf(null);if(e<0)return;fx.click();slots[e]=k;draw();
+      if(!slots.includes(null))check();});
+    $$('.slot').forEach(s=>s.onclick=()=>{const k=+s.dataset.k;if(slots[k]===null||s.classList.contains('good'))return;fx.click();slots[k]=null;draw();});
+    function check(){const got=slots.map(x=>tiles[x].c).join('');
+      if(got===w.join('')){fx.good();$$('.slot').forEach(s=>s.classList.add('good'));$('#spWord').textContent=lang==='ar'?a.ar:a.en;popFace(a,$('.spimg img'));
+        talk('',nameLine(a)).then(()=>{r++;if(r<ROUNDS)round();else endCard('spell',miss===0?3:miss<=2?2:1,t.spellDone(ROUNDS,miss),spell);});return;}
+      miss++;fx.bad();
+      // letters in the right place stay; the others go back
+      $$('.slot').forEach((s,k)=>{if(tiles[slots[k]].c===w[k])s.classList.add('good');else{s.classList.remove('wrong');void s.offsetWidth;s.classList.add('wrong');}});
+      setTimeout(()=>{slots.forEach((x,k)=>{if(tiles[x].c!==w[k])slots[k]=null;});$$('.slot').forEach(s=>s.classList.remove('wrong'));draw();},600);
+      status(`<span style="color:var(--found)">${esc(t.spellAgain)}</span>`);}
+    draw();say(nameLine(a));}
+  round();
+}
+
+/* ---------------- who is hiding? the picture uncovers bit by bit; name the animal early for more stars ---------------- */
+function reveal(){
+  const t=L(),lang=set().lang,ROUNDS=5,G=hard()?5:4;const list=shuffle(ALL,ROUNDS);let r=0,score=0,timer=0;
+  cleanup.push(()=>clearTimeout(timer));
+  function round(){const a=list[r],opts=shuffle([a,...shuffle(ALL.filter(x=>x.id!==a.id),3)]);let open=0,over=false;const order=shuffle([...Array(G*G).keys()]);
+    frame({scene:'mix',plates:[t.gamesT,t.gReveal],body:`${bar(r,ROUNDS)}<div class="rv"><div class="rvpic"><img src="${img(a.id)}" alt=""><div class="rvcov" style="--g:${G}">${order.map((_,k)=>`<i data-k="${k}" style="--h:${(k*47)%360}"></i>`).join('')}</div></div>
+        <div class="rvopts">${opts.map((o,k)=>`<span class="rvo"><button class="btn rva" data-k="${k}">${esc(o[lang])}</button><button class="btn rvs" data-k="${k}" aria-label="${esc(t.hearName)}">${I.speak}</button></span>`).join('')}</div></div>`,
+      tools:toolsStd(),status:esc(t.revealIntro)});bindStd(t.helpReveal,()=>{clearTimeout(timer);reveal();});
+    const step=()=>{if(over||!$('.rvcov'))return;if(open<order.length){$(`.rvcov i[data-k="${order[open]}"]`).classList.add('off');open++;timer=setTimeout(step,open<3?900:1300);}};
+    timer=setTimeout(step,700);
+    $$('.rvs').forEach(b=>b.onclick=()=>say(nameLine(opts[+b.dataset.k])));
+    $$('.rva').forEach(b=>b.onclick=()=>{if(over)return;const o=opts[+b.dataset.k];
+      if(o.id!==a.id){fx.bad();b.disabled=true;b.classList.add('wrong');status(`<span style="color:var(--found)">${esc(t.revealNo)}</span>`);return;}
+      over=true;clearTimeout(timer);const left=order.length-open,pts=left>=order.length*.6?3:left>=order.length*.3?2:1;score+=pts;fx.good();b.classList.add('right');
+      $$('.rvcov i').forEach(i=>i.classList.add('off'));popFace(a,$('.rvpic'));status(`${'⭐'.repeat(pts)} — ${esc(a[lang])}`);
+      Promise.all([say(nameLine(a)),new Promise(r2=>setTimeout(r2,1400))]).then(()=>{r++;if(r<ROUNDS)round();else{const avg=score/ROUNDS;endCard('reveal',avg>=2.4?3:avg>=1.6?2:1,t.revealDone(score,ROUNDS*3),reveal);}});});}
+  round();
+}
+
+/* ---------------- odd one out: three live in the same kind of place, one does not ---------------- */
+function oddOne(){
+  const t=L(),lang=set().lang,ROUNDS=6,n=hard()?6:4;let r=0,miss=0;
+  const grp=h=>HOMEGROUPS.findIndex(g=>g.includes(h)),habsOf=gi=>HOMEGROUPS[gi];
+  function round(){let gs=shuffle(HOMEGROUPS.map((_,i)=>i).filter(i=>ALL.filter(a=>grp(a.hab)===i).length>=n-1));if(gs.length<2)gs=[0,3];
+    const same=gs[0],diff=gs[1],main=shuffle(ALL.filter(a=>grp(a.hab)===same),n-1),odd=shuffle(ALL.filter(a=>grp(a.hab)===diff),1)[0],pics=shuffle([...main,odd]);let done=false;
+    frame({scene:'mix',plates:[t.gamesT,t.gOdd],body:`${bar(r,ROUNDS)}<div class="od n${n}">${pics.map((a,k)=>`<button class="odc" data-k="${k}"><img src="${img(a.id)}" alt=""><span>${esc(a[lang])}</span></button>`).join('')}</div><div class="odwhy" id="odWhy"></div>`,
+      tools:toolsStd(),status:esc(t.oddIntro)});bindStd(t.helpOdd,oddOne);
+    $$('.odc').forEach(b=>b.onclick=()=>{if(done)return;const a=pics[+b.dataset.k];
+      if(a!==odd){miss++;fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');status(`<span style="color:var(--found)">${esc(t.oddNo(a[lang],D.habitats[a.hab][lang]))}</span>`);return;}
+      done=true;fx.good();b.classList.add('right');popFace(a,b);$$('.odc').forEach(x=>{if(x!==b)x.classList.add('same');});
+      const why=t.oddWhy(a[lang],D.habitats[a.hab][lang],[...new Set(main.map(m=>D.habitats[m.hab][lang]))].join(lang==='ar'?' و':' & '));$('#odWhy').textContent=why;status(esc(why));
+      Promise.all([say(nameLine(a)),new Promise(r2=>setTimeout(r2,2600))]).then(()=>{r++;if(r<ROUNDS)round();else endCard('odd',miss===0?3:miss<=2?2:1,t.tries(ROUNDS+miss,ROUNDS),oddOne);});});}
+  round();
+}
+
+/* ---------------- repeat the sounds: the animals call in order, the child repeats the order ---------------- */
+function simon(){
+  const t=L(),lang=set().lang,n=hard()?6:4,pool=SOUNDED.filter(a=>a.face).length>=n?SOUNDED.filter(a=>a.face):SOUNDED,an=shuffle(pool,n);
+  const seq=[];let pos=0,lives=2,busy=true,best=0;
+  frame({scene:null,plates:[t.gamesT,t.gSimon],body:`<div class="sm n${n}"><div class="smhead"><span id="smLv"></span><span id="smLife"></span></div><div class="smgrid">${an.map((a,k)=>`<button class="smb" data-k="${k}" style="--h:${k*60}"><img src="${face(a.id)}" alt=""><span>${esc(a[lang])}</span></button>`).join('')}</div></div>`,
+    tools:toolsStd(tb('tStart','play',t.simonStart)),status:esc(t.simonIntro)});bindStd(t.helpSimon,simon);
+  const head=()=>{$('#smLv').textContent=t.simonLevel(num(seq.length));$('#smLife').textContent='❤️'.repeat(lives)+'🤍'.repeat(2-lives);};
+  const lit=async k=>{const b=$(`.smb[data-k="${k}"]`);if(!b)return;b.classList.add('lit');await bite(an[k],.9);b.classList.remove('lit');};
+  async function show(){busy=true;head();status(esc(t.simonListen));await new Promise(r=>setTimeout(r,600));
+    for(const k of seq){if(!$('.sm'))return;await lit(k);await new Promise(r=>setTimeout(r,Math.max(150,350-seq.length*20)));}
+    pos=0;busy=false;status(esc(t.simonYour));}
+  function next(){seq.push(Math.random()*n|0);show();}
+  $$('.smb').forEach(b=>b.onclick=async()=>{if(busy)return;const k=+b.dataset.k;b.classList.add('lit');bite(an[k],.6).then(()=>b.classList.remove('lit'));
+    if(k!==seq[pos]){busy=true;fx.bad();b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),500);lives--;head();
+      if(lives<=0){const lv=best;endCard('simon',lv>=7?3:lv>=4?2:1,t.simonDone(num(lv)),simon);return;}
+      status(`<span style="color:var(--found)">${esc(t.simonOops)}</span>`);setTimeout(show,1200);return;}
+    pos++;if(pos===seq.length){busy=true;best=seq.length;fx.good();popFace(an[k],b);status(esc(t.simonGood));setTimeout(next,1100);}});
+  on('#tStart',()=>{if(seq.length)return;$('#tStart').disabled=true;next();});
+  head();
+}
+
+/* ---------------- count the animals ---------------- */
+function counting(){
+  const t=L(),lang=set().lang,ROUNDS=6,MAX=hard()?10:5;let r=0,miss=0;
+  function round(){const fp=ALL.filter(a=>a.face).length>=6?ALL.filter(a=>a.face):ALL,gi=h=>HOMEGROUPS.findIndex(g=>g.includes(h)),a0=shuffle(fp,1)[0],
+      // the other animals come from other kinds of places, so they never look like the one being counted
+      oth=shuffle(fp.filter(x=>gi(x.hab)!==gi(a0.hab)),2),pick=[a0,...(oth.length===2?oth:shuffle(fp.filter(x=>x!==a0),2))],a=pick[0],k=1+Math.random()*MAX|0,others=Math.min(MAX,1+Math.random()*4|0);
+    const items=shuffle([...Array(k)].map(()=>a).concat([...Array(others)].map((_,i)=>pick[1+i%2])));
+    // places on a loose grid with a little jitter, so animals never cover each other
+    const cells=shuffle([...Array(20).keys()]).slice(0,items.length);let done=false,tapped=0;
+    frame({scene:'mix',plates:[t.gamesT,t.gCount],body:`${bar(r,ROUNDS)}<div class="cn"><div class="cnq"><img src="${face(a.id)}" alt=""><b>${esc(t.countQ(a[lang]))}</b></div>
+        <div class="cnfield">${items.map((x,i)=>{const c=cells[i],cx=(c%5)*20+4+Math.random()*7,cy=(c/5|0)*25+3+Math.random()*7;return `<button class="cni" data-i="${i}" style="left:${cx}%;top:${cy}%;animation-delay:${-Math.random()*2}s"><img src="${face(x.id)}" alt=""></button>`;}).join('')}</div>
+        <div class="cnn">${[...Array(MAX)].map((_,i)=>`<button class="btn cnb" data-n="${i+1}">${num(i+1)}</button>`).join('')}</div></div>`,
+      tools:toolsStd(),status:esc(t.countIntro)});bindStd(t.helpCount,counting);
+    // tapping an animal of the asked kind numbers it, to help counting
+    $$('.cni').forEach(b=>b.onclick=()=>{const x=items[+b.dataset.i];if(x!==a){fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');return;}
+      if(b.dataset.n)return;tapped++;b.dataset.n=num(tapped);b.classList.add('counted');fx.click();});
+    $$('.cnb').forEach(b=>b.onclick=()=>{if(done)return;const v=+b.dataset.n;
+      if(v!==k){miss++;fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');status(`<span style="color:var(--found)">${esc(t.countNo)}</span>`);return;}
+      done=true;fx.good();b.classList.add('right');$$('.cni').forEach(x=>{if(items[+x.dataset.i]===a)x.classList.add('glow');else x.classList.add('dim');});
+      status(esc(t.countYes(num(k),a[lang])));
+      Promise.all([say(nameLine(a)),new Promise(r2=>setTimeout(r2,1800))]).then(()=>{r++;if(r<ROUNDS)round();else endCard('count',miss===0?3:miss<=2?2:1,t.tries(ROUNDS+miss,ROUNDS),counting);});});}
+  round();
+}
+
+/* ---------------- true or false: about where an animal lives, its sound, or its picture ---------------- */
+function trueFalse(){
+  const t=L(),lang=set().lang,ROUNDS=8;let r=0,miss=0;
+  const first=s=>{const m=s.split(/[.!؟?]/)[0];return m.length>170?m.slice(0,170)+'…':m+'.';};
+  function makeQ(){const a=shuffle(ALL,1)[0],truth=Math.random()<.5,kind=shuffle(a.snd?['home','sound','pic']:['home','pic'],1)[0];
+    if(kind==='home'){const h=truth?a.hab:shuffle(Object.keys(D.habitats).filter(x=>HOMEGROUPS.findIndex(g=>g.includes(x))!==HOMEGROUPS.findIndex(g=>g.includes(a.hab))),1)[0];
+      return {a,truth,kind,show:img(a.id),text:t.tfHome(a[lang],D.habitats[h][lang])};}
+    if(kind==='sound'){const b=truth?a:shuffle(SOUNDED.filter(x=>x.id!==a.id),1)[0];return {a,truth,kind,show:img(a.id),snd:b,text:t.tfSound(a[lang])};}
+    const b=truth?a:shuffle(ALL.filter(x=>x.id!==a.id),1)[0];return {a,truth,kind,show:img(b.id),text:t.tfPic(a[lang])};}
+  function round(){const q=makeQ();let done=false;
+    frame({scene:'mix',plates:[t.gamesT,t.gTF],body:`${bar(r,ROUNDS)}<div class="tf"><div class="tfpic"><img src="${q.show}" alt="">${q.snd?`<button class="btn tfsnd" id="tfSnd">${I.ear}</button>`:''}</div>
+        <div class="tfq">${esc(q.text)}</div><div class="tfbtns"><button class="btn tfy" data-v="1">✔ ${t.tfYes}</button><button class="btn tfn" data-v="0">✘ ${t.tfNo}</button></div><div class="tffact" id="tfFact"></div></div>`,
+      tools:toolsStd(),status:esc(t.tfIntro)});bindStd(t.helpTF,trueFalse);
+    if(q.snd){on('#tfSnd',()=>playAnimal(q.snd));setTimeout(()=>playAnimal(q.snd),400);}
+    $$('.tfbtns .btn').forEach(b=>b.onclick=()=>{if(done)return;done=true;const right=(b.dataset.v==='1')===q.truth;
+      if(right){fx.good();b.classList.add('right');popFace(q.a,$('.tfpic'));}else{miss++;fx.bad();b.classList.add('wrong');$(`.tfbtns [data-v="${q.truth?1:0}"]`).classList.add('right');}
+      // after each answer: the true fact, and the right picture
+      $('.tfpic img').src=img(q.a.id);$('#tfFact').innerHTML=`<b>${esc(q.a[lang])}:</b> ${esc(first(lang==='ar'?q.a.far:q.a.fen))}`;
+      status(right?esc(t.tfRight):`<span style="color:var(--found)">${esc(q.truth?t.tfWasTrue:t.tfWasFalse)}</span>`);
+      const nx=document.createElement('button');nx.className='btn primary tfnext';nx.innerHTML=`${I.fwd} ${t.next}`;$('.tf').append(nx);
+      nx.onclick=()=>{fx.click();r++;if(r<ROUNDS)round();else endCard('tf',miss===0?3:miss<=2?2:1,t.tfDone(ROUNDS-miss,ROUNDS),trueFalse);};});}
+  round();
 }
 
 /* ---------------- settings, results, credits ---------------- */
