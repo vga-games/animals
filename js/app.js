@@ -432,7 +432,7 @@ function gamesMenu(){
         reveal:()=>`<span class="big1 cov"><img src="${img(ps[0].id)}" alt=""><i></i></span>`,
         odd:()=>[0,1,2,3].map(i=>`<span class="${i===2?'oddx':''}"><img src="${img(i===2?ps[1].id:ps[0].id)}" alt=""></span>`).join(''),
         simon:()=>ps.concat(ps[0]).map((a,i)=>`<span class="${i===1?'lit':''}"><img src="${face(a.id)}" alt=""></span>`).join(''),
-        count:()=>`<span class="big1 cnt">${[0,1,2].map(()=>`<img src="${face(ps[0].id)}" alt="">`).join('')}<b>${ln==='ar'?'٣':'3'}</b></span>`,
+        count:()=>`<span class="big1 cnt">${[0,1,2].map(()=>`<img src="${face(ps[0].id)}" alt="">`).join('')}<b>3</b></span>`,
         tf:()=>`<span class="big1"><img src="${img(ps[0].id)}" alt=""></span><span class="tfm y">✔</span><span class="tfm n">✘</span>`}[g.id]();
       return `<button class="tile" data-g="${g.id}"><span class="mini newmini m-${g.id}">${body}<span class="badge">${B}</span></span>${t[g.t]}<small>${p.games[g.id]?.best?'★'.repeat(p.games[g.id].best):'&nbsp;'}</small></button>`;}
     if(g.id==='catch'){const fs=shuffle(ALL.filter(a=>a.face),3);return `<button class="tile" data-g="catch"><span class="mini catchmini">${[0,1,2,3,4,5].map(i=>`<span class="${[1,3,5].includes(i)?'pop':''}">${[1,3,5].includes(i)?`<img src="${face(fs[(i-1)/2].id)}" alt="">`:''}</span>`).join('')}<span class="badge">🎯</span></span>${t[g.t]}<small>${p.games.catch?.best?'★'.repeat(p.games.catch.best):'&nbsp;'}</small></button>`;}
@@ -718,7 +718,7 @@ function catcher(){
     if(u.a.id===target.id){clearTimeout(u.tm);up.delete(i);caught++;fx.good();h.classList.add('got');popFace(u.a,h);
       const s=document.createElement('i');s.className='boom';s.textContent=['⭐','✨','🎉'][caught%3];h.append(s);setTimeout(()=>s.remove(),700);
       setTimeout(()=>{h.classList.remove('up','got');},450);score();
-      if(caught>=GOAL)return finish();newTarget();}
+      if(caught>=GOAL)return finish();if(caught%3===0)levelUp(t.catchFaster,`${caught} / ${GOAL}`,{block:false});newTarget();}
     else{miss++;fx.bad();h.classList.remove('nope');void h.offsetWidth;h.classList.add('nope');status(`<span style="color:var(--found)">${esc(t.catchNo(u.a[lang]))}</span>`);}}));
   on('#tRepeat',announce);on('#tHelp',()=>talk('',{text:hard?t.helpCatchHard:t.helpCatch}));on('#tNew',()=>{over=true;clearTimeout(timer);catcher();});
   on('#tGames',()=>{over=true;stopTalk();gamesMenu();});on('#tHome',()=>{over=true;stopTalk();mainMenu();});
@@ -731,6 +731,19 @@ function catcher(){
       $('#board').append(r);on('#rAgain',()=>catcher());on('#rGames',()=>gamesMenu());talk('',anyLine('done'));},700);}
   score();newTarget();timer=setTimeout(pop,1200);
 }
+
+/* ---------------- a short celebration between one round or level and the next ---------------- */
+function levelUp(title,sub,{block=true}={}){const t=L(),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sub=sub??t.cheers[Math.random()*t.cheers.length|0];
+  [523,659,784,1047].forEach((f,i)=>blip(f,.12,'triangle',1.2,i*.09));
+  const o=document.createElement('div');o.className='lvup'+(block?' block':'');o.setAttribute('role','status');
+  o.innerHTML=`<div class="lvb"><div class="lvs">${['⭐','🎉','✨','🌟','🎈'].map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('')}</div><b>${esc(title)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>`;
+  document.body.append(o);
+  if(!still){const cv=document.createElement('canvas');o.prepend(cv);const g=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,COL=['#e9c46a','#e76f51','#2a9d8f','#f4a261','#8ab17d','#e63946','#457b9d'];
+    const P=Array.from({length:90},()=>({x:W/2,y:H*.45,vx:(Math.random()-.5)*16,vy:-4-Math.random()*10,r:4+Math.random()*4,a:Math.random()*6,c:COL[Math.random()*7|0]}));
+    const t0=performance.now();const step=now=>{if(!o.isConnected)return;g.clearRect(0,0,W,H);for(const q of P){q.x+=q.vx;q.y+=q.vy;q.vy+=.35;q.vx*=.985;q.a+=.2;g.save();g.translate(q.x,q.y);g.rotate(q.a);g.fillStyle=q.c;g.fillRect(-q.r,-q.r/2,q.r*2,q.r);g.restore();}
+      if(now-t0<1600)requestAnimationFrame(step);};requestAnimationFrame(step);}
+  return new Promise(res=>setTimeout(()=>{o.classList.add('out');setTimeout(()=>{o.remove();res();},250);},still?700:block?1500:1200));}
 
 /* ---------------- shared end of a round of the newer games ---------------- */
 function endCard(gid,stars,msg,again){record(gid,stars);
@@ -746,7 +759,8 @@ function bindStd(help,again){on('#tHelp',()=>talk('',{text:help}));on('#tNew',ag
 let biteAu=null;
 function bite(a,sec=1.1){if(biteAu){biteAu.pause();biteAu=null;}if(!a.snd)return Promise.resolve();const au=new Audio(`media/snd/${a.id}.mp3?v=${D.mv[a.id]||1}`);au.volume=set().vol.animal;biteAu=au;
   return new Promise(res=>{let done=false;const end=()=>{if(done)return;done=true;try{au.pause();}catch(e){}res();};au.play().catch(end);setTimeout(end,sec*1000);au.onended=end;});}
-const AR_DIG='٠١٢٣٤٥٦٧٨٩',num=n=>set().lang==='ar'?String(n).replace(/\d/g,d=>AR_DIG[d]):String(n);
+// numbers are always written 1 2 3
+const num=n=>String(n);
 
 /* ---------------- spell my name: put the letters of the animal's name in order ---------------- */
 function spell(){
@@ -768,7 +782,7 @@ function spell(){
     $$('.slot').forEach(s=>s.onclick=()=>{const k=+s.dataset.k;if(slots[k]===null||s.classList.contains('good'))return;fx.click();slots[k]=null;draw();});
     function check(){const got=slots.map(x=>tiles[x].c).join('');
       if(got===w.join('')){fx.good();$$('.slot').forEach(s=>s.classList.add('good'));$('#spWord').textContent=lang==='ar'?a.ar:a.en;popFace(a,$('.spimg img'));
-        talk('',nameLine(a)).then(()=>{r++;if(r<ROUNDS)round();else endCard('spell',miss===0?3:miss<=2?2:1,t.spellDone(ROUNDS,miss),spell);});return;}
+        talk('',nameLine(a)).then(()=>{r++;if(r<ROUNDS)levelUp(L().roundUp(num(r),num(ROUNDS))).then(round);else endCard('spell',miss===0?3:miss<=2?2:1,t.spellDone(ROUNDS,miss),spell);});return;}
       miss++;fx.bad();
       // letters in the right place stay; the others go back
       $$('.slot').forEach((s,k)=>{if(tiles[slots[k]].c===w[k])s.classList.add('good');else{s.classList.remove('wrong');void s.offsetWidth;s.classList.add('wrong');}});
@@ -793,7 +807,7 @@ function reveal(){
       if(o.id!==a.id){fx.bad();b.disabled=true;b.classList.add('wrong');status(`<span style="color:var(--found)">${esc(t.revealNo)}</span>`);return;}
       over=true;clearTimeout(timer);const left=order.length-open,pts=left>=order.length*.6?3:left>=order.length*.3?2:1;score+=pts;fx.good();b.classList.add('right');
       $$('.rvcov i').forEach(i=>i.classList.add('off'));popFace(a,$('.rvpic'));status(`${'⭐'.repeat(pts)} — ${esc(a[lang])}`);
-      Promise.all([say(nameLine(a)),new Promise(r2=>setTimeout(r2,1400))]).then(()=>{r++;if(r<ROUNDS)round();else{const avg=score/ROUNDS;endCard('reveal',avg>=2.4?3:avg>=1.6?2:1,t.revealDone(score,ROUNDS*3),reveal);}});});}
+      Promise.all([say(nameLine(a)),new Promise(r2=>setTimeout(r2,1400))]).then(()=>{r++;if(r<ROUNDS)levelUp(L().roundUp(num(r),num(ROUNDS))).then(round);else{const avg=score/ROUNDS;endCard('reveal',avg>=2.4?3:avg>=1.6?2:1,t.revealDone(score,ROUNDS*3),reveal);}});});}
   round();
 }
 
@@ -809,7 +823,7 @@ function oddOne(){
       if(a!==odd){miss++;fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');status(`<span style="color:var(--found)">${esc(t.oddNo(a[lang],D.habitats[a.hab][lang]))}</span>`);return;}
       done=true;fx.good();b.classList.add('right');popFace(a,b);$$('.odc').forEach(x=>{if(x!==b)x.classList.add('same');});
       const why=t.oddWhy(a[lang],D.habitats[a.hab][lang],[...new Set(main.map(m=>D.habitats[m.hab][lang]))].join(lang==='ar'?' و':' & '));$('#odWhy').textContent=why;status(esc(why));
-      Promise.all([say(nameLine(a)),new Promise(r2=>setTimeout(r2,2600))]).then(()=>{r++;if(r<ROUNDS)round();else endCard('odd',miss===0?3:miss<=2?2:1,t.tries(ROUNDS+miss,ROUNDS),oddOne);});});}
+      Promise.all([say(nameLine(a)),new Promise(r2=>setTimeout(r2,2600))]).then(()=>{r++;if(r<ROUNDS)levelUp(L().roundUp(num(r),num(ROUNDS))).then(round);else endCard('odd',miss===0?3:miss<=2?2:1,t.tries(ROUNDS+miss,ROUNDS),oddOne);});});}
   round();
 }
 
@@ -829,7 +843,7 @@ function simon(){
     if(k!==seq[pos]){busy=true;fx.bad();b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),500);lives--;head();
       if(lives<=0){const lv=best;endCard('simon',lv>=7?3:lv>=4?2:1,t.simonDone(num(lv)),simon);return;}
       status(`<span style="color:var(--found)">${esc(t.simonOops)}</span>`);setTimeout(show,1200);return;}
-    pos++;if(pos===seq.length){busy=true;best=seq.length;fx.good();popFace(an[k],b);status(esc(t.simonGood));setTimeout(next,1100);}});
+    pos++;if(pos===seq.length){busy=true;best=seq.length;fx.good();popFace(an[k],b);status(esc(t.simonGood));setTimeout(()=>levelUp(t.simonUp(num(seq.length+1)),'⭐'.repeat(Math.min(5,seq.length))).then(next),500);}});
   on('#tStart',()=>{if(seq.length)return;$('#tStart').disabled=true;next();});
   head();
 }
@@ -844,7 +858,7 @@ function counting(){
     // places on a loose grid with a little jitter, so animals never cover each other
     const cells=shuffle([...Array(20).keys()]).slice(0,items.length);let done=false,tapped=0;
     frame({scene:'mix',plates:[t.gamesT,t.gCount],body:`${bar(r,ROUNDS)}<div class="cn"><div class="cnq"><img src="${face(a.id)}" alt=""><b>${esc(t.countQ(a[lang]))}</b></div>
-        <div class="cnfield">${items.map((x,i)=>{const c=cells[i],cx=(c%5)*20+4+Math.random()*7,cy=(c/5|0)*25+3+Math.random()*7;return `<button class="cni" data-i="${i}" style="left:${cx}%;top:${cy}%;animation-delay:${-Math.random()*2}s"><img src="${face(x.id)}" alt=""></button>`;}).join('')}</div>
+        <div class="cnfield">${items.map((x,i)=>{const c=cells[i],fx=((c%5)+Math.random()*.5)/4.5,fy=((c/5|0)+Math.random()*.5)/3.5;return `<button class="cni" data-i="${i}" style="left:calc(${fx.toFixed(3)} * (100% - var(--s)));top:calc(${fy.toFixed(3)} * (100% - var(--s)));animation-delay:${-Math.random()*2}s"><img src="${face(x.id)}" alt=""></button>`;}).join('')}</div>
         <div class="cnn">${[...Array(MAX)].map((_,i)=>`<button class="btn cnb" data-n="${i+1}">${num(i+1)}</button>`).join('')}</div></div>`,
       tools:toolsStd(),status:esc(t.countIntro)});bindStd(t.helpCount,counting);
     // tapping an animal of the asked kind numbers it, to help counting
@@ -854,7 +868,7 @@ function counting(){
       if(v!==k){miss++;fx.bad();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');status(`<span style="color:var(--found)">${esc(t.countNo)}</span>`);return;}
       done=true;fx.good();b.classList.add('right');$$('.cni').forEach(x=>{if(items[+x.dataset.i]===a)x.classList.add('glow');else x.classList.add('dim');});
       status(esc(t.countYes(num(k),a[lang])));
-      Promise.all([say(nameLine(a)),new Promise(r2=>setTimeout(r2,1800))]).then(()=>{r++;if(r<ROUNDS)round();else endCard('count',miss===0?3:miss<=2?2:1,t.tries(ROUNDS+miss,ROUNDS),counting);});});}
+      Promise.all([say(nameLine(a)),new Promise(r2=>setTimeout(r2,1800))]).then(()=>{r++;if(r<ROUNDS)levelUp(L().roundUp(num(r),num(ROUNDS))).then(round);else endCard('count',miss===0?3:miss<=2?2:1,t.tries(ROUNDS+miss,ROUNDS),counting);});});}
   round();
 }
 
@@ -878,7 +892,7 @@ function trueFalse(){
       $('.tfpic img').src=img(q.a.id);$('#tfFact').innerHTML=`<b>${esc(q.a[lang])}:</b> ${esc(first(lang==='ar'?q.a.far:q.a.fen))}`;
       status(right?esc(t.tfRight):`<span style="color:var(--found)">${esc(q.truth?t.tfWasTrue:t.tfWasFalse)}</span>`);
       const nx=document.createElement('button');nx.className='btn primary tfnext';nx.innerHTML=`${I.fwd} ${t.next}`;$('.tf').append(nx);
-      nx.onclick=()=>{fx.click();r++;if(r<ROUNDS)round();else endCard('tf',miss===0?3:miss<=2?2:1,t.tfDone(ROUNDS-miss,ROUNDS),trueFalse);};});}
+      nx.onclick=()=>{fx.click();r++;if(r<ROUNDS)levelUp(L().roundUp(num(r),num(ROUNDS))).then(round);else endCard('tf',miss===0?3:miss<=2?2:1,t.tfDone(ROUNDS-miss,ROUNDS),trueFalse);};});}
   round();
 }
 
