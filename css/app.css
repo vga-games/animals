@@ -595,8 +595,12 @@ body{background:url("../media/coast.webp") center/cover fixed,var(--desk)}
 @media (max-width:520px){.plate{padding-inline:10px}.plate::after{display:none}}
 .logo .wordmark{display:block;height:clamp(120px,22vw,190px);max-width:100%;object-fit:contain;width:auto;margin:0 auto;filter:drop-shadow(0 3px 2px #0002)}
 /* see-through panels: --glass is how solid the panels are (1 = solid) */
-:root{--glass:.4}
+:root{--glass:.3}
 .win{background:color-mix(in srgb,var(--wood) calc(var(--glass)*100%),transparent)}
 .inner{background:color-mix(in srgb,var(--parch2) calc(var(--glass)*100%),transparent)}
 .board,.status{background:color-mix(in srgb,var(--parch) calc(var(--glass)*100%),transparent)}
 .tools{background:color-mix(in srgb,var(--parch2) calc(var(--glass)*100%),transparent)}
+/* main menu pictures: keep the photos' own 4:3 shape so nothing is cut */
+.big .art,.big .art{aspect-ratio:auto;grid-template-rows:auto auto}
+.big .art img{height:auto;aspect-ratio:4/3}
+@media (max-width:420px){.big .art{aspect-ratio:auto}}
