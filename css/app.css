@@ -551,3 +551,6 @@ button{font:inherit;color:inherit}
 .m-count .cnt img{width:30%!important;height:auto!important;aspect-ratio:1;object-fit:cover}
 .m-reveal .cov{width:84%!important}
 .m-spell .big1{width:96%!important;aspect-ratio:2/1!important}
+.gsec{display:flex;align-items:center;gap:8px;margin:14px 4px 8px;padding:4px 14px;border-radius:20px;background:linear-gradient(var(--plateHi),var(--plate));color:#f7d36b;font:400 clamp(18px,2.6vw,26px) Lalezar,Cairo,sans-serif;box-shadow:0 3px 0 var(--plateLo);width:fit-content}
+.gsec:first-child{margin-top:2px}.gsec span{font-size:1.1em}
+.gsecs{width:100%}.gsecs .tiles{min-height:0;align-content:start}

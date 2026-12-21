@@ -446,7 +446,9 @@ function gamesMenu(){
     const badge={memory:I.light,sounds:I.ear,names:I.book}[kind];
     const best=p.games[g.id]?.best||0;
     return `<button class="tile" data-g="${g.id}"><span class="mini">${cells}<span class="badge">${badge}</span></span>${t[g.t]}<small>${best?'★'.repeat(best):'&nbsp;'}</small></button>`;};
-  frame({plates:[t.gamesT],body:`<div class="tiles">${GAMES.map(mini).join('')}</div>`,
+  // the games in four groups, so the list stays easy to scan
+  const SECS=[['🎵','secSounds',['sounds','match','simon','xsounds']],['📖','secNames',['names','mnames','spell','tf','xnames']],['🧠','secThink',['memory','reveal','odd','count','homes','xmemory']],['🎯','secAction',['chess','catch','puzzle']]];
+  frame({plates:[t.gamesT],body:`<div class="gsecs">${SECS.map(([ic,k,ids])=>`<h3 class="gsec"><span>${ic}</span>${esc(t[k])}</h3><div class="tiles">${ids.map(id=>GAMES.find(g=>g.id===id)).filter(Boolean).map(mini).join('')}</div>`).join('')}</div>`,
     tools:homeTools()+tb('tFacts','book',t.facts),
     status:`${lineH([line('gamesIntro')])} ${full?`${t.size}: <span class="seg" role="group"><button aria-pressed="${size===9}" data-s="9">${t.easy}</button><button aria-pressed="${size===16}" data-s="16">${t.hard}</button></span>`:''}`});
   $$('.tile').forEach(b=>b.onclick=()=>{fx.open();play(b.dataset.g);});
