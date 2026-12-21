@@ -593,3 +593,4 @@ body{background:url("../media/coast.webp") center/cover fixed,var(--desk)}
 .tb[data-tip]:hover::after{color:var(--ink)}
 .plate{padding-inline:40px}
 @media (max-width:520px){.plate{padding-inline:10px}.plate::after{display:none}}
+.logo .wordmark{display:block;height:clamp(90px,16vw,150px);width:auto;margin:0 auto;filter:drop-shadow(0 3px 2px #0002)}
