@@ -241,7 +241,7 @@ function splash(){
   // round smiling faces cut for the start screen (media/face); an animal without one shows its normal picture
   const faced=ALL.filter(a=>a.face),pick=shuffle(faced.length>=6?faced:ALL,6);
   app.innerHTML=`<div class="win"><div class="inner"><div class="board splash" id="board" style="min-height:min(80svh,600px)">
-    <img class="glogo" src="icons/logo.svg" alt=""><div class="logo">${t.dir==='rtl'?`<img class="wordmark" src="media/wadi-logo.webp" alt="${t.name}">`:t.name}<small>${t.tag}</small></div>
+    <img class="glogo" src="icons/logo.svg" alt=""><div class="logo"><img class="wordmark" src="media/wadi-logo${t.dir==='rtl'?'':'-en'}.webp" alt="${t.name}"><small>${t.tag}</small></div>
     <div class="parade">${pick.map(a=>`<img src="${a.face?`media/face/${a.id}.jpg?v=${D.mv[a.id]||1}`:img(a.id)}" alt="">`).join('')}</div>
     <div class="bar" aria-hidden="true"><i id="bar"></i></div><div id="msg" style="font-weight:700">${t.loading}</div>
     <button class="btn" id="lang">${I.globe} ${t.lang}</button>${brandH()}</div></div></div>`;

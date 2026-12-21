@@ -27,7 +27,7 @@ for(const v of['boy','girl','man','woman'])for(const l of['ar','en']){const d=P(
   const keys=fs.readdirSync(d).filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4)).sort();if(keys.length){(voices[v]??={})[l]=keys;for(const k of keys)vh.update(fs.readFileSync(path.join(d,k+'.mp3')));}}
 const vv=vh.digest('hex').slice(0,8);
 
-const shellFiles=['./','index.html','css/app.css','js/data.js','js/strings.js','js/waqf.js','js/account.js','js/app.js','js/chess.js','manifest.webmanifest','media/grass.jpg','media/coast.webp','media/wadi-logo.webp','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/logo.svg','icons/mishkat.svg','icons/instapay-qr.svg'];
+const shellFiles=['./','index.html','css/app.css','js/data.js','js/strings.js','js/waqf.js','js/account.js','js/app.js','js/chess.js','manifest.webmanifest','media/grass.jpg','media/coast.webp','media/wadi-logo.webp','media/wadi-logo-en.webp','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/logo.svg','icons/mishkat.svg','icons/instapay-qr.svg'];
 // pausal reading on/off (see tools/waqf.json)
 const waqf=!!JSON.parse(fs.readFileSync(path.join(here,'waqf.json'),'utf8')).on;
 const body=JSON.stringify({habitats:cat.habitats,animals,mv,voices,vv,waqf});
