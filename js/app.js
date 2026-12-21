@@ -432,7 +432,7 @@ function gamesMenu(){
         reveal:()=>`<span class="big1 cov"><img src="${img(ps[0].id)}" alt=""><i></i></span>`,
         odd:()=>[0,1,2,3].map(i=>`<span class="${i===2?'oddx':''}"><img src="${img(i===2?ps[1].id:ps[0].id)}" alt=""></span>`).join(''),
         simon:()=>ps.concat(ps[0]).map((a,i)=>`<span class="${i===1?'lit':''}"><img src="${face(a.id)}" alt=""></span>`).join(''),
-        count:()=>`<span class="big1 cnt">${[0,1,2].map(()=>`<img src="${face(ps[0].id)}" alt="">`).join('')}<b>${ln==='ar'?'٣':'3'}</b></span>`,
+        count:()=>`<span class="big1 cnt">${[0,1,2].map(()=>`<img src="${face(ps[0].id)}" alt="">`).join('')}<b>3</b></span>`,
         tf:()=>`<span class="big1"><img src="${img(ps[0].id)}" alt=""></span><span class="tfm y">✔</span><span class="tfm n">✘</span>`}[g.id]();
       return `<button class="tile" data-g="${g.id}"><span class="mini newmini m-${g.id}">${body}<span class="badge">${B}</span></span>${t[g.t]}<small>${p.games[g.id]?.best?'★'.repeat(p.games[g.id].best):'&nbsp;'}</small></button>`;}
     if(g.id==='catch'){const fs=shuffle(ALL.filter(a=>a.face),3);return `<button class="tile" data-g="catch"><span class="mini catchmini">${[0,1,2,3,4,5].map(i=>`<span class="${[1,3,5].includes(i)?'pop':''}">${[1,3,5].includes(i)?`<img src="${face(fs[(i-1)/2].id)}" alt="">`:''}</span>`).join('')}<span class="badge">🎯</span></span>${t[g.t]}<small>${p.games.catch?.best?'★'.repeat(p.games.catch.best):'&nbsp;'}</small></button>`;}
@@ -759,7 +759,8 @@ function bindStd(help,again){on('#tHelp',()=>talk('',{text:help}));on('#tNew',ag
 let biteAu=null;
 function bite(a,sec=1.1){if(biteAu){biteAu.pause();biteAu=null;}if(!a.snd)return Promise.resolve();const au=new Audio(`media/snd/${a.id}.mp3?v=${D.mv[a.id]||1}`);au.volume=set().vol.animal;biteAu=au;
   return new Promise(res=>{let done=false;const end=()=>{if(done)return;done=true;try{au.pause();}catch(e){}res();};au.play().catch(end);setTimeout(end,sec*1000);au.onended=end;});}
-const AR_DIG='٠١٢٣٤٥٦٧٨٩',num=n=>set().lang==='ar'?String(n).replace(/\d/g,d=>AR_DIG[d]):String(n);
+// numbers are always written 1 2 3
+const num=n=>String(n);
 
 /* ---------------- spell my name: put the letters of the animal's name in order ---------------- */
 function spell(){
@@ -857,7 +858,7 @@ function counting(){
     // places on a loose grid with a little jitter, so animals never cover each other
     const cells=shuffle([...Array(20).keys()]).slice(0,items.length);let done=false,tapped=0;
     frame({scene:'mix',plates:[t.gamesT,t.gCount],body:`${bar(r,ROUNDS)}<div class="cn"><div class="cnq"><img src="${face(a.id)}" alt=""><b>${esc(t.countQ(a[lang]))}</b></div>
-        <div class="cnfield">${items.map((x,i)=>{const c=cells[i],cx=(c%5)*20+4+Math.random()*7,cy=(c/5|0)*25+3+Math.random()*7;return `<button class="cni" data-i="${i}" style="left:${cx}%;top:${cy}%;animation-delay:${-Math.random()*2}s"><img src="${face(x.id)}" alt=""></button>`;}).join('')}</div>
+        <div class="cnfield">${items.map((x,i)=>{const c=cells[i],fx=((c%5)+Math.random()*.5)/4.5,fy=((c/5|0)+Math.random()*.5)/3.5;return `<button class="cni" data-i="${i}" style="left:calc(${fx.toFixed(3)} * (100% - var(--s)));top:calc(${fy.toFixed(3)} * (100% - var(--s)));animation-delay:${-Math.random()*2}s"><img src="${face(x.id)}" alt=""></button>`;}).join('')}</div>
         <div class="cnn">${[...Array(MAX)].map((_,i)=>`<button class="btn cnb" data-n="${i+1}">${num(i+1)}</button>`).join('')}</div></div>`,
       tools:toolsStd(),status:esc(t.countIntro)});bindStd(t.helpCount,counting);
     // tapping an animal of the asked kind numbers it, to help counting
