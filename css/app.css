@@ -1,6 +1,6 @@
 /* VOICE occasion: a children's edutainment CD-ROM from the mid-90s, rebuilt for phones
    IDEA an explorer's field cabinet: carved wood frame, parchment panels, brass-edged title plates
-   COLOUR grass lawn (media/grass.jpg, cut from the cow photo) on #3d6b25, dark green frames #2f5d27/#1c3f18, light pistachio panels #eef5d9, green plates #2e6a28, gold #f2c14e, found red #d8342c
+   COLOUR aerial coast photo (media/coast.webp, Gemini: sea, sand, forest), sea-blue frame #0f5d73, leaf-green plates #2e8b57, sea buttons #0e7c97, gold sand main button #f3a712
    TYPE Almarai for everything: heavy for plates and big words, regular for reading
    LAYOUT one framed window: title plates on top, board in the middle, tool column at the side, instruction bar at the bottom */
 :root{
@@ -565,3 +565,32 @@ button{font:inherit;color:inherit}
 .lvup:not(.block) .lvb{transform:scale(.8)}
 @keyframes lvin{from{opacity:0}}@keyframes lvpop{0%{transform:scale(0) rotate(-8deg)}100%{transform:scale(1)}}@keyframes lvjump{to{transform:translateY(-14px) rotate(12deg)}}
 @media (prefers-reduced-motion:reduce){.lvb,.lvs i,.lvup{animation:none}}
+
+/* ---------------- sea and leaves (Dec 2026): an aerial coast behind the window, sea-blue frame, leaf-green title plates,
+   sea-blue buttons with a gold "sand" button for the main action ---------------- */
+:root{--desk:#1b9bb6;--desk2:#0d5a86;
+  --wood:#0f5d73;--woodHi:#1b7f98;--woodLo:#0a4252;--woodDk:#062f3b;
+  --parch:#f4fbf6;--parch2:#e3f3ea;--parchLine:#bfe3cf;
+  --plate:#2e8b57;--plateHi:#5cc18a;--plateLo:#1e6b40;--ink:#163c33;--muted:#3f6b62;--sea:#0e7c97;--seaHi:#26a5c4;--seaLo:#0a5a6e;--sand:#f3a712;--sandHi:#f9c74f;--sandLo:#b97b00}
+body{background:url("../media/coast.webp") center/cover fixed,var(--desk)}
+.win{border-radius:24px;background:var(--wood);box-shadow:inset 0 0 0 4px var(--woodLo),0 18px 40px #0008}
+.win::before{display:none}
+.inner{border-radius:16px;background:var(--parch2);box-shadow:none}
+.board,.status{border-radius:16px;box-shadow:inset 0 0 0 3px var(--parchLine)}
+.tools{border-radius:16px;box-shadow:inset 0 0 0 3px var(--parchLine)}
+.plate{position:relative;border-radius:999px/60% 60% 40% 40%;color:#fff;text-shadow:0 2px 0 #0003;background:linear-gradient(var(--plateHi),var(--plate));box-shadow:inset 0 -5px 0 #0002,0 4px 0 var(--plateLo)}
+.plate::after{content:"🍃";position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);font-size:.8em;text-shadow:none}
+.plate.sub{color:#fff}
+.tb{border-radius:16px 16px 16px 4px;color:#fff;background:linear-gradient(var(--seaHi),var(--sea));box-shadow:0 4px 0 var(--seaLo)}
+.tb svg{stroke:#fff;color:#fff}
+.tb:active,.tb.on{box-shadow:0 1px 0 var(--seaLo);background:linear-gradient(var(--sea),var(--seaLo))}
+.btn{border-radius:16px 16px 16px 4px;color:#fff;background:linear-gradient(var(--seaHi),var(--sea));box-shadow:0 4px 0 var(--seaLo)}
+.btn svg{stroke:#fff}
+.btn:active{box-shadow:0 1px 0 var(--seaLo)}
+.btn.primary{color:#5a3a00;background:linear-gradient(var(--sandHi),var(--sand));box-shadow:0 4px 0 var(--sandLo)}
+.btn.primary svg{stroke:#5a3a00}
+.btn[aria-pressed=true]{background:linear-gradient(var(--sandHi),var(--sand));color:#5a3a00}
+.tb[data-tip]:hover::after{color:var(--ink)}
+.plate{padding-inline:40px}
+@media (max-width:520px){.plate{padding-inline:10px}.plate::after{display:none}}
+.logo .wordmark{display:block;height:clamp(120px,22vw,190px);max-width:100%;object-fit:contain;width:auto;margin:0 auto;filter:drop-shadow(0 3px 2px #0002)}
