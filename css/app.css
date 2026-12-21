@@ -1,6 +1,6 @@
 /* VOICE occasion: a children's edutainment CD-ROM from the mid-90s, rebuilt for phones
    IDEA an explorer's field cabinet: carved wood frame, parchment panels, brass-edged title plates
-   COLOUR aerial coast (media/coast.svg: sea, sand, forest), sea-blue frame #0f5d73, leaf-green plates #2e8b57, sea buttons #0e7c97, gold sand main button #f3a712
+   COLOUR aerial coast photo (media/coast.webp, Gemini: sea, sand, forest), sea-blue frame #0f5d73, leaf-green plates #2e8b57, sea buttons #0e7c97, gold sand main button #f3a712
    TYPE Almarai for everything: heavy for plates and big words, regular for reading
    LAYOUT one framed window: title plates on top, board in the middle, tool column at the side, instruction bar at the bottom */
 :root{
@@ -572,7 +572,7 @@ button{font:inherit;color:inherit}
   --wood:#0f5d73;--woodHi:#1b7f98;--woodLo:#0a4252;--woodDk:#062f3b;
   --parch:#f4fbf6;--parch2:#e3f3ea;--parchLine:#bfe3cf;
   --plate:#2e8b57;--plateHi:#5cc18a;--plateLo:#1e6b40;--ink:#163c33;--muted:#3f6b62;--sea:#0e7c97;--seaHi:#26a5c4;--seaLo:#0a5a6e;--sand:#f3a712;--sandHi:#f9c74f;--sandLo:#b97b00}
-body{background:url("../media/coast.svg") center/cover fixed,var(--desk)}
+body{background:url("../media/coast.webp") center/cover fixed,var(--desk)}
 .win{border-radius:24px;background:var(--wood);box-shadow:inset 0 0 0 4px var(--woodLo),0 18px 40px #0008}
 .win::before{display:none}
 .inner{border-radius:16px;background:var(--parch2);box-shadow:none}
@@ -592,3 +592,4 @@ body{background:url("../media/coast.svg") center/cover fixed,var(--desk)}
 .btn[aria-pressed=true]{background:linear-gradient(var(--sandHi),var(--sand));color:#5a3a00}
 .tb[data-tip]:hover::after{color:var(--ink)}
 .plate{padding-inline:40px}
+@media (max-width:520px){.plate{padding-inline:10px}.plate::after{display:none}}
