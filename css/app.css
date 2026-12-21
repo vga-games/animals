@@ -554,3 +554,14 @@ button{font:inherit;color:inherit}
 .gsec{display:flex;align-items:center;gap:8px;margin:14px 4px 8px;padding:4px 14px;border-radius:20px;background:linear-gradient(var(--plateHi),var(--plate));color:#f7d36b;font:400 clamp(18px,2.6vw,26px) Lalezar,Cairo,sans-serif;box-shadow:0 3px 0 var(--plateLo);width:fit-content}
 .gsec:first-child{margin-top:2px}.gsec span{font-size:1.1em}
 .gsecs{width:100%}.gsecs .tiles{min-height:0;align-content:start}
+/* between rounds and levels */
+.lvup{position:fixed;inset:0;z-index:75;display:grid;place-items:center;pointer-events:none;animation:lvin .25s ease-out}
+.lvup.block{pointer-events:auto;background:rgba(42,29,20,.25)}.lvup.out{opacity:0;transition:opacity .25s}
+.lvup canvas{position:absolute;inset:0;width:100%;height:100%}
+.lvb{position:relative;display:grid;justify-items:center;gap:2px;padding:14px 34px 16px;border-radius:22px;background:var(--parch);box-shadow:inset 0 0 0 4px var(--gold),0 0 0 4px var(--plate),0 14px 40px #0007;animation:lvpop .55s cubic-bezier(.3,1.6,.5,1)}
+.lvb b{font:400 clamp(30px,6vw,58px)/1.15 Lalezar,Cairo,sans-serif;color:var(--plate)}
+.lvb span{font:700 clamp(16px,2.6vw,24px) Cairo,sans-serif;color:var(--found)}
+.lvs{display:flex;gap:6px;margin-top:-34px}.lvs i{font-style:normal;font-size:clamp(28px,5vw,44px);animation:lvjump .6s ease-in-out calc(var(--i)*.08s) 2 alternate}
+.lvup:not(.block) .lvb{transform:scale(.8)}
+@keyframes lvin{from{opacity:0}}@keyframes lvpop{0%{transform:scale(0) rotate(-8deg)}100%{transform:scale(1)}}@keyframes lvjump{to{transform:translateY(-14px) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.lvb,.lvs i,.lvup{animation:none}}
