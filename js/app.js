@@ -100,7 +100,8 @@ function sayPiece(p,my){const s={...set(),voice:'girl'},lang=s.lang,vol=s.vol.vo
   if(!window.speechSynthesis||!p.text)return Promise.resolve();
   return new Promise(r=>{const u=new SpeechSynthesisUtterance(p.text.replace(/<[^>]+>/g,''));u.lang=lang==='ar'?'ar-EG':'en-US';const v=ttsVoice(lang,s.voice);if(v)u.voice=v;
     u.pitch={boy:1.45,girl:1.7,man:.85,woman:1.1}[s.voice];u.rate=s.voice==='boy'||s.voice==='girl'?1.05:.98;u.volume=vol;u.onend=u.onerror=r;setTimeout(r,9000);if(my===talkId)speechSynthesis.speak(u);});}
-async function say(...parts){stopTalk();const my=talkId;duckMusic(true);for(const p of parts){if(my!==talkId)return;await sayPiece(p,my);}if(my===talkId)duckMusic(false);}
+let pendingIntro=null;
+async function say(...parts){if(pendingIntro){const k=pendingIntro;pendingIntro=null;if(L().say[k])parts.unshift(line(k));}stopTalk();const my=talkId;duckMusic(true);for(const p of parts){if(my!==talkId)return;await sayPiece(p,my);}if(my===talkId)duckMusic(false);}
 // Arabic pausal reading (sukun before a stop) when WADI.waqf is on
 const wq=s=>D.waqf&&set().lang==='ar'&&window.WAQF?WAQF(s):s;
 const line=k=>({key:k,text:wq(L().say[k])});
@@ -456,7 +457,8 @@ function gamesMenu(){
   on('#tHome',()=>mainMenu());on('#tFacts',()=>catalog());
   say(line('gamesIntro'));
 }
-function play(id){if(id==='chess')return window.WadiChess(KIT);if(id==='match')return match();if(id==='mnames')return match('names');if(id==='puzzle')return puzzle();if(id==='homes')return homes();if(id==='catch')return catcher();const NG={spell,reveal,odd:oddOne,simon,count:counting,tf:trueFalse};if(NG[id])return NG[id]();if(id[0]==='x')xo(id.slice(1));else solo(id);}
+const INTRO={chess:'chessIntro',match:'matchIntro',mnames:'matchNIntro',puzzle:'puzzleIntro',homes:'homesIntro',catch:'catchIntro',spell:'spellIntro',reveal:'revealIntro',odd:'oddIntro',simon:'simonIntro',count:'countIntro',tf:'tfIntro'};
+function play(id){if(INTRO[id]){pendingIntro=INTRO[id];setTimeout(()=>{if(pendingIntro===INTRO[id])say();},700);}if(id==='chess')return window.WadiChess(KIT);if(id==='match')return match();if(id==='mnames')return match('names');if(id==='puzzle')return puzzle();if(id==='homes')return homes();if(id==='catch')return catcher();const NG={spell,reveal,odd:oddOne,simon,count:counting,tf:trueFalse};if(NG[id])return NG[id]();if(id[0]==='x')xo(id.slice(1));else solo(id);}
 
 /* ---------------- solo games: names, sounds, memory ---------------- */
 function solo(kind){
@@ -718,7 +720,7 @@ function catcher(){
     if(u.a.id===target.id){clearTimeout(u.tm);up.delete(i);caught++;fx.good();h.classList.add('got');popFace(u.a,h);
       const s=document.createElement('i');s.className='boom';s.textContent=['⭐','✨','🎉'][caught%3];h.append(s);setTimeout(()=>s.remove(),700);
       setTimeout(()=>{h.classList.remove('up','got');},450);score();
-      if(caught>=GOAL)return finish();if(caught%3===0)levelUp(t.catchFaster,`${caught} / ${GOAL}`,{block:false});newTarget();}
+      if(caught>=GOAL)return finish();if(caught%3===0)levelUp(t.catchFaster,`${caught} / ${GOAL}`,{block:false,voice:'catchFaster'});newTarget();}
     else{miss++;fx.bad();h.classList.remove('nope');void h.offsetWidth;h.classList.add('nope');status(`<span style="color:var(--found)">${esc(t.catchNo(u.a[lang]))}</span>`);}}));
   on('#tRepeat',announce);on('#tHelp',()=>talk('',{text:hard?t.helpCatchHard:t.helpCatch}));on('#tNew',()=>{over=true;clearTimeout(timer);catcher();});
   on('#tGames',()=>{over=true;stopTalk();gamesMenu();});on('#tHome',()=>{over=true;stopTalk();mainMenu();});
@@ -733,7 +735,7 @@ function catcher(){
 }
 
 /* ---------------- a short celebration between one round or level and the next ---------------- */
-function levelUp(title,sub,{block=true}={}){const t=L(),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function levelUp(title,sub,{block=true,voice}={}){const t=L(),still=matchMedia('(prefers-reduced-motion: reduce)').matches;const spoken=say(voice?line(voice):anyLine('level'));
   sub=sub??t.cheers[Math.random()*t.cheers.length|0];
   [523,659,784,1047].forEach((f,i)=>blip(f,.12,'triangle',1.2,i*.09));
   const o=document.createElement('div');o.className='lvup'+(block?' block':'');o.setAttribute('role','status');
@@ -743,7 +745,8 @@ function levelUp(title,sub,{block=true}={}){const t=L(),still=matchMedia('(prefe
     const P=Array.from({length:90},()=>({x:W/2,y:H*.45,vx:(Math.random()-.5)*16,vy:-4-Math.random()*10,r:4+Math.random()*4,a:Math.random()*6,c:COL[Math.random()*7|0]}));
     const t0=performance.now();const step=now=>{if(!o.isConnected)return;g.clearRect(0,0,W,H);for(const q of P){q.x+=q.vx;q.y+=q.vy;q.vy+=.35;q.vx*=.985;q.a+=.2;g.save();g.translate(q.x,q.y);g.rotate(q.a);g.fillStyle=q.c;g.fillRect(-q.r,-q.r/2,q.r*2,q.r);g.restore();}
       if(now-t0<1600)requestAnimationFrame(step);};requestAnimationFrame(step);}
-  return new Promise(res=>setTimeout(()=>{o.classList.add('out');setTimeout(()=>{o.remove();res();},250);},still?700:block?1500:1200));}
+  const shown=new Promise(res=>setTimeout(()=>{o.classList.add('out');setTimeout(()=>{o.remove();res();},250);},still?700:block?1500:1200));
+  return block?Promise.all([shown,spoken]).then(()=>{}):shown;}
 
 /* ---------------- shared end of a round of the newer games ---------------- */
 function endCard(gid,stars,msg,again){record(gid,stars);
@@ -837,12 +840,12 @@ function simon(){
   const lit=async k=>{const b=$(`.smb[data-k="${k}"]`);if(!b)return;b.classList.add('lit');await bite(an[k],.9);b.classList.remove('lit');};
   async function show(){busy=true;head();status(esc(t.simonListen));await new Promise(r=>setTimeout(r,600));
     for(const k of seq){if(!$('.sm'))return;await lit(k);await new Promise(r=>setTimeout(r,Math.max(150,350-seq.length*20)));}
-    pos=0;busy=false;status(esc(t.simonYour));}
+    pos=0;busy=false;status(esc(t.simonYour));say(line('simonYour'));}
   function next(){seq.push(Math.random()*n|0);show();}
   $$('.smb').forEach(b=>b.onclick=async()=>{if(busy)return;const k=+b.dataset.k;b.classList.add('lit');bite(an[k],.6).then(()=>b.classList.remove('lit'));
     if(k!==seq[pos]){busy=true;fx.bad();b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),500);lives--;head();
       if(lives<=0){const lv=best;endCard('simon',lv>=7?3:lv>=4?2:1,t.simonDone(num(lv)),simon);return;}
-      status(`<span style="color:var(--found)">${esc(t.simonOops)}</span>`);setTimeout(show,1200);return;}
+      status(`<span style="color:var(--found)">${esc(t.simonOops)}</span>`);say(line('simonOops')).then(()=>setTimeout(show,400));return;}
     pos++;if(pos===seq.length){busy=true;best=seq.length;fx.good();popFace(an[k],b);status(esc(t.simonGood));setTimeout(()=>levelUp(t.simonUp(num(seq.length+1)),'⭐'.repeat(Math.min(5,seq.length))).then(next),500);}});
   on('#tStart',()=>{if(seq.length)return;$('#tStart').disabled=true;next();});
   head();
@@ -947,7 +950,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMusic();stopTalk();stopAnimal();}else{syncMusic();checkUpdate();}});
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
 
-const KIT={D,frame,tb,on,status,L,set,me,fx,ac,blip,record,persist,gamesMenu,mainMenu,homeTools,accountScreen,isFull:()=>full};
+const KIT={say,line,D,frame,tb,on,status,L,set,me,fx,ac,blip,record,persist,gamesMenu,mainMenu,homeTools,accountScreen,isFull:()=>full};
 window.__wadi={db,me,solo,xo,detail,catalog,mainMenu,gamesMenu,signIn,settings,KIT};
 splash();
 })();
