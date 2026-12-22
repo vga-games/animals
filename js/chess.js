@@ -356,6 +356,7 @@ window.WadiChess=function(K){
     const youWon=cfg.mode==='cpu'&&w===cfg.side,youLost=cfg.mode==='cpu'&&w&&w!==cfg.side;
     if(cfg.mode==='cpu')K.record('chess',youWon?cfg.level+1:0);else K.record('chess',w?1:0);
     if(youLost){K.fx.bad();}else if(w)K.fx.fanfare();else K.fx.win();
+    if(youWon)K.say?.(K.line('chessWin'));else if(youLost)K.say?.(K.line('chessLose'));
     const o=document.createElement('div');o.className='chwin';o.setAttribute('role','status');
     const army=w||'w';o.innerHTML=`<div class="cup">${w?`<div class="chparade">${'pnbkqbnr'.split('').filter((t,i,a)=>a.indexOf(t)===i).map((t,i)=>`<img src="${art(army,t,'body')}" style="animation-delay:${i*.12}s" class="${t==='k'?'king':''}" alt="">`).join('')}</div>`:''}
       <h3>${youWon?T.youWin:youLost?T.youLose:over.text}</h3>${youWon||youLost?`<p>${over.text}</p>`:''}
