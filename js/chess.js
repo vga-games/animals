@@ -281,14 +281,14 @@ window.WadiChess=function(K){
     await wait(300);face(el,'n');}
 
 
-  /* ---------------- the opening film (made with CapCut AI); if it cannot play, the drawn inspection below runs instead ---------------- */
+  /* ---------------- the opening film (Gemini characters animated with Claude); the light copy goes to phones and slow links, the 720p copy to big screens; if it cannot play, the drawn inspection below runs instead ---------------- */
   function introVideo(){if(still)return Promise.resolve(false);return new Promise(res=>{
-    const o=document.createElement('div');o.className='intro';
-    o.innerHTML=`<video playsinline preload="auto" src="media/chess/intro.mp4?v=${cv}"></video><div class="ailabel">${lang==='ar'?'مشهد معمول بالذكاء الاصطناعي':'AI-generated scene'}</div><button class="btn skipb">${lang==='ar'?'تخطّي ⏭':'Skip ⏭'}</button>`;
-    document.body.append(o);const v=o.querySelector('video');v.volume=Math.min(1,Math.max(.2,K.set().vol.animal));
+    const o=document.createElement('div');o.className='intro';const nc=navigator.connection||{},hd=Math.min(screen.width,screen.height)>=700&&!nc.saveData&&!/2g|3g/.test(nc.effectiveType||'');
+    o.innerHTML=`<video playsinline preload="auto" src="media/chess/intro${hd?'-hd':''}.mp4?v=${cv}"></video><div class="ailabel">${lang==='ar'?'مشهد معمول بالذكاء الاصطناعي':'AI-generated scene'}</div><button class="btn skipb">${lang==='ar'?'تخطّي ⏭':'Skip ⏭'}</button>`;
+    document.body.append(o);K.hush(true);const v=o.querySelector('video');v.volume=Math.min(1,Math.max(.2,K.set().vol.animal));
     let ok=false,fin=false;
-    const end=fb=>{if(fin)return;fin=true;clearTimeout(to);v.pause();o.animate([{opacity:1},{opacity:0}],{duration:450}).onfinish=()=>{o.remove();res(fb);};};
-    const to=setTimeout(()=>{if(!ok)end(true);},5000);
+    const end=fb=>{if(fin)return;fin=true;clearTimeout(to);v.pause();K.hush(false);o.animate([{opacity:1},{opacity:0}],{duration:450}).onfinish=()=>{o.remove();res(fb);};};
+    const to=setTimeout(()=>{if(!ok)end(true);},9000);
     v.addEventListener('playing',()=>{ok=true;},{once:true});v.addEventListener('ended',()=>end(false));v.addEventListener('error',()=>end(true));
     o.querySelector('.skipb').onclick=e=>{e.stopPropagation();K.fx.click();end(false);};
     v.play().catch(()=>{v.muted=true;v.play().catch(()=>end(true));});});}

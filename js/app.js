@@ -929,7 +929,7 @@ function credits(){
   const t=L();frame({plates:[t.about],body:`<div class="credits"><div class="aboutg" dir="${t.dir}"><img src="icons/logo.svg" alt=""><div><h3>${t.name}</h3><p>${t.aboutTxt}</p>
       <p>${brandH()}</p><p><a href="${MK.site}" target="_blank" rel="noopener">🌐 ${t.mkSite}</a></p><p><button class="btn msgbtn" id="gContact">✉️ ${t.contact}</button></p></div></div>
     <h3>${t.creditsH}</h3>${D.animals.map(a=>`<p><b>${esc(a.en)}</b> — ${['img','face','snd','vid'].filter(k=>a.src[k]).map(k=>`${({img:'Photo',face:'Face photo',snd:'Sound',vid:'Video'})[k]}: ${a.src[k].page?`<a href="${a.src[k].page}" target="_blank" rel="noopener">${esc(a.src[k].by)}</a>, ${esc(a.src[k].lic)}`:esc(a.src[k].by)}`).join(' · ')}</p>`).join('')}
-    <p><b>Wadi Chess</b> — Piece faces and full-body figures: AI-generated with Google Gemini. Opening scene: AI-generated with CapCut AI (Seedance / Seedream); its sound is made from the game's own animal sounds and music.</p>
+    <p><b>Wadi Chess</b> — Piece faces and full-body figures: AI-generated with Google Gemini. Opening film: characters AI-generated with Google Gemini, animated with Claude; computer-made music and effects, with recorded and computer-generated voices.</p>
     <p>Media from Wikimedia Commons, Freesound and YouTube (Creative Commons and public-domain works). Pictures, sounds and clips were resized and trimmed for the game.</p></div>`,tools:homeTools()+tb('tSet','gear',t.settings)});
   on('#tHome',()=>mainMenu());on('#tSet',settings);on('#gContact',()=>messageScreen(credits));
 }
@@ -950,7 +950,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMusic();stopTalk();stopAnimal();}else{syncMusic();checkUpdate();}});
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
 
-const KIT={say,line,D,frame,tb,on,status,L,set,me,fx,ac,blip,record,persist,gamesMenu,mainMenu,homeTools,accountScreen,isFull:()=>full};
+const KIT={say,line,D,frame,tb,on,status,L,set,me,fx,ac,blip,record,persist,gamesMenu,mainMenu,homeTools,accountScreen,isFull:()=>full,hush:on=>{if(on)stopTalk();hushAmb(on);}};
 window.__wadi={db,me,solo,xo,detail,catalog,mainMenu,gamesMenu,signIn,settings,KIT};
 splash();
 })();
