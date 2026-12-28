@@ -13,6 +13,8 @@
 <script>
 // signing in on a TV: the phone comes back from Google here, and goes on to the TV's page (vga-games.github.io, tv-src/link.js)
 try{if(sessionStorage.getItem('tv-link-go')&&/access_token=|error=/.test(location.hash)){sessionStorage.removeItem('tv-link-go');location.replace('/tv/link.html'+location.hash);}}catch(e){}
+// signing in from the VGA game pack comes back here too, and goes on to the page it started from (vga-games.github.io, shared/account.js)
+try{const g=sessionStorage.getItem('games-go');if(g&&/access_token=|error=/.test(location.hash)){sessionStorage.removeItem('games-go');if(/^\/[\w-]*(\.html)?$/.test(g))location.replace(g+location.hash);}}catch(e){}
 </script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
